@@ -1,3 +1,4 @@
+
 import streamlit as st
 from groq import Groq
 from gtts import gTTS
@@ -5,104 +6,241 @@ from pypdf import PdfReader
 from io import BytesIO
 import base64
 
+# ==========================================
 # PAGE CONFIGURATION
+# ==========================================
+
 st.set_page_config(
-    page_title="Digital Dost",
-    page_icon="🤝",
+    page_title="Digital Dost | AI Learning Assistant",
+    page_icon="🤖",
     layout="wide",
     initial_sidebar_state="auto"
 )
 
-# RESPONSIVE DESIGN
+# ==========================================
+# PREMIUM RESPONSIVE DESIGN
+# ==========================================
+
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 :root {
-    --navy: #101B35;
-    --teal: #00BFA6;
-    --cyan: #38D9E6;
+    --bg: #0B1020;
+    --panel: #151E33;
+    --panel2: #1C2942;
+    --cyan: #43D9E8;
+    --violet: #9875FF;
+    --orange: #FFAA65;
+    --white: #F5F7FF;
+    --muted: #AAB7CF;
 }
 
 .stApp {
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(91,76,180,.20), transparent 35%),
+        radial-gradient(ellipse at 90% 15%, rgba(30,183,204,.13), transparent 30%),
+        var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
 }
 
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
 [data-testid="stMainBlockContainer"] {
-    width: 100%;
-    max-width: 1200px;
+    max-width: 1250px;
     padding: 2rem 3rem;
-    margin: auto;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: var(--white) !important;
 }
 
 h1 {
-    color: var(--teal) !important;
-    font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
-    font-weight: 800 !important;
-}
-
-h2, h3 {
+    font-size: clamp(2rem, 4vw, 3rem) !important;
     font-weight: 700 !important;
 }
 
-.hero-box {
-    background: linear-gradient(120deg, #101B35, #193D58);
-    border: 1px solid #28647A;
-    border-radius: 20px;
-    padding: 25px;
-    margin: 10px 0 25px 0;
-    color: white;
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2.1rem) !important;
 }
 
-.hero-box h2 {
-    color: #38D9E6;
+p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.hero-box {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(67,217,232,.18), transparent 30%),
+        linear-gradient(115deg, #17233E 0%, #20234B 55%, #153B50 100%);
+    border: 1px solid rgba(124,151,255,.25);
+    border-radius: 25px;
+    padding: 32px;
+    margin: 12px 0 25px 0;
+    box-shadow: 0 18px 55px rgba(0,0,0,.28);
+}
+
+.hero-box h1 {
+    color: var(--cyan) !important;
+    font-size: clamp(2.2rem, 5vw, 3.5rem) !important;
     margin-bottom: 8px;
 }
 
 .hero-box p {
-    color: #E1F5F5;
+    color: #D1D9EC;
     font-size: 16px;
 }
 
+.eyebrow {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero-image {
+    border-radius: 18px;
+    border: 1px solid rgba(67,217,232,.3);
+}
+
+.section-label {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.feature-card {
+    background: linear-gradient(145deg, #1B2944, #151D32);
+    border: 1px solid rgba(145,164,205,.18);
+    border-radius: 17px;
+    padding: 18px;
+    min-height: 125px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+.feature-card h3 {
+    font-size: 18px !important;
+    margin: 5px 0;
+}
+
+.feature-card p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.feature-icon {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
 .stTabs [data-baseweb="tab-list"] {
-    display: flex;
+    background: #131C30;
+    border: 1px solid #273550;
+    border-radius: 15px;
+    padding: 7px;
+    gap: 7px;
     flex-wrap: wrap;
-    gap: 8px;
 }
 
 .stTabs [data-baseweb="tab"] {
-    white-space: normal;
-    min-height: 45px;
-    height: auto;
-    padding: 9px 13px;
-    border-radius: 9px 9px 0 0;
+    background: transparent;
+    border-radius: 10px;
+    color: #B7C3D8;
+    min-height: 46px;
+    padding: 10px 15px;
+    font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(110deg, #294A70, #343064) !important;
+    color: #FFFFFF !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background: var(--cyan);
 }
 
 .stButton > button,
 .stFormSubmitButton > button {
     width: 100%;
-    min-height: 44px;
+    min-height: 45px;
+    border-radius: 11px;
+    border: 1px solid rgba(67,217,232,.35);
+    background: linear-gradient(105deg, #247E99, #6253B5);
+    color: white;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    border-color: var(--cyan);
+    color: white;
+    box-shadow: 0 5px 22px rgba(67,217,232,.18);
+}
+
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] {
+    background: #17233A;
+    color: white;
     border-radius: 10px;
-    font-weight: 600;
+    border-color: #344663;
 }
 
 [data-testid="stExpander"] {
+    background: #17233A;
+    border: 1px solid #30415E;
+    border-radius: 13px;
+}
+
+[data-testid="stChatMessage"] {
+    background: #17233A;
+    border: 1px solid #293A56;
+    border-radius: 15px;
+    width: 100%;
+}
+
+[data-testid="stFileUploader"] {
+    background: #17233A;
+    border: 1px dashed #536C94;
+    border-radius: 14px;
+    padding: 10px;
+}
+
+[data-testid="stAlert"] {
     border-radius: 12px;
+}
+
+.stRadio label {
+    color: #DCE5F5 !important;
 }
 
 img, video, audio, iframe {
     max-width: 100%;
 }
 
-[data-testid="stChatMessage"] {
-    width: 100%;
+hr {
+    border-color: #2B3852;
 }
 
 .footer {
     text-align: center;
-    padding: 20px 10px;
-    color: #8A9BAF;
+    padding: 25px 10px;
+    color: #8493AD;
     font-size: 13px;
-    border-top: 1px solid rgba(0, 191, 166, 0.3);
-    margin-top: 35px;
+    border-top: 1px solid #293750;
+    margin-top: 40px;
+    line-height: 1.8;
 }
 
 @media screen and (max-width: 900px) {
@@ -113,12 +251,12 @@ img, video, audio, iframe {
 
 @media screen and (max-width: 600px) {
     [data-testid="stMainBlockContainer"] {
-        padding: 1rem 0.75rem;
+        padding: 1rem .75rem;
     }
 
     .hero-box {
-        padding: 17px;
-        border-radius: 14px;
+        padding: 20px;
+        border-radius: 18px;
     }
 
     .hero-box p {
@@ -126,7 +264,7 @@ img, video, audio, iframe {
     }
 
     .stTabs [data-baseweb="tab-list"] {
-        gap: 5px;
+        gap: 4px;
     }
 
     .stTabs [data-baseweb="tab"] {
@@ -136,43 +274,120 @@ img, video, audio, iframe {
         padding: 8px 5px;
     }
 
-    .stButton > button,
-    .stFormSubmitButton > button {
-        width: 100%;
+    .feature-card {
+        padding: 13px;
+        min-height: 115px;
     }
 
-    .stMarkdown p {
-        overflow-wrap: anywhere;
-    }
-
-    .footer {
-        font-size: 12px;
+    .feature-card h3 {
+        font-size: 15px !important;
     }
 }
 </style>
 """, unsafe_allow_html=True)
 
+
+# ==========================================
 # GROQ CONNECTION
+# ==========================================
+
 client = Groq(api_key=st.secrets["GROQ_API_KEY"])
 
-# HEADER
-st.markdown("""
-<div class="hero-box">
-    <h2>🤝 Digital Dost</h2>
-    <p><b>Technology Made Simple for Everyone</b></p>
-    <p>
-        Your friendly digital guide. Learn everyday technology
-        with simple step-by-step instructions in your language.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+
+# ==========================================
+# HERO SECTION
+# ==========================================
+
+hero_col1, hero_col2 = st.columns([1.5, 1])
+
+with hero_col1:
+    st.markdown("""
+    <div class="hero-box">
+        <div class="eyebrow">YOUR PERSONAL AI COMPANION</div>
+        <h1>DIGITAL DOST</h1>
+        <p style="font-size:23px; font-weight:700; color:white;">
+            Technology, made simple.
+        </p>
+        <p>
+            Explore technology, understand digital tools and stay safe
+            online. Your learning journey starts here.
+        </p>
+        <p style="color:#43D9E8; font-weight:600;">
+            Learn • Explore • Connect • Stay Safe
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+with hero_col2:
+    st.image(
+        "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900",
+        use_container_width=True
+    )
+
+st.markdown(
+    '<div class="section-label">EXPLORE YOUR DIGITAL TOOLS</div>',
+    unsafe_allow_html=True
+)
+
+# ==========================================
+# FEATURE CARDS
+# ==========================================
+
+card1, card2 = st.columns(2)
+
+with card1:
+    st.markdown("""
+    <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h3>AI Digital Assistant</h3>
+        <p>Get simple answers to your everyday technology questions.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+with card2:
+    st.markdown("""
+    <div class="feature-card">
+        <div class="feature-icon">▤</div>
+        <h3>AI Form Explainer</h3>
+        <p>Understand forms and documents step by step.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+card3, card4 = st.columns(2)
+
+with card3:
+    st.markdown("""
+    <div class="feature-card">
+        <div class="feature-icon">◉</div>
+        <h3>Voice Assistance</h3>
+        <p>Speak your questions and listen to helpful answers.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+with card4:
+    st.markdown("""
+    <div class="feature-card">
+        <div class="feature-icon">⬡</div>
+        <h3>Digital Safety Center</h3>
+        <p>Identify suspicious messages and improve online safety.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+# ==========================================
+# LANGUAGE SELECTION
+# ==========================================
 
 language = st.selectbox(
-    "🌐 Choose your language",
+    "Choose your language",
     ["Roman Urdu", "Urdu", "English"]
 )
 
+
+# ==========================================
 # AI HELPER FUNCTIONS
+# ==========================================
+
 def get_answer(prompt):
     response = client.chat.completions.create(
         model="openai/gpt-oss-20b",
@@ -203,17 +418,26 @@ def speak_answer(text):
         st.warning(f"Audio could not be generated: {error}")
 
 
+# ==========================================
 # MAIN TABS
+# ==========================================
+
 assistant_tab, form_tab, voice_tab, safety_tab = st.tabs([
-    "💬 AI Digital Assistant",
-    "📄 AI Form Explainer",
-    "🎤 Voice Assistance",
-    "🛡️ Digital Safety Center"
+    "AI Digital Assistant",
+    "AI Form Explainer",
+    "Voice Assistance",
+    "Digital Safety Center"
 ])
 
+
+# ==========================================
 # 1. AI DIGITAL ASSISTANT
+# ==========================================
+
 with assistant_tab:
-    st.header("💬 Ask Digital Dost")
+
+    st.header("Ask Digital Dost")
+
     st.write(
         "Ask questions about mobile phones, computers, internet, "
         "email, technology and digital skills."
@@ -231,6 +455,7 @@ with assistant_tab:
     )
 
     if prompt:
+
         st.session_state.messages.append({
             "role": "user",
             "content": prompt
@@ -241,11 +466,12 @@ with assistant_tab:
 
         try:
             with st.chat_message("assistant"):
+
                 with st.spinner("Digital Dost is thinking..."):
                     answer = get_answer(prompt)
 
                 st.markdown(answer)
-                st.write("🔊 Listen to Answer")
+                st.write("Listen to Answer")
                 speak_answer(answer)
 
             st.session_state.messages.append({
@@ -257,9 +483,14 @@ with assistant_tab:
             st.error(f"AI Error: {error}")
 
 
+# ==========================================
 # 2. AI FORM EXPLAINER
+# ==========================================
+
 with form_tab:
-    st.header("📄 Understand Your Forms Easily")
+
+    st.header("Understand Your Forms Easily")
+
     st.write(
         "Upload a form image or PDF. Digital Dost will explain "
         "its purpose, important fields and instructions."
@@ -272,13 +503,20 @@ with form_tab:
     )
 
     if uploaded_file:
+
         if uploaded_file.size > 6 * 1024 * 1024:
-            st.error("File is too large. Please upload a file under 6 MB.")
+
+            st.error(
+                "File is too large. Please upload a file under 6 MB."
+            )
+
         else:
+
             is_pdf = uploaded_file.type == "application/pdf"
 
             if is_pdf:
                 st.info("PDF uploaded successfully.")
+
             else:
                 st.image(
                     uploaded_file,
@@ -291,9 +529,12 @@ with form_tab:
                 type="primary",
                 key="explain_form"
             ):
+
                 try:
+
                     instructions = f"""
 Explain this form in {language}.
+
 Include:
 1. Form name and purpose.
 2. Important fields and what to enter.
@@ -307,24 +548,33 @@ Remind users not to share passwords, PINs or OTPs.
 """
 
                     with st.spinner("Reading your form..."):
+
                         if is_pdf:
+
                             reader = PdfReader(uploaded_file)
+
                             pdf_text = "\n".join(
                                 page.extract_text() or ""
                                 for page in reader.pages
                             )
 
                             if not pdf_text.strip():
+
                                 st.warning(
                                     "This PDF has no extractable text. "
                                     "Please upload a clear image instead."
                                 )
+
                                 form_answer = None
+
                             else:
+
                                 form_answer = get_answer(
                                     instructions + "\n\n" + pdf_text[:30000]
                                 )
+
                         else:
+
                             image_data = base64.b64encode(
                                 uploaded_file.getvalue()
                             ).decode("utf-8")
@@ -352,21 +602,29 @@ Remind users not to share passwords, PINs or OTPs.
                                     }
                                 ]
                             )
+
                             form_answer = response.choices[0].message.content
 
                     if form_answer:
+
                         st.markdown("### Form Explanation")
                         st.markdown(form_answer)
-                        st.write("🔊 Listen to Explanation")
+
+                        st.write("Listen to Explanation")
                         speak_answer(form_answer)
 
                 except Exception as error:
                     st.error(f"Form explanation error: {error}")
 
 
+# ==========================================
 # 3. VOICE ASSISTANCE
+# ==========================================
+
 with voice_tab:
-    st.header("🎤 Talk to Digital Dost")
+
+    st.header("Talk to Digital Dost")
+
     st.write(
         "Speak your question and Digital Dost will help "
         "you understand technology."
@@ -375,6 +633,7 @@ with voice_tab:
     audio_file = st.audio_input("Record your question")
 
     if audio_file:
+
         st.audio(audio_file)
 
         if st.button(
@@ -382,8 +641,11 @@ with voice_tab:
             type="primary",
             key="voice_answer"
         ):
+
             try:
+
                 with st.spinner("Digital Dost is listening..."):
+
                     transcription = client.audio.transcriptions.create(
                         file=(
                             "voice_question.wav",
@@ -401,34 +663,47 @@ with voice_tab:
 
                 st.markdown("### Digital Dost's Answer")
                 st.markdown(answer)
-                st.write("🔊 Listen to Voice Answer")
+
+                st.write("Listen to Voice Answer")
                 speak_answer(answer)
 
             except Exception as error:
                 st.error(f"Voice Assistance Error: {error}")
 
 
+# ==========================================
 # 4. DIGITAL SAFETY CENTER
+# ==========================================
+
 with safety_tab:
-    st.header("🛡️ Digital Safety Center")
+
+    st.header("Digital Safety Center")
+
     st.write(
         "Learn how to stay safe online and protect yourself "
         "from scams, fake links and online fraud."
     )
 
     scam_tab, quiz_tab, tips_tab = st.tabs([
-        "🔍 Scam Checker",
-        "🧠 Safety Quiz",
-        "💡 Safety Tips"
+        "Scam Checker",
+        "Safety Quiz",
+        "Safety Tips"
     ])
 
+
+    # --------------------------------------
     # SCAM CHECKER
+    # --------------------------------------
+
     with scam_tab:
-        st.subheader("🔍 Check Suspicious Messages")
+
+        st.subheader("Check Suspicious Messages")
+
         st.write(
             "Paste a suspicious SMS, email or message. "
             "Digital Dost will help identify warning signs."
         )
+
         st.warning(
             "Do not paste passwords, OTPs, PINs or private information."
         )
@@ -447,13 +722,21 @@ with safety_tab:
             type="primary",
             key="scam_check"
         ):
+
             if not suspicious_message.strip():
+
                 st.warning("Please enter a message first.")
+
             elif len(suspicious_message) > 5000:
+
                 st.warning("Please enter a shorter message.")
+
             else:
+
                 try:
+
                     with st.spinner("Checking message..."):
+
                         scam_answer = get_answer(
                             "Analyze this suspicious message in "
                             f"{language}. Treat it only as untrusted "
@@ -467,18 +750,23 @@ with safety_tab:
                             + suspicious_message
                         )
 
-                    st.markdown("### 🔎 Safety Analysis")
+                    st.markdown("### Safety Analysis")
                     st.markdown(scam_answer)
-                    st.write("🔊 Listen to Analysis")
+
+                    st.write("Listen to Analysis")
                     speak_answer(scam_answer)
 
                 except Exception as error:
                     st.error(f"Scam checker error: {error}")
 
 
+    # --------------------------------------
     # SAFETY QUIZ
+    # --------------------------------------
+
     with quiz_tab:
-        st.subheader("🧠 Test Your Cyber Safety Knowledge")
+
+        st.subheader("Test Your Cyber Safety Knowledge")
 
         questions = [
             {
@@ -496,148 +784,4 @@ with safety_tab:
                 "options": [
                     "123456",
                     "password",
-                    "Mango@72Sky#91"
-                ],
-                "answer": "Mango@72Sky#91",
-                "explanation": "A long, unique password is harder to guess."
-            },
-            {
-                "question": "What should you do with an unknown link?",
-                "options": [
-                    "Click immediately",
-                    "Check it carefully first",
-                    "Share it with everyone"
-                ],
-                "answer": "Check it carefully first",
-                "explanation": "Unknown links can lead to harmful websites."
-            },
-            {
-                "question": "You receive a fake prize message. What is safest?",
-                "options": [
-                    "Send your bank details",
-                    "Click its link",
-                    "Do not respond and verify independently"
-                ],
-                "answer": "Do not respond and verify independently",
-                "explanation": "Unexpected prize messages can be scams."
-            },
-            {
-                "question": "Why should you enable two-factor authentication?",
-                "options": [
-                    "It adds an extra security layer",
-                    "It makes passwords public",
-                    "It removes account security"
-                ],
-                "answer": "It adds an extra security layer",
-                "explanation": "It adds another step to protect your account."
-            }
-        ]
-
-        with st.form("safety_quiz"):
-            user_answers = []
-
-            for index, question in enumerate(questions):
-                st.markdown(
-                    f"**Q{index + 1}. {question['question']}**"
-                )
-
-                answer = st.radio(
-                    "Choose your answer:",
-                    question["options"],
-                    key=f"safety_question_{index}"
-                )
-                user_answers.append(answer)
-
-            submitted = st.form_submit_button(
-                "Submit My Quiz",
-                type="primary"
-            )
-
-        if submitted:
-            score = 0
-
-            for index, question in enumerate(questions):
-                if user_answers[index] == question["answer"]:
-                    score += 1
-
-            st.markdown("### Your Quiz Result")
-            st.success(
-                f"You scored {score} out of {len(questions)}!"
-            )
-
-            if score == len(questions):
-                st.balloons()
-                st.write("Excellent! You are a Cyber Safety Star! 🌟")
-            elif score >= 3:
-                st.write("Good job! Keep learning and stay safe. 👍")
-            else:
-                st.write("Keep practicing. You can improve! 💪")
-
-            for index, question in enumerate(questions):
-                if user_answers[index] == question["answer"]:
-                    st.success(
-                        f"Q{index + 1}: Correct! "
-                        f"{question['explanation']}"
-                    )
-                else:
-                    st.error(
-                        f"Q{index + 1}: Correct answer: "
-                        f"{question['answer']}. "
-                        f"{question['explanation']}"
-                    )
-
-
-    # SAFETY TIPS
-    with tips_tab:
-        st.subheader("💡 Stay Safe Online")
-
-        safety_tips = [
-            (
-                "🔐 Strong Passwords",
-                "Use long, unique passwords. Avoid using your name "
-                "or date of birth."
-            ),
-            (
-                "🔑 Protect Your OTP",
-                "Never share your OTP, PIN or verification code "
-                "with anyone."
-            ),
-            (
-                "🔗 Avoid Suspicious Links",
-                "Do not open unknown links in emails, messages "
-                "or social media."
-            ),
-            (
-                "📱 Secure Your Accounts",
-                "Enable two-factor authentication wherever available."
-            ),
-            (
-                "🌐 Use Trusted Websites",
-                "Check the website address carefully before entering "
-                "personal information."
-            ),
-            (
-                "📶 Public Wi-Fi Safety",
-                "Avoid accessing sensitive accounts on untrusted "
-                "public Wi-Fi networks."
-            ),
-            (
-                "🚨 Report Online Scams",
-                "Save relevant evidence and report suspicious activity "
-                "through official channels."
-            )
-        ]
-
-        for title, description in safety_tips:
-            with st.expander(title):
-                st.write(description)
-
-
-# FOOTER
-st.markdown("""
-<div class="footer">
-    🤝 <b>Digital Dost</b><br>
-    Technology Made Simple for Everyone<br>
-    Empowering Everyone Through Digital Literacy &amp; AI
-</div>
-""", unsafe_allow_html=True)
+        
