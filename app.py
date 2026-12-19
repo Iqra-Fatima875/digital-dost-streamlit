@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # ==================================================
-# MODERN UI CSS (INDIGO-CORAL-MINT + CLEAN QUIZ)
+# OBSIDIAN CYBER-GLASS DARK THEME CSS
 # ==================================================
 CUSTOM_CSS = """
 <style>
@@ -25,273 +25,450 @@ CUSTOM_CSS = """
 
 html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', sans-serif;
+    color-scheme: dark;
 }
 
-/* Main App Background */
+/* Deep Obsidian Ambient Canvas */
 .stApp {
     background:
-        radial-gradient(circle at 8% 0%, rgba(99, 102, 241, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 92% 6%, rgba(244, 63, 94, 0.11) 0%, transparent 40%),
-        radial-gradient(circle at 50% 100%, rgba(20, 184, 166, 0.10) 0%, transparent 45%),
-        #f8fafc;
-    color: #0f172a;
+        radial-gradient(ellipse 65% 45% at 12% 0%, rgba(34, 211, 238, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 90% 8%, rgba(168, 85, 247, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 40% at 50% 100%, rgba(16, 185, 129, 0.10) 0%, transparent 65%),
+        #070b14 !important;
+    color: #f1f5f9 !important;
 }
 
-[data-testid="stHeader"] { background: transparent; }
+[data-testid="stHeader"] {
+    background: rgba(7, 11, 20, 0.55) !important;
+    backdrop-filter: blur(12px);
+}
 
 [data-testid="stMainBlockContainer"] {
-    max-width: 1180px;
-    padding: 1.25rem 2rem 3rem 2rem;
+    max-width: 1200px;
+    padding: 1.2rem 2rem 3.5rem 2rem;
 }
 
 h1, h2, h3, h4 {
-    color: #0f172a !important;
+    color: #f8fafc !important;
     font-weight: 800 !important;
+    letter-spacing: -0.02em;
 }
 
-p, label, .stMarkdown { color: #1e293b; }
+p, label, .stMarkdown, .stCaption {
+    color: #cbd5e1 !important;
+}
 
-/* Sidebar */
+/* ==================================================
+   SIDEBAR (GLASSY DARK RAIL)
+================================================== */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #111827 0%, #1e1b4b 55%, #0f172a 100%) !important;
-    border-right: 1px solid rgba(165, 180, 252, 0.25) !important;
+    background: linear-gradient(180deg, #0b1020 0%, #111830 55%, #090d18 100%) !important;
+    border-right: 1px solid rgba(148, 163, 184, 0.18) !important;
 }
 
-.sidebar-brand-card {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(244, 63, 94, 0.22));
-    border: 1px solid rgba(196, 181, 253, 0.45);
+.dd-side-brand {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.18));
+    border: 1px solid rgba(34, 211, 238, 0.35);
     border-radius: 18px;
-    padding: 15px;
+    padding: 14px;
     margin-bottom: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
-.sidebar-brand-top { display: flex; align-items: center; gap: 10px; }
-
-.sidebar-brand-icon {
-    width: 42px; height: 42px; border-radius: 12px;
-    background: linear-gradient(135deg, #6366f1, #f43f5e);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; flex-shrink: 0;
+.dd-side-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
 }
 
-.sidebar-brand-name { font-size: 1.2rem; font-weight: 800; color: #ffffff; line-height: 1.15; }
-.sidebar-brand-sub { font-size: 0.78rem; color: #e0e7ff; margin-top: 3px; line-height: 1.35; }
-
-.sidebar-section-label {
-    font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.9px; color: #fda4af !important; margin: 14px 0 8px 2px;
+.dd-side-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #06b6d4, #9333ea);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+    flex-shrink: 0;
 }
 
+.dd-side-title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.dd-side-tag {
+    font-size: 0.75rem;
+    color: #67e8f9;
+    margin-top: 3px;
+}
+
+.dd-side-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #94a3b8 !important;
+    margin: 14px 0 7px 2px;
+}
+
+/* Sidebar Language Select */
 [data-testid="stSidebar"] [data-baseweb="select"] > div {
-    background-color: #ffffff !important;
-    border: 2px solid #818cf8 !important;
+    background-color: #131c31 !important;
+    border: 1.5px solid rgba(34, 211, 238, 0.45) !important;
     border-radius: 12px !important;
 }
-[data-testid="stSidebar"] [data-baseweb="select"] * { color: #0f172a !important; font-weight: 600 !important; }
+[data-testid="stSidebar"] [data-baseweb="select"] * {
+    color: #f8fafc !important;
+    font-weight: 600 !important;
+}
 
+/* Sidebar Navigation Pills */
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
-    display: flex; flex-direction: column; gap: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label {
-    background: rgba(255, 255, 255, 0.07) !important;
-    border: 1px solid rgba(199, 210, 254, 0.22) !important;
-    border-left: 4px solid transparent !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
     border-radius: 12px !important;
-    padding: 10px 12px !important; margin: 0 !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
     transition: all 0.18s ease !important;
 }
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:hover {
-    background: rgba(99, 102, 241, 0.22) !important;
-    border-left-color: #fb7185 !important;
+    background: rgba(34, 211, 238, 0.12) !important;
+    border-color: rgba(34, 211, 238, 0.45) !important;
+    transform: translateX(3px);
 }
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(95deg, rgba(99, 102, 241, 0.45), rgba(244, 63, 94, 0.35)) !important;
-    border-color: #fda4af !important;
-    border-left: 4px solid #fb7185 !important;
+    background: linear-gradient(90deg, rgba(6, 182, 212, 0.28), rgba(147, 51, 234, 0.30)) !important;
+    border: 1px solid rgba(34, 211, 238, 0.75) !important;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
 }
 [data-testid="stSidebar"] [data-testid="stRadio"] label,
 [data-testid="stSidebar"] [data-testid="stRadio"] label * {
-    color: #ffffff !important; opacity: 1 !important; font-weight: 600 !important;
+    color: #f8fafc !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
 }
 
-.sidebar-team-card {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(199, 210, 254, 0.22);
-    border-radius: 14px; padding: 12px 14px; margin-top: 8px;
+.dd-side-team {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 8px;
 }
-.sidebar-team-title { color: #ffffff; font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
-.sidebar-team-text { color: #e2e8f0; font-size: 0.78rem; line-height: 1.5; }
+.dd-side-team strong { color: #67e8f9; }
+.dd-side-team p { font-size: 0.77rem; color: #cbd5e1 !important; margin: 4px 0 0 0; line-height: 1.5; }
 
-/* Hero Section */
-.hero-box {
-    background: linear-gradient(125deg, #312e81 0%, #4f46e5 50%, #e11d48 100%);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 24px;
-    padding: 28px 34px;
-    margin: 4px 0 20px 0;
-    box-shadow: 0 18px 40px rgba(49, 46, 129, 0.22);
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 22px; flex-wrap: wrap;
+/* ==================================================
+   HERO SHOWCASE BANNER
+================================================== */
+.dd-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.35), transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(6, 182, 212, 0.28), transparent 55%),
+        linear-gradient(135deg, #0d1426 0%, #161d38 55%, #1d1536 100%);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-radius: 26px;
+    padding: 30px 34px;
+    margin: 4px 0 22px 0;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
 }
-.hero-text { flex: 1; min-width: 240px; }
-.hero-badge {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    color: #ffffff !important;
-    font-size: 11.5px; font-weight: 700; letter-spacing: 0.9px;
-    padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+
+.dd-hero-left { flex: 1; min-width: 260px; z-index: 1; }
+
+.dd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(34, 211, 238, 0.14);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    color: #67e8f9;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-}
-.hero-title {
-    color: #ffffff !important; font-size: clamp(2.1rem, 4.5vw, 3.1rem);
-    font-weight: 800; margin: 0; line-height: 1.12;
-}
-.hero-subtitle { color: #fef2f2 !important; font-size: 1rem; line-height: 1.65; margin-top: 10px; }
-.hero-avatar {
-    flex-shrink: 0; background: rgba(255, 255, 255, 0.14);
-    padding: 10px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 12px;
 }
 
-/* Feature Cards */
-.feature-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-top: 4px solid #4f46e5;
-    border-radius: 20px;
-    padding: 22px; margin-bottom: 12px; min-height: 145px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.feature-card.coral-top  { border-top-color: #e11d48; }
-.feature-card.teal-top   { border-top-color: #0d9488; }
-.feature-card.amber-top  { border-top-color: #d97706; }
-.feature-card:hover {
-    transform: translateY(-4px); border-color: #6366f1;
-    box-shadow: 0 14px 30px rgba(79, 70, 229, 0.14);
-}
-.card-icon { font-size: 30px; margin-bottom: 10px; }
-.card-title { font-size: 1.14rem; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-.card-desc { font-size: 0.93rem; color: #475569; line-height: 1.55; }
-
-.section-heading {
-    font-size: 1.38rem; font-weight: 800; color: #0f172a;
-    margin: 22px 0 14px 0; border-left: 4px solid #e11d48; padding-left: 12px;
+.dd-hero-title {
+    font-size: clamp(2.2rem, 4.6vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.08;
+    margin: 0;
+    background: linear-gradient(90deg, #ffffff 0%, #67e8f9 55%, #d8b4fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-/* Buttons */
+.dd-hero-sub {
+    color: #cbd5e1 !important;
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-top: 11px;
+    max-width: 640px;
+}
+
+.dd-hero-art {
+    flex-shrink: 0;
+    z-index: 1;
+    filter: drop-shadow(0 14px 28px rgba(34, 211, 238, 0.25));
+}
+
+/* ==================================================
+   SECTION HEADERS & GLASS CARDS
+================================================== */
+.dd-sec-title {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 24px 0 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dd-sec-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.45), transparent);
+}
+
+.dd-card {
+    background: linear-gradient(180deg, rgba(19, 28, 49, 0.92) 0%, rgba(13, 19, 36, 0.95) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 22px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.dd-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(34, 211, 238, 0.65);
+    box-shadow: 0 20px 44px rgba(6, 182, 212, 0.16);
+}
+.dd-card-banner {
+    width: 100%;
+    height: 108px;
+    display: block;
+}
+.dd-card-body {
+    padding: 18px 20px 20px 20px;
+}
+.dd-card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+.dd-card-desc {
+    font-size: 0.91rem;
+    color: #94a3b8;
+    line-height: 1.55;
+    min-height: 44px;
+}
+
+.dd-mini-card {
+    background: rgba(17, 25, 45, 0.85);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 18px;
+    padding: 18px 20px;
+    height: 100%;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.dd-mini-card:hover {
+    border-color: rgba(34, 211, 238, 0.55);
+    transform: translateY(-3px);
+}
+.dd-mini-title { font-weight: 700; color: #f8fafc; font-size: 1.02rem; margin-bottom: 6px; }
+.dd-mini-desc { color: #94a3b8; font-size: 0.88rem; line-height: 1.5; }
+
+/* ==================================================
+   BUTTONS, TABS, INPUTS, QUIZ & ALERTS
+================================================== */
 .stButton > button, .stButton > button *,
 .stFormSubmitButton > button, .stFormSubmitButton > button * {
-    color: #ffffff !important; font-weight: 700 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
 }
 .stButton > button, .stFormSubmitButton > button {
-    background: linear-gradient(95deg, #4f46e5, #e11d48) !important;
-    border: none !important; border-radius: 13px !important; min-height: 46px;
+    background: linear-gradient(90deg, #06b6d4 0%, #7c3aed 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 13px !important;
+    min-height: 46px;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.32) !important;
     transition: all 0.2s ease !important;
-    box-shadow: 0 7px 18px rgba(79, 70, 229, 0.22) !important;
 }
 .stButton > button:hover, .stFormSubmitButton > button:hover {
-    background: linear-gradient(95deg, #4338ca, #be123c) !important;
+    filter: brightness(1.12);
     transform: translateY(-2px) !important;
 }
 
-/* Tabs */
 .stTabs [data-baseweb="tab-list"] {
-    background: #ffffff; padding: 6px; border: 1px solid #cbd5e1;
-    border-radius: 16px; gap: 8px;
+    background: #11182c;
+    padding: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 16px;
+    gap: 8px;
 }
 .stTabs [data-baseweb="tab"] {
-    color: #334155 !important; border-radius: 12px;
-    padding: 10px 18px; font-weight: 700; white-space: nowrap;
+    color: #cbd5e1 !important;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 700;
 }
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(95deg, #4f46e5, #e11d48) !important;
+    background: linear-gradient(90deg, #06b6d4, #7c3aed) !important;
     color: #ffffff !important;
 }
 
-/* Quiz Form - Clean Native Streamlit Radio Styling */
+/* Clean Dark Quiz Form */
 [data-testid="stForm"] {
-    background: #ffffff; border: 1px solid #cbd5e1;
-    border-radius: 20px; padding: 24px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 20px;
+    padding: 22px;
 }
 [data-testid="stForm"] [data-testid="stRadio"] {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.18);
     border-radius: 14px;
     padding: 14px 16px;
     margin-bottom: 14px;
 }
 [data-testid="stForm"] [data-testid="stRadio"] > label {
-    font-weight: 700 !important; color: #0f172a !important;
-    font-size: 1rem !important; margin-bottom: 8px !important;
+    color: #f8fafc !important;
+    font-weight: 700 !important;
+}
+[data-testid="stForm"] [data-testid="stRadio"] [role="radiogroup"] label,
+[data-testid="stForm"] [data-testid="stRadio"] [role="radiogroup"] label * {
+    color: #e2e8f0 !important;
 }
 
 /* Inputs & Chat */
 .stTextInput input, .stTextArea textarea, [data-baseweb="select"] > div {
-    background-color: #ffffff !important; color: #0f172a !important;
-    caret-color: #4f46e5 !important; border: 1.5px solid #94a3b8 !important;
+    background-color: #11192e !important;
+    color: #f8fafc !important;
+    caret-color: #22d3ee !important;
+    border: 1.5px solid rgba(148, 163, 184, 0.32) !important;
     border-radius: 12px !important;
 }
 [data-testid="stChatInput"] {
-    background-color: #ffffff !important; border: 2px solid #4f46e5 !important;
+    background-color: #11192e !important;
+    border: 1.5px solid rgba(34, 211, 238, 0.55) !important;
     border-radius: 16px !important;
 }
-[data-testid="stChatInput"] textarea { color: #0f172a !important; caret-color: #4f46e5 !important; }
-[data-testid="stChatInputSubmitButton"] { background-color: #4f46e5 !important; color: #ffffff !important; }
+[data-testid="stChatInput"] textarea {
+    color: #f8fafc !important;
+    caret-color: #22d3ee !important;
+}
+[data-testid="stChatInputSubmitButton"] {
+    background-color: #7c3aed !important;
+    color: #ffffff !important;
+}
 
 [data-testid="stFileUploader"] {
-    background: #ffffff; border: 2px dashed #6366f1; border-radius: 16px; padding: 16px;
-}
-[data-testid="stChatMessage"] {
-    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px dashed rgba(34, 211, 238, 0.45);
+    border-radius: 16px;
+    padding: 16px;
 }
 
-[data-testid="stAlert"] { border-radius: 14px !important; }
+[data-testid="stChatMessage"] {
+    background: rgba(17, 25, 45, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+[data-testid="stAlert"] {
+    background: rgba(30, 41, 59, 0.88) !important;
+    border: 1px solid rgba(34, 211, 238, 0.35) !important;
+    border-radius: 14px !important;
+}
 [data-testid="stAlert"] p, [data-testid="stAlert"] div,
 [data-testid="stAlert"] span, [data-testid="stAlert"] strong {
-    color: #0f172a !important; font-weight: 500 !important;
+    color: #f8fafc !important;
 }
-[data-testid="stAlert"] strong { font-weight: 700 !important; }
 
-.footer-box {
-    text-align: center; padding: 24px 10px; margin-top: 40px;
-    border-top: 1px solid #cbd5e1; color: #475569; font-size: 13.5px; line-height: 1.9;
+.dd-footer {
+    text-align: center;
+    padding: 26px 12px;
+    margin-top: 44px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.9;
 }
-.footer-box strong { color: #0f172a; }
+.dd-footer strong { color: #f8fafc; }
 
 @media (max-width: 768px) {
-    [data-testid="stMainBlockContainer"] { padding: 1rem 0.85rem 2rem 0.85rem; }
-    .hero-box { padding: 22px 18px; text-align: center; justify-content: center; }
+    [data-testid="stMainBlockContainer"] { padding: 1rem 0.85rem 2.5rem 0.85rem; }
+    .dd-hero { padding: 22px 18px; text-align: center; justify-content: center; }
 }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 # ==================================================
-# AI ROBOT SVG AVATAR
+# CUSTOM SVG ARTWORKS (HERO + FEATURE BANNERS)
 # ==================================================
-ROBOT_SVG = """
-<svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+HERO_ART_SVG = """
+<svg width="136" height="122" viewBox="0 0 140 124" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="ddGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#818cf8"/>
-      <stop offset="100%" stop-color="#fb7185"/>
+    <linearGradient id="g1" x1="0" y1="0" x2="140" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a855f7"/>
     </linearGradient>
   </defs>
-  <circle cx="60" cy="60" r="54" stroke="#ffffff" stroke-width="3" fill="rgba(255,255,255,0.14)"/>
-  <line x1="60" y1="18" x2="60" y2="30" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="60" cy="15" r="5" fill="#fde047"/>
-  <rect x="28" y="30" width="64" height="50" rx="18" fill="#ffffff" stroke="url(#ddGrad)" stroke-width="3"/>
-  <rect x="38" y="42" width="44" height="24" rx="10" fill="#0f172a"/>
-  <circle cx="50" cy="54" r="5" fill="#38bdf8"/>
-  <circle cx="70" cy="54" r="5" fill="#38bdf8"/>
-  <path d="M52 61 Q60 66 68 61" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-  <rect x="19" y="46" width="9" height="18" rx="4" fill="#818cf8"/>
-  <rect x="92" y="46" width="9" height="18" rx="4" fill="#fb7185"/>
-  <rect x="44" y="84" width="32" height="12" rx="6" fill="#ffffff"/>
+  <circle cx="70" cy="62" r="56" fill="url(#g1)" fill-opacity="0.14" stroke="url(#g1)" stroke-width="2"/>
+  <circle cx="70" cy="62" r="42" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5"/>
+  <line x1="70" y1="14" x2="70" y2="29" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="70" cy="11" r="6" fill="#34d399"/>
+  <rect x="34" y="29" width="72" height="54" rx="20" fill="#0f172a" stroke="url(#g1)" stroke-width="3"/>
+  <rect x="46" y="42" width="48" height="26" rx="11" fill="#020617"/>
+  <circle cx="59" cy="55" r="5.5" fill="#22d3ee"/>
+  <circle cx="81" cy="55" r="5.5" fill="#c084fc"/>
+  <path d="M60 64 Q70 70 80 64" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
+  <rect x="48" y="88" width="44" height="14" rx="7" fill="url(#g1)"/>
 </svg>
 """
+
+def card_banner_svg(c1: str, c2: str, accent: str, label: str) -> str:
+    return f"""
+    <svg class="dd-card-banner" viewBox="0 0 600 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg_{label.replace(' ','')}" x1="0" y1="0" x2="600" y2="110" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="{c1}"/>
+          <stop offset="100%" stop-color="{c2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="110" fill="url(#bg_{label.replace(' ','')})"/>
+      <circle cx="515" cy="24" r="68" fill="{accent}" fill-opacity="0.18"/>
+      <circle cx="435" cy="95" r="46" fill="#ffffff" fill-opacity="0.06"/>
+      <path d="M0 84 Q150 52 300 84 T600 72 L600 110 L0 110 Z" fill="#0b1120" fill-opacity="0.45"/>
+    </svg>
+    """
 
 # ==================================================
 # SESSION STATE
@@ -416,12 +593,12 @@ def extract_pdf_text(uploaded_file) -> str:
 with st.sidebar:
     st.markdown(
         """
-        <div class="sidebar-brand-card">
-            <div class="sidebar-brand-top">
-                <div class="sidebar-brand-icon">🤖</div>
+        <div class="dd-side-brand">
+            <div class="dd-side-row">
+                <div class="dd-side-logo">🤖</div>
                 <div>
-                    <div class="sidebar-brand-name">Digital Dost</div>
-                    <div class="sidebar-brand-sub">Technology Made Simple for Everyone</div>
+                    <div class="dd-side-title">Digital Dost</div>
+                    <div class="dd-side-tag">Cyber-Glass AI Suite</div>
                 </div>
             </div>
         </div>
@@ -429,7 +606,7 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-    st.markdown('<div class="sidebar-section-label">🌐 Language</div>', unsafe_allow_html=True)
+    st.markdown('<div class="dd-side-label">🌐 Language</div>', unsafe_allow_html=True)
     st.session_state.language = st.selectbox(
         "Select Language / زبان منتخب کریں",
         ["English", "Urdu", "Roman Urdu"],
@@ -437,7 +614,7 @@ with st.sidebar:
         label_visibility="collapsed"
     )
 
-    st.markdown('<div class="sidebar-section-label">📌 Workspace</div>', unsafe_allow_html=True)
+    st.markdown('<div class="dd-side-label">📌 Workspace</div>', unsafe_allow_html=True)
     nav_options = [
         "Home Dashboard",
         "AI Digital Assistant",
@@ -456,12 +633,12 @@ with st.sidebar:
     st.divider()
     st.markdown(
         """
-        <div class="sidebar-team-card">
-            <div class="sidebar-team-title">✨ Team Innovators</div>
-            <div class="sidebar-team-text">
+        <div class="dd-side-team">
+            <strong>✨ Team Innovators</strong>
+            <p>
                 <b>Leader:</b> Mudassar Baig<br>
                 Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood
-            </div>
+            </p>
         </div>
         """,
         unsafe_allow_html=True
@@ -472,26 +649,26 @@ with st.sidebar:
 # ==================================================
 st.markdown(
     f"""
-    <div class="hero-box">
-        <div class="hero-text">
-            <div class="hero-badge">AI-Powered Digital Literacy Platform</div>
-            <h1 class="hero-title">Digital Dost</h1>
-            <p class="hero-subtitle">
-                Technology Made Simple for Everyone — Learn digital skills, understand difficult forms,
-                ask questions by voice, and stay safe from online scams in <b>English, Urdu, and Roman Urdu</b>.
+    <div class="dd-hero">
+        <div class="dd-hero-left">
+            <div class="dd-pill">⚡ AI Digital Literacy Studio</div>
+            <h1 class="dd-hero-title">Digital Dost</h1>
+            <p class="dd-hero-sub">
+                Technology Made Simple for Everyone — Learn digital skills, decode complex forms,
+                ask by voice, and stay protected from online scams in <b>English, Urdu, and Roman Urdu</b>.
             </p>
         </div>
-        <div class="hero-avatar">{ROBOT_SVG}</div>
+        <div class="dd-hero-art">{HERO_ART_SVG}</div>
     </div>
     """,
     unsafe_allow_html=True
 )
 
 # ==================================================
-# DIRECT BACK TO HOME BUTTON (ON ALL INNER PAGES)
+# DIRECT BACK TO HOME BUTTON (INNER PAGES)
 # ==================================================
 if st.session_state.nav_page != "Home Dashboard":
-    col_back, _ = st.columns([1.4, 3])
+    col_back, _ = st.columns([1.4, 3.6])
     with col_back:
         if st.button("🏠 Back to Home", key="btn_back_home_top", use_container_width=True):
             st.session_state.nav_page = "Home Dashboard"
@@ -501,15 +678,17 @@ if st.session_state.nav_page != "Home Dashboard":
 # PAGE 1: HOME DASHBOARD
 # ==================================================
 if st.session_state.nav_page == "Home Dashboard":
-    st.markdown('<div class="section-heading">🚀 Core Features</div>', unsafe_allow_html=True)
+    st.markdown('<div class="dd-sec-title">🚀 Core Features</div>', unsafe_allow_html=True)
 
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown("""
-        <div class="feature-card">
-            <div class="card-icon">💬</div>
-            <div class="card-title">AI Digital Assistant</div>
-            <div class="card-desc">Ask any tech question and get simple step-by-step guidance with voice playback and chat history.</div>
+        st.markdown(f"""
+        <div class="dd-card">
+            {card_banner_svg("#0891b2", "#312e81", "#22d3ee", "Chat")}
+            <div class="dd-card-body">
+                <div class="dd-card-title">💬 AI Digital Assistant</div>
+                <div class="dd-card-desc">Ask any tech question and get simple step-by-step guidance with voice playback and chat history.</div>
+            </div>
         </div>
         """, unsafe_allow_html=True)
         if st.button("Open AI Assistant →", key="btn_home_chat", use_container_width=True):
@@ -517,11 +696,13 @@ if st.session_state.nav_page == "Home Dashboard":
             st.rerun()
 
     with c2:
-        st.markdown("""
-        <div class="feature-card coral-top">
-            <div class="card-icon">📄</div>
-            <div class="card-title">AI Form Explainer</div>
-            <div class="card-desc">Upload PDF forms or images (PNG, JPG, JPEG) to understand fields, instructions, and requirements clearly.</div>
+        st.markdown(f"""
+        <div class="dd-card">
+            {card_banner_svg("#7c3aed", "#1e1b4b", "#c084fc", "Forms")}
+            <div class="dd-card-body">
+                <div class="dd-card-title">📄 AI Form Explainer</div>
+                <div class="dd-card-desc">Upload PDF forms or images (PNG, JPG, JPEG) to understand fields, instructions, and requirements clearly.</div>
+            </div>
         </div>
         """, unsafe_allow_html=True)
         if st.button("Open Form Explainer →", key="btn_home_form", use_container_width=True):
@@ -530,11 +711,13 @@ if st.session_state.nav_page == "Home Dashboard":
 
     c3, c4 = st.columns(2)
     with c3:
-        st.markdown("""
-        <div class="feature-card teal-top">
-            <div class="card-icon">🎙️</div>
-            <div class="card-title">Voice Assistance</div>
-            <div class="card-desc">Record your question by voice, get instant speech-to-text, and hear the AI answer read aloud.</div>
+        st.markdown(f"""
+        <div class="dd-card">
+            {card_banner_svg("#059669", "#0f172a", "#34d399", "Voice")}
+            <div class="dd-card-body">
+                <div class="dd-card-title">🎙️ Voice Assistance</div>
+                <div class="dd-card-desc">Record your question by voice, get instant speech-to-text, and hear the AI answer read aloud.</div>
+            </div>
         </div>
         """, unsafe_allow_html=True)
         if st.button("Open Voice Assistance →", key="btn_home_voice", use_container_width=True):
@@ -542,38 +725,40 @@ if st.session_state.nav_page == "Home Dashboard":
             st.rerun()
 
     with c4:
-        st.markdown("""
-        <div class="feature-card amber-top">
-            <div class="card-icon">🛡️</div>
-            <div class="card-title">Digital Safety Center</div>
-            <div class="card-desc">Check suspicious messages for scams, take an interactive cybersecurity quiz, and learn online safety tips.</div>
+        st.markdown(f"""
+        <div class="dd-card">
+            {card_banner_svg("#db2777", "#31102f", "#f472b6", "Safety")}
+            <div class="dd-card-body">
+                <div class="dd-card-title">🛡️ Digital Safety Center</div>
+                <div class="dd-card-desc">Check suspicious messages for scams, take an interactive cybersecurity quiz, and learn online safety tips.</div>
+            </div>
         </div>
         """, unsafe_allow_html=True)
         if st.button("Open Safety Center →", key="btn_home_safety", use_container_width=True):
             st.session_state.nav_page = "Digital Safety Center"
             st.rerun()
 
-    st.markdown('<div class="section-heading">📚 Quick Learning</div>', unsafe_allow_html=True)
+    st.markdown('<div class="dd-sec-title">📚 Quick Learning</div>', unsafe_allow_html=True)
     ql1, ql2, ql3 = st.columns(3)
     with ql1:
         st.markdown("""
-        <div class="feature-card">
-            <div class="card-title">📱 Smartphone Basics</div>
-            <div class="card-desc">Learn WhatsApp, email, settings, storage cleanup, and online banking safely.</div>
+        <div class="dd-mini-card">
+            <div class="dd-mini-title">📱 Smartphone Basics</div>
+            <div class="dd-mini-desc">Learn WhatsApp, email, settings, storage cleanup, and online banking safely.</div>
         </div>
         """, unsafe_allow_html=True)
     with ql2:
         st.markdown("""
-        <div class="feature-card coral-top">
-            <div class="card-title">🧾 Online Forms & Portals</div>
-            <div class="card-desc">Understand CNIC, passport, scholarship, and bank forms without confusion.</div>
+        <div class="dd-mini-card">
+            <div class="dd-mini-title">🧾 Online Forms & Portals</div>
+            <div class="dd-mini-desc">Understand CNIC, passport, scholarship, and bank forms without confusion.</div>
         </div>
         """, unsafe_allow_html=True)
     with ql3:
         st.markdown("""
-        <div class="feature-card teal-top">
-            <div class="card-title">🔒 Stay Safe Online</div>
-            <div class="card-desc">Never share your OTP, PIN, or password. Verify unknown links before clicking.</div>
+        <div class="dd-mini-card">
+            <div class="dd-mini-title">🔒 Stay Safe Online</div>
+            <div class="dd-mini-desc">Never share your OTP, PIN, or password. Verify unknown links before clicking.</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -581,7 +766,7 @@ if st.session_state.nav_page == "Home Dashboard":
 # PAGE 2: AI DIGITAL ASSISTANT
 # ==================================================
 elif st.session_state.nav_page == "AI Digital Assistant":
-    st.markdown('<div class="section-heading">💬 AI Digital Assistant</div>', unsafe_allow_html=True)
+    st.markdown('<div class="dd-sec-title">💬 AI Digital Assistant</div>', unsafe_allow_html=True)
     st.caption(f"Current Language: **{st.session_state.language}** — Ask any technology question below.")
 
     _, col_ctrl = st.columns([3, 1])
@@ -625,7 +810,7 @@ elif st.session_state.nav_page == "AI Digital Assistant":
 # PAGE 3: AI FORM EXPLAINER
 # ==================================================
 elif st.session_state.nav_page == "AI Form Explainer":
-    st.markdown('<div class="section-heading">📄 AI Form Explainer</div>', unsafe_allow_html=True)
+    st.markdown('<div class="dd-sec-title">📄 AI Form Explainer</div>', unsafe_allow_html=True)
     st.write("Upload any **PDF document** or **Image (PNG, JPG, JPEG)** of a form. Digital Dost will explain all fields simply.")
 
     uploaded_file = st.file_uploader("Upload PDF or Image Form", type=["pdf", "png", "jpg", "jpeg"])
@@ -674,7 +859,7 @@ elif st.session_state.nav_page == "AI Form Explainer":
 # PAGE 4: VOICE ASSISTANCE
 # ==================================================
 elif st.session_state.nav_page == "Voice Assistance":
-    st.markdown('<div class="section-heading">🎙️ Voice Assistance</div>', unsafe_allow_html=True)
+    st.markdown('<div class="dd-sec-title">🎙️ Voice Assistance</div>', unsafe_allow_html=True)
     st.write(f"Record your question below. Selected response language: **{st.session_state.language}**")
 
     audio_input = st.audio_input("Tap the microphone to record your question")
@@ -699,7 +884,7 @@ elif st.session_state.nav_page == "Voice Assistance":
 # PAGE 5: DIGITAL SAFETY CENTER
 # ==================================================
 elif st.session_state.nav_page == "Digital Safety Center":
-    st.markdown('<div class="section-heading">🛡️ Digital Safety Center</div>', unsafe_allow_html=True)
+    st.markdown('<div class="dd-sec-title">🛡️ Digital Safety Center</div>', unsafe_allow_html=True)
     tab_scam, tab_quiz, tab_tips = st.tabs(["Scam Checker", "Safety Quiz", "Safety Tips"])
 
     with tab_scam:
@@ -788,10 +973,9 @@ elif st.session_state.nav_page == "Digital Safety Center":
             target = t_col1 if idx % 2 == 0 else t_col2
             with target:
                 st.markdown(f"""
-                <div class="feature-card">
-                    <div class="card-icon">{icon}</div>
-                    <div class="card-title">{title}</div>
-                    <div class="card-desc">{desc}</div>
+                <div class="dd-mini-card" style="margin-bottom:12px;">
+                    <div class="dd-mini-title">{icon} {title}</div>
+                    <div class="dd-mini-desc">{desc}</div>
                 </div>
                 """, unsafe_allow_html=True)
 
@@ -799,30 +983,33 @@ elif st.session_state.nav_page == "Digital Safety Center":
 # PAGE 6: ABOUT DIGITAL DOST
 # ==================================================
 elif st.session_state.nav_page == "About":
-    st.markdown('<div class="section-heading">ℹ️ About Digital Dost</div>', unsafe_allow_html=True)
+    st.markdown('<div class="dd-sec-title">ℹ️ About Digital Dost</div>', unsafe_allow_html=True)
     a1, a2 = st.columns(2)
     with a1:
-        st.markdown("""
-        <div class="feature-card teal-top">
-            <div class="card-icon">🎯</div>
-            <div class="card-title">Our Mission</div>
-            <div class="card-desc">Bridge the digital divide by helping students, elders, and first-time smartphone users understand technology, forms, and online safety in English, Urdu, and Roman Urdu.</div>
+        st.markdown(f"""
+        <div class="dd-card">
+            {card_banner_svg("#0d9488", "#0f172a", "#2dd4bf", "Mission")}
+            <div class="dd-card-body">
+                <div class="dd-card-title">🎯 Our Mission</div>
+                <div class="dd-card-desc">Bridge the digital divide by helping students, elders, and first-time smartphone users understand technology, forms, and online safety in English, Urdu, and Roman Urdu.</div>
+            </div>
         </div>
         """, unsafe_allow_html=True)
     with a2:
-        st.markdown("""
-        <div class="feature-card">
-            <div class="card-icon">⚙️</div>
-            <div class="card-title">Technology Stack</div>
-            <div class="card-desc">Built with Python, Streamlit, Groq API (LLaMA & Whisper), gTTS voice synthesis, pypdf, Pillow, and custom responsive HTML/CSS.</div>
+        st.markdown(f"""
+        <div class="dd-card">
+            {card_banner_svg("#4f46e5", "#1e1b4b", "#818cf8", "Stack")}
+            <div class="dd-card-body">
+                <div class="dd-card-title">⚙️ Technology Stack</div>
+                <div class="dd-card-desc">Built with Python, Streamlit, Groq API (LLaMA & Whisper), gTTS voice synthesis, pypdf, Pillow, and custom SVG/CSS glassmorphism.</div>
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
     st.markdown("""
-    <div class="feature-card coral-top">
-        <div class="card-icon">👥</div>
-        <div class="card-title">Team Innovators</div>
-        <div class="card-desc">
+    <div class="dd-mini-card">
+        <div class="dd-mini-title">👥 Team Innovators</div>
+        <div class="dd-mini-desc">
             <b>Group Leader:</b> Mudassar Baig<br>
             <b>Team Members:</b> Iqra Fatima, Laiba Qazi, Tayyaba, Mahrukh Baig, Zainab Mahmood, Mudassar Baig
         </div>
@@ -834,7 +1021,7 @@ elif st.session_state.nav_page == "About":
 # ==================================================
 st.markdown(
     """
-    <div class="footer-box">
+    <div class="dd-footer">
         <strong>Digital Dost</strong> — Technology Made Simple for Everyone<br>
         Built by <strong>Team Innovators</strong> | Group Leader: <strong>Mudassar Baig</strong><br>
         Team Members: Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood • Mudassar Baig
