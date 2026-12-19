@@ -26,9 +26,10 @@ language = st.selectbox(
     ["Roman Urdu", "Urdu", "English"]
 )
 
-assistant_tab, form_tab = st.tabs([
+assistant_tab, form_tab, voice_tab = st.tabs([
     "💬 AI Digital Assistant",
-    "📄 AI Form Explainer"
+    "📄 AI Form Explainer",
+    "🎤 Voice Assistance"
 ])
 
 # ---------------- AI DIGITAL ASSISTANT ----------------
@@ -209,6 +210,66 @@ with form_tab:
 
                 except Exception as e:
                     st.error(f"Form explanation error: {e}")
+
+
+# ---------------- VOICE ASSISTANCE ----------------
+
+with voice_tab:
+    st.header("🎤 Talk to Digital Dost")
+
+    st.write(
+        "Speak your question and Digital Dost will help you "
+        "understand technology."
+    )
+
+    audio_file = st.audio_input("Record your question")
+
+    if audio_file:
+        st.audio(audio_file)
+
+        if st.button("Get Voice Answer", type="primary"):
+            try:
+                with st.spinner("Digital Dost is listening..."):
+
+                    transcription = client.audio.transcriptions.create(
+                        file=(
+                            "voice_question.wav",
+                            audio_file.getvalue()
+                        ),
+                        model="whisper-large-v3",
+                        response_format="text"
+                    )
+
+                    st.write("### Your Question")
+                    st.write(transcription)
+
+                    response = client.chat.completions.create(
+                        model="openai/gpt-oss-20b",
+                        messages=[
+                            {
+                                "role": "system",
+                                "content": (
+                                    "You are Digital Dost, a friendly "
+                                    "digital literacy assistant. "
+                                    "Explain everything step by step "
+                                    f"in simple {language}. "
+                                )
+                            },
+                            {
+                                "role": "user",
+                                "content": transcription
+                            }
+                        ]
+                    )
+
+                    answer = response.choices[0].message.content
+
+                    st.write("### Digital Dost's Answer")
+                    st.markdown(answer)
+
+            except Exception as e:
+                st.error(f"Voice Assistance Error: {e}")
+
 
 st.divider()
 st.caption("🤝 Digital Dost | Technology for Everyone")
