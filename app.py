@@ -17,32 +17,28 @@ st.set_page_config(
 )
 
 # ==================================================
-# AURORA GLASS UI CSS (SIDEBAR + DASHBOARD REDESIGN)
+# COHESIVE MODERN UI CSS (SIDEBAR RADIO FIX + ABOUT)
 # ==================================================
 CUSTOM_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg-canvas: #edf2f9;
+    --bg-canvas: #eef3fb;
     --surface: #ffffff;
     --ink: #0f172a;
     --muted: #475569;
-    --cyan: #06b6d4;
-    --indigo: #4f46e5;
-    --coral: #f43f5e;
 }
 
 html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Main Canvas */
+/* Main App Canvas */
 .stApp {
     background:
-        radial-gradient(circle at 12% 0%, rgba(6, 182, 212, 0.14) 0%, transparent 38%),
-        radial-gradient(circle at 90% 6%, rgba(124, 58, 237, 0.13) 0%, transparent 40%),
-        radial-gradient(circle at 50% 100%, rgba(244, 63, 94, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 10% 0%, rgba(14, 165, 233, 0.13) 0%, transparent 38%),
+        radial-gradient(circle at 92% 6%, rgba(99, 102, 241, 0.13) 0%, transparent 40%),
         var(--bg-canvas);
     color: var(--ink);
 }
@@ -66,28 +62,19 @@ p, label, .stMarkdown {
 }
 
 /* ==================================================
-   ATTRACTIVE SIDEBAR (NOT A PLAIN RADIO LIST)
+   SIDEBAR (GUARANTEED VISIBLE WORKSPACE TEXT)
 ================================================== */
 [data-testid="stSidebar"] {
-    background:
-        radial-gradient(circle at 20% 0%, rgba(6, 182, 212, 0.22) 0%, transparent 48%),
-        linear-gradient(180deg, #0b132b 0%, #1c2541 55%, #161b33 100%) !important;
+    background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 55%, #172554 100%) !important;
     border-right: 1px solid rgba(125, 211, 252, 0.25) !important;
-    box-shadow: 6px 0 28px rgba(11, 19, 43, 0.22);
-}
-
-[data-testid="stSidebar"] [data-testid="stMainBlockContainer"],
-[data-testid="stSidebar"] > div:first-child {
-    padding-top: 1rem;
 }
 
 .sidebar-brand-card {
-    background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(99, 102, 241, 0.26));
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(99, 102, 241, 0.28));
     border: 1px solid rgba(165, 243, 252, 0.35);
     border-radius: 18px;
-    padding: 16px;
+    padding: 15px;
     margin-bottom: 14px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
 }
 
 .sidebar-brand-top {
@@ -100,19 +87,19 @@ p, label, .stMarkdown {
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 22px;
-    box-shadow: 0 6px 14px rgba(6, 182, 212, 0.35);
+    flex-shrink: 0;
 }
 
 .sidebar-brand-name {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 800;
     color: #ffffff;
-    line-height: 1.1;
+    line-height: 1.15;
 }
 
 .sidebar-brand-sub {
@@ -127,26 +114,15 @@ p, label, .stMarkdown {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.9px;
-    color: #67e8f9 !important;
+    color: #7dd3fc !important;
     margin: 14px 0 8px 2px;
 }
 
-[data-testid="stSidebar"] label {
-    color: #e2e8f0 !important;
-    font-weight: 600 !important;
-}
-
-[data-testid="stSidebar"] hr {
-    border-color: rgba(148, 163, 184, 0.22) !important;
-    margin: 14px 0 !important;
-}
-
-/* Language Selectbox in Sidebar */
+/* Fix Selectbox in Sidebar */
 [data-testid="stSidebar"] [data-baseweb="select"] > div {
-    background: #ffffff !important;
-    border: 2px solid #22d3ee !important;
-    border-radius: 13px !important;
-    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.2);
+    background-color: #ffffff !important;
+    border: 2px solid #38bdf8 !important;
+    border-radius: 12px !important;
 }
 
 [data-testid="stSidebar"] [data-baseweb="select"] * {
@@ -154,49 +130,48 @@ p, label, .stMarkdown {
     font-weight: 600 !important;
 }
 
-/* Navigation Cards (Styled Radio Group) */
-[data-testid="stSidebar"] [role="radiogroup"] {
-    gap: 8px !important;
+/* Fix Radio Options in Sidebar - Always Crisp White Text */
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
 }
 
-[data-testid="stSidebar"] [role="radiogroup"] > label {
-    position: relative;
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(186, 230, 253, 0.22) !important;
     border-left: 4px solid transparent !important;
-    border-radius: 13px !important;
-    padding: 11px 14px !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
     margin: 0 !important;
-    transition: all 0.2s ease !important;
     cursor: pointer !important;
+    transition: all 0.18s ease !important;
 }
 
-[data-testid="stSidebar"] [role="radiogroup"] > label:hover {
-    background: rgba(34, 211, 238, 0.14) !important;
-    border-color: rgba(103, 232, 249, 0.55) !important;
-    border-left-color: #22d3ee !important;
-    transform: translateX(4px);
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:hover {
+    background: rgba(56, 189, 248, 0.20) !important;
+    border-left-color: #38bdf8 !important;
 }
 
-[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(95deg, rgba(6, 182, 212, 0.32), rgba(99, 102, 241, 0.36)) !important;
-    border-color: #67e8f9 !important;
-    border-left: 4px solid #22d3ee !important;
-    box-shadow: 0 8px 20px rgba(6, 182, 212, 0.24);
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) {
+    background: linear-gradient(95deg, rgba(14, 165, 233, 0.42), rgba(99, 102, 241, 0.48)) !important;
+    border-color: #7dd3fc !important;
+    border-left: 4px solid #38bdf8 !important;
 }
 
-[data-testid="stSidebar"] [role="radiogroup"] > label p {
+[data-testid="stSidebar"] [data-testid="stRadio"] label,
+[data-testid="stSidebar"] [data-testid="stRadio"] label * {
     color: #ffffff !important;
+    opacity: 1 !important;
     font-weight: 600 !important;
-    font-size: 0.94rem !important;
 }
 
 .sidebar-team-card {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 15px;
-    padding: 13px 14px;
-    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(186, 230, 253, 0.22);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 8px;
 }
 
 .sidebar-team-title {
@@ -207,7 +182,7 @@ p, label, .stMarkdown {
 }
 
 .sidebar-team-text {
-    color: #cbd5e1;
+    color: #e2e8f0;
     font-size: 0.78rem;
     line-height: 1.5;
 }
@@ -216,12 +191,12 @@ p, label, .stMarkdown {
    HERO SECTION
 ================================================== */
 .hero-box {
-    background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 48%, #7c3aed 100%);
+    background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 52%, #6d28d9 100%);
     border: 1px solid rgba(165, 243, 252, 0.35);
     border-radius: 24px;
     padding: 28px 34px;
     margin: 4px 0 20px 0;
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -229,16 +204,13 @@ p, label, .stMarkdown {
     flex-wrap: wrap;
 }
 
-.hero-text {
-    flex: 1;
-    min-width: 240px;
-}
+.hero-text { flex: 1; min-width: 240px; }
 
 .hero-badge {
     display: inline-block;
-    background: rgba(34, 211, 238, 0.2);
+    background: rgba(56, 189, 248, 0.22);
     border: 1px solid rgba(165, 243, 252, 0.5);
-    color: #cffafe !important;
+    color: #e0f2fe !important;
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.9px;
@@ -272,28 +244,29 @@ p, label, .stMarkdown {
 }
 
 /* ==================================================
-   FEATURE & LEARNING CARDS
+   CARDS & SECTIONS
 ================================================== */
 .feature-card {
     background: #ffffff;
     border: 1px solid #dbe4f0;
-    border-top: 4px solid #06b6d4;
+    border-top: 4px solid #0ea5e9;
     border-radius: 20px;
     padding: 22px;
     margin-bottom: 12px;
     min-height: 145px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .feature-card.indigo-top { border-top-color: #4f46e5; }
-.feature-card.violet-top { border-top-color: #8b5cf6; }
-.feature-card.coral-top  { border-top-color: #f43f5e; }
+.feature-card.violet-top { border-top-color: #7c3aed; }
+.feature-card.coral-top  { border-top-color: #e11d48; }
+.feature-card.teal-top   { border-top-color: #0d9488; }
 
 .feature-card:hover {
     transform: translateY(-4px);
     border-color: #4f46e5;
-    box-shadow: 0 14px 30px rgba(79, 70, 229, 0.14);
+    box-shadow: 0 14px 30px rgba(79, 70, 229, 0.13);
 }
 
 .card-icon { font-size: 30px; margin-bottom: 10px; }
@@ -305,7 +278,7 @@ p, label, .stMarkdown {
     font-weight: 800;
     color: #0f172a;
     margin: 22px 0 14px 0;
-    border-left: 4px solid #4f46e5;
+    border-left: 4px solid #2563eb;
     padding-left: 12px;
 }
 
@@ -322,17 +295,17 @@ p, label, .stMarkdown {
 
 .stButton > button,
 .stFormSubmitButton > button {
-    background: linear-gradient(95deg, #0891b2, #4f46e5) !important;
+    background: linear-gradient(95deg, #0284c7, #4f46e5) !important;
     border: none !important;
     border-radius: 13px !important;
     min-height: 46px;
     transition: all 0.2s ease !important;
-    box-shadow: 0 7px 18px rgba(79, 70, 229, 0.24) !important;
+    box-shadow: 0 7px 18px rgba(79, 70, 229, 0.22) !important;
 }
 
 .stButton > button:hover,
 .stFormSubmitButton > button:hover {
-    background: linear-gradient(95deg, #0e7490, #4338ca) !important;
+    background: linear-gradient(95deg, #0369a1, #4338ca) !important;
     transform: translateY(-2px) !important;
 }
 
@@ -352,7 +325,7 @@ p, label, .stMarkdown {
 }
 
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(95deg, #0891b2, #4f46e5) !important;
+    background: linear-gradient(95deg, #0284c7, #4f46e5) !important;
     color: #ffffff !important;
 }
 
@@ -364,12 +337,6 @@ p, label, .stMarkdown {
     caret-color: #4f46e5 !important;
     border: 1.5px solid #94a3b8 !important;
     border-radius: 12px !important;
-}
-
-.stTextInput input:focus,
-.stTextArea textarea:focus {
-    border-color: #4f46e5 !important;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
 }
 
 [data-testid="stChatInput"] {
@@ -441,19 +408,19 @@ ROBOT_SVG = """
 <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="ddGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="0%" stop-color="#38bdf8"/>
       <stop offset="100%" stop-color="#a78bfa"/>
     </linearGradient>
   </defs>
-  <circle cx="60" cy="60" r="54" stroke="#67e8f9" stroke-width="3" fill="rgba(255,255,255,0.12)"/>
-  <line x1="60" y1="18" x2="60" y2="30" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="60" cy="60" r="54" stroke="#7dd3fc" stroke-width="3" fill="rgba(255,255,255,0.12)"/>
+  <line x1="60" y1="18" x2="60" y2="30" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
   <circle cx="60" cy="15" r="5" fill="#fb7185"/>
   <rect x="28" y="30" width="64" height="50" rx="18" fill="#ffffff" stroke="url(#ddGrad)" stroke-width="3"/>
   <rect x="38" y="42" width="44" height="24" rx="10" fill="#0f172a"/>
-  <circle cx="50" cy="54" r="5" fill="#22d3ee"/>
-  <circle cx="70" cy="54" r="5" fill="#22d3ee"/>
-  <path d="M52 61 Q60 66 68 61" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-  <rect x="19" y="46" width="9" height="18" rx="4" fill="#22d3ee"/>
+  <circle cx="50" cy="54" r="5" fill="#38bdf8"/>
+  <circle cx="70" cy="54" r="5" fill="#38bdf8"/>
+  <path d="M52 61 Q60 66 68 61" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <rect x="19" y="46" width="9" height="18" rx="4" fill="#38bdf8"/>
   <rect x="92" y="46" width="9" height="18" rx="4" fill="#a78bfa"/>
   <rect x="44" y="84" width="32" height="12" rx="6" fill="#ffffff"/>
 </svg>
@@ -609,7 +576,8 @@ with st.sidebar:
         "AI Digital Assistant",
         "AI Form Explainer",
         "Voice Assistance",
-        "Digital Safety Center"
+        "Digital Safety Center",
+        "About"
     ]
     st.session_state.nav_page = st.radio(
         "Navigation",
@@ -962,6 +930,41 @@ elif st.session_state.nav_page == "Digital Safety Center":
                     <div class="card-desc">{desc}</div>
                 </div>
                 """, unsafe_allow_html=True)
+
+# ==================================================
+# PAGE 6: ABOUT DIGITAL DOST
+# ==================================================
+elif st.session_state.nav_page == "About":
+    st.markdown('<div class="section-heading">ℹ️ About Digital Dost</div>', unsafe_allow_html=True)
+
+    a1, a2 = st.columns(2)
+    with a1:
+        st.markdown("""
+        <div class="feature-card teal-top">
+            <div class="card-icon">🎯</div>
+            <div class="card-title">Our Mission</div>
+            <div class="card-desc">Bridge the digital divide by helping students, elders, and first-time smartphone users understand technology, forms, and online safety in English, Urdu, and Roman Urdu.</div>
+        </div>
+        """, unsafe_allow_html=True)
+    with a2:
+        st.markdown("""
+        <div class="feature-card indigo-top">
+            <div class="card-icon">⚙️</div>
+            <div class="card-title">Technology Stack</div>
+            <div class="card-desc">Built with Python, Streamlit, Groq API (LLaMA & Whisper), gTTS voice synthesis, pypdf, Pillow, and custom responsive HTML/CSS.</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="feature-card violet-top">
+        <div class="card-icon">👥</div>
+        <div class="card-title">Team Innovators</div>
+        <div class="card-desc">
+            <b>Group Leader:</b> Mudassar Baig<br>
+            <b>Team Members:</b> Iqra Fatima, Laiba Qazi, Tayyaba, Mahrukh Baig, Zainab Mahmood, Mudassar Baig
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 # ==================================================
 # FOOTER
