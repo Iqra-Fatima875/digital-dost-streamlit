@@ -269,6 +269,35 @@ p, label, .stMarkdown, .stCaption {
 .dd-card-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
 .dd-card-desc { font-size: 0.91rem; color: #94a3b8; line-height: 1.55; min-height: 44px; }
 
+.dd-banner {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(139, 92, 246, 0.16));
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    border-radius: 16px;
+    padding: 14px 18px;
+    color: #f1f5f9;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+.dd-banner-ok {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.92));
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    border-radius: 14px;
+    padding: 12px 16px;
+    color: #a7f3d0;
+    font-weight: 600;
+    margin: 10px 0 12px 0;
+}
+.dd-result-box {
+    background: linear-gradient(180deg, rgba(17, 25, 45, 0.96), rgba(11, 17, 32, 0.98));
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin: 12px 0 16px 0;
+    color: #f1f5f9;
+    line-height: 1.7;
+}
+
 .dd-about-card {
     background: linear-gradient(160deg, rgba(19, 28, 49, 0.92), rgba(11, 16, 31, 0.96));
     border: 1px solid rgba(148, 163, 184, 0.22);
@@ -367,11 +396,11 @@ p, label, .stMarkdown, .stCaption {
 [data-testid="stAudioInput"],
 [data-testid="stAudioInput"] > div,
 [data-testid="stAudioInput"] section {
-    background: linear-gradient(135deg, #0f172a 0%, #172038 100%) !important;
-    border: 1px solid rgba(56, 189, 248, 0.38) !important;
-    border-radius: 16px !important;
+    background: linear-gradient(135deg, #0d1528 0%, #16213c 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.42) !important;
+    border-radius: 18px !important;
     color: #f8fafc !important;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42) !important;
 }
 [data-testid="stAudio"] audio {
     width: 100% !important;
@@ -379,30 +408,40 @@ p, label, .stMarkdown, .stCaption {
     border-radius: 12px !important;
 }
 [data-testid="stAudioInput"] * {
-    color: #f8fafc !important;
-    -webkit-text-fill-color: #f8fafc !important;
+    color: #e2e8f0 !important;
+    -webkit-text-fill-color: #e2e8f0 !important;
+}
+[data-testid="stAudioInput"] [data-testid="stAudioInputWaveSurfer"] + div,
+[data-testid="stAudioInput"] span {
+    background: transparent !important;
+    color: #38bdf8 !important;
+    -webkit-text-fill-color: #38bdf8 !important;
 }
 [data-testid="stAudioInput"] button {
     background: linear-gradient(135deg, #0ea5e9, #8b5cf6) !important;
     border-radius: 999px !important;
 }
 
-/* Dark Glass Alerts (info, success, warning, error) */
-[data-testid="stAlert"] {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(23, 32, 56, 0.94)) !important;
-    border: 1px solid rgba(56, 189, 248, 0.35) !important;
-    border-radius: 14px !important;
-    color: #f8fafc !important;
+/* File Uploader High Contrast */
+[data-testid="stFileUploader"],
+[data-testid="stFileUploader"] section {
+    background: linear-gradient(135deg, rgba(13, 21, 40, 0.96), rgba(20, 29, 54, 0.96)) !important;
+    border: 2px dashed rgba(56, 189, 248, 0.5) !important;
+    border-radius: 18px !important;
+    padding: 18px !important;
 }
-[data-testid="stAlert"] * {
-    color: #f8fafc !important;
-    -webkit-text-fill-color: #f8fafc !important;
+[data-testid="stFileUploader"] *,
+[data-testid="stFileUploader"] span,
+[data-testid="stFileUploader"] small {
+    color: #e2e8f0 !important;
+    -webkit-text-fill-color: #e2e8f0 !important;
 }
-
-[data-testid="stFileUploader"] {
-    background: rgba(15, 23, 42, 0.85);
-    border: 2px dashed rgba(56, 189, 248, 0.45);
-    border-radius: 16px; padding: 16px;
+[data-testid="stFileUploader"] button {
+    background: linear-gradient(90deg, #0ea5e9, #8b5cf6) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
 }
 
 [data-testid="stChatMessage"] {
@@ -492,7 +531,7 @@ if "nav_page" not in st.session_state:
     st.session_state.nav_page = "Home Dashboard"
 
 # ==================================================
-# BACKEND HELPERS (GROQ + AUTO MODEL DISCOVERY + OCR FALLBACK)
+# BACKEND HELPERS (GROQ + AUTO MODEL DISCOVERY)
 # ==================================================
 def get_groq_client():
     api_key = st.secrets.get("GROQ_API_KEY", None)
@@ -561,7 +600,7 @@ def language_instruction(lang: str) -> str:
 def ask_groq(prompt: str, lang: str, system_role: str = "", messages_history=None) -> str:
     api_key = st.secrets.get("GROQ_API_KEY", None)
     if not api_key:
-        return "⚠️ GROQ_API_KEY is missing in Streamlit Secrets. Add it in App Settings → Secrets."
+        return "Add GROQ_API_KEY in Streamlit Secrets to enable AI responses."
     client = Groq(api_key=api_key)
     sys_msg = f"You are Digital Dost, a friendly AI digital literacy assistant. {language_instruction(lang)} {system_role}"
     messages = [{"role": "system", "content": sys_msg}]
@@ -579,13 +618,13 @@ def ask_groq(prompt: str, lang: str, system_role: str = "", messages_history=Non
             max_tokens=1024
         )
         return response.choices[0].message.content
-    except Exception as e:
-        return f"⚠️ AI Error ({model_id}): {str(e)}"
+    except Exception:
+        return "Unable to generate a response right now. Please try again."
 
 def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, lang: str) -> str:
     api_key = st.secrets.get("GROQ_API_KEY", None)
     if not api_key:
-        return "⚠️ GROQ_API_KEY is missing in Streamlit Secrets."
+        return ""
     client = Groq(api_key=api_key)
     vision_model = pick_vision_model(api_key)
 
@@ -621,11 +660,7 @@ def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, 
             lang
         )
 
-    return (
-        "ℹ️ Your current Groq API key does not have an active vision model enabled, "
-        "and local OCR is unavailable on this cloud container. "
-        "For best results, upload a **PDF** in the next tab, or paste/type the form text into **AI Assistant**."
-    )
+    return ""
 
 def text_to_speech_bytes(text: str, lang: str):
     try:
@@ -653,8 +688,8 @@ def transcribe_audio_groq(audio_bytes: bytes, lang: str) -> str:
             language=whisper_lang
         )
         return transcription.text
-    except Exception as e:
-        return f"ERROR: {str(e)}"
+    except Exception:
+        return ""
 
 def extract_pdf_text(uploaded_file) -> str:
     reader = PdfReader(uploaded_file)
@@ -887,11 +922,12 @@ elif page == "AI Form Explainer":
                 with st.spinner("Analyzing image..."):
                     img_bytes = uploaded_img.getvalue()
                     result = analyze_image_with_groq(img_bytes, uploaded_img.type, user_note, lang)
-                st.success("Analysis Complete")
-                st.markdown(result)
-                audio_out = text_to_speech_bytes(result, lang)
-                if audio_out:
-                    st.audio(audio_out, format="audio/mp3")
+                if result:
+                    st.markdown('<div class="dd-banner-ok">Analysis Complete</div>', unsafe_allow_html=True)
+                    st.markdown(f'<div class="dd-result-box">{result}</div>', unsafe_allow_html=True)
+                    audio_out = text_to_speech_bytes(result, lang)
+                    if audio_out:
+                        st.audio(audio_out, format="audio/mp3")
 
     with tab2:
         uploaded_pdf = st.file_uploader("Upload a PDF file", type=["pdf"])
@@ -899,31 +935,32 @@ elif page == "AI Form Explainer":
             if st.button("Summarize & Explain PDF", use_container_width=True):
                 with st.spinner("Reading PDF..."):
                     pdf_text = extract_pdf_text(uploaded_pdf)
-                    if not pdf_text.strip():
-                        st.warning("No readable text found in this PDF. Try uploading a screenshot/photo instead.")
-                    else:
+                    if pdf_text.strip():
                         prompt = f"Explain this PDF document simply, highlight key points, requirements, and deadlines:\n\n{pdf_text[:6000]}"
                         result = ask_groq(prompt, lang)
-                        st.markdown(result)
+                        st.markdown(f'<div class="dd-result-box">{result}</div>', unsafe_allow_html=True)
 
 # ==================================================
 # PAGE 4: VOICE ASSISTANCE
 # ==================================================
 elif page == "Voice Assistance":
     section_header("Voice Assistance")
-    st.info("Record your voice question below to get an instant spoken and written answer.")
+    st.markdown(
+        '<div class="dd-banner">Record your voice question below to get an instant spoken and written answer.</div>',
+        unsafe_allow_html=True
+    )
 
     audio_input = st.audio_input("Tap the microphone to record your question")
     if audio_input:
         if st.button("Transcribe & Answer", use_container_width=True):
             with st.spinner("Listening & generating answer..."):
                 transcript = transcribe_audio_groq(audio_input.getvalue(), lang)
-                if transcript.startswith("ERROR:"):
-                    st.error(transcript)
-                else:
-                    st.markdown(f"**You asked:** {transcript}")
+                if transcript:
                     ans = ask_groq(transcript, lang)
-                    st.markdown(ans)
+                    st.markdown(
+                        f'<div class="dd-result-box"><strong>You asked:</strong> {transcript}<br><br>{ans}</div>',
+                        unsafe_allow_html=True
+                    )
                     tts_bytes = text_to_speech_bytes(ans, lang)
                     if tts_bytes:
                         st.audio(tts_bytes, format="audio/mp3")
@@ -945,7 +982,7 @@ elif page == "Digital Safety Center":
                         f"Give a clear SAFE / SUSPICIOUS / DANGEROUS verdict and explain why simply:\n\n{sus_msg}"
                     )
                     verdict = ask_groq(scam_prompt, lang)
-                st.markdown(verdict)
+                st.markdown(f'<div class="dd-result-box">{verdict}</div>', unsafe_allow_html=True)
 
     with tab_quiz:
         with st.form("safety_quiz_form"):
@@ -972,7 +1009,10 @@ elif page == "Digital Safety Center":
                     score += 1
                 if "phishing/scam" in q2:
                     score += 1
-                st.success(f"You scored {score} / 2! Always protect your OTPs and avoid unknown links.")
+                st.markdown(
+                    f'<div class="dd-banner-ok">You scored {score} / 2! Always protect your OTPs and avoid unknown links.</div>',
+                    unsafe_allow_html=True
+                )
 
 # ==================================================
 # PAGE 6: ABOUT
