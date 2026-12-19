@@ -24,6 +24,7 @@ CUSTOM_CSS = """
 html, body, [class*="css"] {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color-scheme: dark;
+    overflow-x: hidden;
 }
 
 .stApp {
@@ -38,6 +39,10 @@ html, body, [class*="css"] {
 [data-testid="stHeader"] {
     background: rgba(6, 9, 19, 0.65) !important;
     backdrop-filter: blur(14px);
+}
+
+[data-testid="stToolbar"] {
+    opacity: 0.72;
 }
 
 [data-testid="stBottom"],
@@ -296,6 +301,7 @@ p, label, .stMarkdown, .stCaption {
     margin: 12px 0 16px 0;
     color: #f1f5f9;
     line-height: 1.7;
+    overflow-wrap: break-word;
 }
 
 .dd-about-card {
@@ -473,6 +479,50 @@ p, label, .stMarkdown, .stCaption {
     border-top: 1px solid rgba(148, 163, 184, 0.18);
     color: #cbd5e1 !important;
     font-size: 0.85rem;
+}
+
+/* ==================================================
+   MOBILE RESPONSIVE OVERRIDES
+================================================== */
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"] {
+        padding: 0.75rem 0.9rem 5rem 0.9rem !important;
+    }
+
+    .dd-hero {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 20px 18px !important;
+        border-radius: 20px !important;
+        gap: 14px !important;
+    }
+
+    .dd-hero-left {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .dd-hero-sub {
+        font-size: 0.92rem !important;
+        overflow-wrap: break-word !important;
+    }
+
+    .dd-hero-art {
+        align-self: center !important;
+    }
+
+    .dd-hero-art svg {
+        width: 112px !important;
+        height: 100px !important;
+    }
+
+    .dd-sec-heading {
+        font-size: 1.24rem !important;
+    }
+
+    .dd-card-desc {
+        min-height: 0 !important;
+    }
 }
 </style>
 """
