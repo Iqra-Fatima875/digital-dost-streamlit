@@ -76,21 +76,21 @@ p, label, .stMarkdown, .stCaption {
 }
 
 /* ==================================================
-   SIDEBAR & ANIMATED CARD NAVIGATION
+   SIDEBAR (EXECUTIVE / PRO SAAS)
 ================================================== */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #090e1c 0%, #0f172a 55%, #070b14 100%) !important;
-    border-right: 1px solid rgba(56, 189, 248, 0.22) !important;
+    background: linear-gradient(180deg, #070b16 0%, #0d1426 55%, #060912 100%) !important;
+    border-right: 1px solid rgba(148, 163, 184, 0.16) !important;
 }
 
 .dd-side-brand {
     position: relative;
-    background: linear-gradient(120deg, rgba(14, 165, 233, 0.22), rgba(139, 92, 246, 0.28), rgba(16, 185, 129, 0.18));
+    background: linear-gradient(125deg, rgba(14, 165, 233, 0.16), rgba(139, 92, 246, 0.20), rgba(15, 23, 42, 0.92));
     background-size: 220% 220%;
-    animation: ddBorderShift 7s ease infinite;
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    border-radius: 20px;
-    padding: 16px;
+    animation: ddBorderShift 8s ease infinite;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    border-radius: 18px;
+    padding: 15px 16px;
     margin-bottom: 18px;
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
@@ -98,93 +98,90 @@ p, label, .stMarkdown, .stCaption {
 .dd-side-row { display: flex; align-items: center; gap: 13px; }
 
 .dd-side-logo {
-    width: 48px; height: 48px; border-radius: 15px;
-    background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+    width: 44px; height: 44px; border-radius: 13px;
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
     display: flex; align-items: center; justify-content: center;
-    animation: ddPulseGlow 3.2s ease-in-out infinite;
+    animation: ddPulseGlow 3.6s ease-in-out infinite;
     flex-shrink: 0;
 }
 
-.dd-side-title { font-size: 1.25rem; font-weight: 700; color: #ffffff; line-height: 1.1; }
+.dd-side-title { font-size: 1.16rem; font-weight: 700; color: #f8fafc; line-height: 1.12; letter-spacing: -0.02em; }
 .dd-side-tag {
-    font-size: 0.73rem; font-weight: 600; letter-spacing: 0.04em;
-    color: #38bdf8; margin-top: 4px;
+    font-size: 0.71rem; font-weight: 500; letter-spacing: 0.03em;
+    color: #94a3b8; margin-top: 3px;
 }
 
 .dd-side-label {
-    font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.15em; color: #94a3b8 !important;
-    margin: 18px 0 9px 4px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.67rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #64748b !important;
+    margin: 18px 0 8px 4px;
 }
 
 [data-testid="stSidebar"] [data-baseweb="select"] > div {
-    background: linear-gradient(180deg, #131c33 0%, #0e1526 100%) !important;
-    border: 1px solid rgba(56, 189, 248, 0.35) !important;
-    border-radius: 14px !important;
+    background: #0d1527 !important;
+    border: 1px solid rgba(148, 163, 184, 0.24) !important;
+    border-radius: 12px !important;
 }
 [data-testid="stSidebar"] [data-baseweb="select"] * {
-    color: #f8fafc !important; font-weight: 600 !important;
+    color: #e2e8f0 !important; font-weight: 500 !important; font-size: 0.9rem !important;
 }
 
-[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label {
-    position: relative;
-    display: flex !important;
-    align-items: center !important;
-    background: rgba(15, 23, 42, 0.78) !important;
-    border: 1px solid rgba(148, 163, 184, 0.16) !important;
-    border-radius: 15px !important;
-    padding: 12px 15px !important;
-    margin: 0 !important;
-    cursor: pointer !important;
-    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"] {
-    position: absolute !important;
-    opacity: 0 !important;
-    width: 0 !important;
-    height: 0 !important;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label > div:first-child:not(:has(p)):not(:has(span)) {
-    display: none !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:hover {
-    background: rgba(14, 165, 233, 0.16) !important;
-    border-color: rgba(56, 189, 248, 0.55) !important;
-    transform: translateX(6px);
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(105deg, rgba(14, 165, 233, 0.28), rgba(139, 92, 246, 0.34)) !important;
-    border: 1px solid rgba(56, 189, 248, 0.85) !important;
-    box-shadow: 0 10px 26px rgba(14, 165, 233, 0.24), inset 4px 0 0 #38bdf8;
-    transform: translateX(4px);
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label,
-[data-testid="stSidebar"] [data-testid="stRadio"] label * {
-    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif !important;
-    color: #f8fafc !important;
+/* Sidebar Nav Buttons (no radio circles) */
+[data-testid="stSidebar"] .stButton > button {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    background: rgba(15, 23, 42, 0.55) !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(148, 163, 184, 0.12) !important;
+    border-radius: 12px !important;
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 6px !important;
+    box-shadow: none !important;
+    font-family: 'Space Grotesk', system-ui, sans-serif !important;
     font-weight: 600 !important;
-    font-size: 0.94rem !important;
+    font-size: 0.9rem !important;
+    transition: all 0.2s ease !important;
+}
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    color: #ffffff !important;
+    transform: translateX(4px) !important;
+}
+
+.dd-nav-active {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    background: linear-gradient(95deg, rgba(14, 165, 233, 0.22), rgba(124, 58, 237, 0.24));
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    box-shadow: 0 8px 22px rgba(14, 165, 233, 0.18), inset 3px 0 0 #38bdf8;
+    color: #ffffff;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
 }
 
 .dd-side-team {
-    background: rgba(15, 23, 42, 0.78);
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    border-radius: 16px;
-    padding: 13px 15px;
-    margin-top: 14px;
+    background: rgba(13, 21, 39, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-top: 16px;
 }
-.dd-side-team strong { font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif; color: #38bdf8; font-size: 0.88rem; }
-.dd-side-team p { font-size: 0.77rem; color: #cbd5e1 !important; margin: 5px 0 0 0; line-height: 1.55; }
+.dd-side-team strong {
+    display: flex; align-items: center; gap: 7px;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    color: #e2e8f0; font-size: 0.84rem; letter-spacing: 0.01em;
+}
+.dd-side-team p { font-size: 0.76rem; color: #94a3b8 !important; margin: 6px 0 0 0; line-height: 1.55; }
 
 /* ==================================================
    SECTION HEADINGS, HERO BANNER & CARDS
@@ -284,8 +281,8 @@ p, label, .stMarkdown, .stCaption {
     border-radius: 999px;
 }
 
-/* Buttons, Tabs, Forms & Inputs */
-.stButton > button, .stFormSubmitButton > button {
+/* Main Action Buttons, Tabs, Forms & Inputs */
+[data-testid="stMain"] .stButton > button, .stFormSubmitButton > button {
     background: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 100%) !important;
     color: #ffffff !important; font-weight: 700 !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
@@ -293,7 +290,7 @@ p, label, .stMarkdown, .stCaption {
     box-shadow: 0 8px 24px rgba(139, 92, 246, 0.32) !important;
     transition: all 0.2s ease !important;
 }
-.stButton > button:hover, .stFormSubmitButton > button:hover {
+[data-testid="stMain"] .stButton > button:hover, .stFormSubmitButton > button:hover {
     filter: brightness(1.12); transform: translateY(-2px) !important;
 }
 
@@ -360,11 +357,20 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 # CUSTOM VECTOR LOGO & ILLUSTRATED GRAPHICS
 # ==================================================
 BRAND_LOGO_SVG = (
-    '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
-    '<path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" '
-    'fill="#ffffff" stroke="#e0f2fe" stroke-width="1.5" stroke-linejoin="round"/>'
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6L12 2.5Z" '
+    'fill="#ffffff" stroke="#e0f2fe" stroke-width="1.2" stroke-linejoin="round"/>'
     '</svg>'
 )
+
+NAV_ICONS = {
+    "Home Dashboard": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>',
+    "AI Digital Assistant": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    "AI Form Explainer": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+    "Voice Assistance": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>',
+    "Digital Safety Center": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v6.5c0 5.2-3.4 9.5-8 11-4.6-1.5-8-5.8-8-11V5.5L12 2z"/><path d="M9 12l2 2 4-4"/></svg>',
+    "About": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
+}
 
 HERO_ILLUSTRATION_SVG = (
     '<svg width="142" height="126" viewBox="0 0 140 124" fill="none" xmlns="http://www.w3.org/2000/svg">'
@@ -518,16 +524,14 @@ def extract_pdf_text(uploaded_file) -> str:
 # ==================================================
 # SIDEBAR NAVIGATION & LANGUAGE SELECTOR
 # ==================================================
-nav_map = {
-    "✨  Home Dashboard": "Home Dashboard",
-    "💬  AI Digital Assistant": "AI Digital Assistant",
-    "📄  AI Form Explainer": "AI Form Explainer",
-    "🎙️  Voice Assistance": "Voice Assistance",
-    "🛡️  Digital Safety Center": "Digital Safety Center",
-    "💡  About Digital Dost": "About"
-}
-nav_labels = list(nav_map.keys())
-current_label = next((k for k, v in nav_map.items() if v == st.session_state.nav_page), nav_labels[0])
+nav_items = [
+    ("Home Dashboard", "Home Dashboard"),
+    ("AI Digital Assistant", "AI Assistant"),
+    ("AI Form Explainer", "Form Explainer"),
+    ("Voice Assistance", "Voice AI"),
+    ("Digital Safety Center", "Safety Center"),
+    ("About", "About Digital Dost"),
+]
 
 with st.sidebar:
     st.markdown(
@@ -535,12 +539,17 @@ with st.sidebar:
         f'<div class="dd-side-row">'
         f'<div class="dd-side-logo">{BRAND_LOGO_SVG}</div>'
         f'<div><div class="dd-side-title">Digital Dost</div>'
-        f'<div class="dd-side-tag">Smart AI Tech Companion</div></div>'
+        f'<div class="dd-side-tag">AI Literacy Suite</div></div>'
         f'</div></div>',
         unsafe_allow_html=True
     )
 
-    st.markdown('<div class="dd-side-label">🌐 Choose Language</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="dd-side-label">'
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>'
+        'Language</div>',
+        unsafe_allow_html=True
+    )
     st.session_state.language = st.selectbox(
         "Language",
         ["English", "Urdu", "Roman Urdu"],
@@ -548,19 +557,29 @@ with st.sidebar:
         label_visibility="collapsed"
     )
 
-    st.markdown('<div class="dd-side-label">🧭 Navigation Menu</div>', unsafe_allow_html=True)
-    selected_label = st.radio(
-        "Navigation",
-        nav_labels,
-        index=nav_labels.index(current_label),
-        label_visibility="collapsed"
+    st.markdown(
+        '<div class="dd-side-label">'
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
+        'Workspace</div>',
+        unsafe_allow_html=True
     )
-    st.session_state.nav_page = nav_map[selected_label]
+
+    for page_key, label in nav_items:
+        icon_svg = NAV_ICONS[page_key]
+        if st.session_state.nav_page == page_key:
+            st.markdown(
+                f'<div class="dd-nav-active">{icon_svg}<span>{label}</span></div>',
+                unsafe_allow_html=True
+            )
+        else:
+            if st.button(f"{label}", key=f"nav_{page_key}", use_container_width=True):
+                st.session_state.nav_page = page_key
+                st.rerun()
 
     st.markdown(
         '<div class="dd-side-team">'
-        '<strong>🚀 Built for Everyone</strong>'
-        '<p>Simplifying smartphones, online forms, and digital safety in English, Urdu & Roman Urdu.</p>'
+        '<strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Team Innovators</strong>'
+        '<p>Guided tech literacy, OCR form decoding & scam defense in English, Urdu, and Roman Urdu.</p>'
         '</div>',
         unsafe_allow_html=True
     )
@@ -578,7 +597,7 @@ if page == "Home Dashboard":
     st.markdown(
         f'<div class="dd-hero">'
         f'<div class="dd-hero-left">'
-        f'<div class="dd-pill">✨ AI-Powered Digital Companion</div>'
+        f'<div class="dd-pill">AI-Powered Digital Companion</div>'
         f'<h1 class="dd-hero-title">Digital Dost</h1>'
         f'<p class="dd-hero-sub">Technology made simple for everyone. Ask questions, understand complex forms & PDFs, '
         f'listen to voice explanations, and stay safe from online scams—in your own language.</p>'
@@ -588,7 +607,7 @@ if page == "Home Dashboard":
         unsafe_allow_html=True
     )
 
-    section_header("⚡ Explore Smart Tools")
+    section_header("Explore Smart Tools")
 
     chat_svg = '<circle cx="30" cy="30" r="24" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2.5"/><path d="M20 26h20M20 34h13" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>'
     doc_svg = '<rect x="14" y="8" width="32" height="44" rx="6" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="2.5"/><path d="M22 21h16M22 30h16M22 39h10" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>'
@@ -602,7 +621,7 @@ if page == "Home Dashboard":
             f'<div class="dd-card">'
             f'{feature_visual_banner("#0c4a6e", "#1e1b4b", "#38bdf8", chat_svg, "b1")}'
             f'<div class="dd-card-body">'
-            f'<div class="dd-card-title">💬 AI Digital Assistant</div>'
+            f'<div class="dd-card-title">AI Digital Assistant</div>'
             f'<div class="dd-card-desc">Step-by-step guidance for mobile apps, Gmail, WhatsApp, banking, and internet settings.</div>'
             f'</div></div>',
             unsafe_allow_html=True
@@ -617,7 +636,7 @@ if page == "Home Dashboard":
             f'<div class="dd-card">'
             f'{feature_visual_banner("#064e3b", "#0f172a", "#34d399", mic_svg, "b3")}'
             f'<div class="dd-card-body">'
-            f'<div class="dd-card-title">🎙️ Voice Assistance</div>'
+            f'<div class="dd-card-title">Voice Assistance</div>'
             f'<div class="dd-card-desc">Speak your question or listen to clear audio answers without needing to read long text.</div>'
             f'</div></div>',
             unsafe_allow_html=True
@@ -631,7 +650,7 @@ if page == "Home Dashboard":
             f'<div class="dd-card">'
             f'{feature_visual_banner("#3b0764", "#0f172a", "#c084fc", doc_svg, "b2")}'
             f'<div class="dd-card-body">'
-            f'<div class="dd-card-title">📄 AI Form & PDF Explainer</div>'
+            f'<div class="dd-card-title">AI Form & PDF Explainer</div>'
             f'<div class="dd-card-desc">Upload a photo of any form, bill, or PDF document to get an easy breakdown of what to do.</div>'
             f'</div></div>',
             unsafe_allow_html=True
@@ -646,7 +665,7 @@ if page == "Home Dashboard":
             f'<div class="dd-card">'
             f'{feature_visual_banner("#4c0519", "#1e1b4b", "#fb7185", shield_svg, "b4")}'
             f'<div class="dd-card-body">'
-            f'<div class="dd-card-title">🛡️ Digital Safety Center</div>'
+            f'<div class="dd-card-title">Digital Safety Center</div>'
             f'<div class="dd-card-desc">Check suspicious SMS/WhatsApp links for fraud and test your cyber safety knowledge.</div>'
             f'</div></div>',
             unsafe_allow_html=True
@@ -659,7 +678,7 @@ if page == "Home Dashboard":
 # PAGE 2: AI DIGITAL ASSISTANT
 # ==================================================
 elif page == "AI Digital Assistant":
-    section_header("💬 AI Digital Assistant")
+    section_header("AI Digital Assistant")
     st.caption(f"Currently responding in **{lang}**. Ask any tech or smartphone question below.")
 
     q_cols = st.columns(3)
@@ -679,7 +698,7 @@ elif page == "AI Digital Assistant":
         with st.chat_message(msg["role"], avatar="✨" if msg["role"] == "assistant" else "👤"):
             st.markdown(msg["content"])
             if msg["role"] == "assistant":
-                if st.button("🔊 Listen", key=f"tts_{i}"):
+                if st.button("Listen", key=f"tts_{i}"):
                     audio_data = text_to_speech_bytes(msg["content"], lang)
                     if audio_data:
                         st.audio(audio_data, format="audio/mp3")
@@ -693,7 +712,7 @@ elif page == "AI Digital Assistant":
         st.rerun()
 
     if st.session_state.chat_history:
-        if st.button("🗑️ Clear Conversation"):
+        if st.button("Clear Conversation"):
             st.session_state.chat_history = []
             st.rerun()
 
@@ -701,15 +720,15 @@ elif page == "AI Digital Assistant":
 # PAGE 3: AI FORM & DOCUMENT EXPLAINER
 # ==================================================
 elif page == "AI Form Explainer":
-    section_header("📄 AI Form & Document Explainer")
-    tab1, tab2 = st.tabs(["🖼️ Upload Image / Photo", "📑 Upload PDF Document"])
+    section_header("AI Form & Document Explainer")
+    tab1, tab2 = st.tabs(["Upload Image / Photo", "Upload PDF Document"])
 
     with tab1:
         uploaded_img = st.file_uploader("Upload a clear photo of a form, receipt, or notice", type=["png", "jpg", "jpeg", "webp"])
         user_note = st.text_input("Specific question about this image (optional)", placeholder="e.g., What documents do I need to attach?")
         if uploaded_img:
             st.image(uploaded_img, caption="Uploaded Document Preview", width=360)
-            if st.button("✨ Explain Image", use_container_width=True):
+            if st.button("Explain Image", use_container_width=True):
                 with st.spinner("Analyzing image..."):
                     img_bytes = uploaded_img.getvalue()
                     result = analyze_image_with_groq(img_bytes, uploaded_img.type, user_note, lang)
@@ -722,7 +741,7 @@ elif page == "AI Form Explainer":
     with tab2:
         uploaded_pdf = st.file_uploader("Upload a PDF file", type=["pdf"])
         if uploaded_pdf:
-            if st.button("✨ Summarize & Explain PDF", use_container_width=True):
+            if st.button("Summarize & Explain PDF", use_container_width=True):
                 with st.spinner("Reading PDF..."):
                     pdf_text = extract_pdf_text(uploaded_pdf)
                     if not pdf_text.strip():
@@ -736,12 +755,12 @@ elif page == "AI Form Explainer":
 # PAGE 4: VOICE ASSISTANCE
 # ==================================================
 elif page == "Voice Assistance":
-    section_header("🎙️ Voice Assistance")
+    section_header("Voice Assistance")
     st.info("Record your voice question below to get an instant spoken and written answer.")
 
     audio_input = st.audio_input("Tap the microphone to record your question")
     if audio_input:
-        if st.button("🎧 Transcribe & Answer", use_container_width=True):
+        if st.button("Transcribe & Answer", use_container_width=True):
             with st.spinner("Listening & generating answer..."):
                 transcript = transcribe_audio_groq(audio_input.getvalue(), lang)
                 if transcript.startswith("ERROR:"):
@@ -758,12 +777,12 @@ elif page == "Voice Assistance":
 # PAGE 5: DIGITAL SAFETY CENTER
 # ==================================================
 elif page == "Digital Safety Center":
-    section_header("🛡️ Digital Safety & Scam Checker")
-    tab_scam, tab_quiz = st.tabs(["🔍 Suspicious Message / Link Checker", "🧠 Quick Safety Quiz"])
+    section_header("Digital Safety & Scam Checker")
+    tab_scam, tab_quiz = st.tabs(["Suspicious Message / Link Checker", "Quick Safety Quiz"])
 
     with tab_scam:
         sus_msg = st.text_area("Paste any suspicious SMS, WhatsApp message, or email here:", height=130)
-        if st.button("🛡️ Check for Scam", use_container_width=True):
+        if st.button("Check for Scam", use_container_width=True):
             if sus_msg.strip():
                 with st.spinner("Scanning for fraud indicators..."):
                     scam_prompt = (
@@ -804,11 +823,11 @@ elif page == "Digital Safety Center":
 # PAGE 6: ABOUT
 # ==================================================
 elif page == "About":
-    section_header("💡 About Digital Dost")
+    section_header("About Digital Dost")
     st.markdown(
         f'<div class="dd-hero" style="padding:24px 28px;background:radial-gradient(circle at 85% 25%, rgba(139,92,246,0.42), transparent 55%),linear-gradient(135deg,#0d1429 0%,#1a163b 60%,#121b33 100%);">'
         f'<div class="dd-hero-left">'
-        f'<div class="dd-pill">🌐 Inclusive AI Mission</div>'
+        f'<div class="dd-pill">Inclusive AI Mission</div>'
         f'<h2 style="margin:0 0 8px 0;">Technology Made Simple for Everyone</h2>'
         f'<p class="dd-hero-sub" style="margin:0;">Digital Dost bridges the digital literacy gap for students, elders, and first-time smartphone users with voice guidance, form explanations, and scam protection.</p>'
         f'<div class="dd-chip-row">'
@@ -824,16 +843,16 @@ elif page == "About":
 
     a1, a2, a3 = st.columns(3, gap="medium")
     with a1:
-        st.markdown('<div class="dd-about-card"><div class="dd-about-title">🗣️ Multilingual Guidance</div><div class="dd-about-desc">Understand complex tech steps, bills, and portals in English, Urdu, or Roman Urdu without jargon.</div></div>', unsafe_allow_html=True)
+        st.markdown('<div class="dd-about-card"><div class="dd-about-title">Multilingual Guidance</div><div class="dd-about-desc">Understand complex tech steps, bills, and portals in English, Urdu, or Roman Urdu without jargon.</div></div>', unsafe_allow_html=True)
     with a2:
-        st.markdown('<div class="dd-about-card"><div class="dd-about-title">📄 Visual Form Clarity</div><div class="dd-about-desc">Upload photos or PDFs of forms and get clear field-by-field explanations plus audio playback.</div></div>', unsafe_allow_html=True)
+        st.markdown('<div class="dd-about-card"><div class="dd-about-title">Visual Form Clarity</div><div class="dd-about-desc">Upload photos or PDFs of forms and get clear field-by-field explanations plus audio playback.</div></div>', unsafe_allow_html=True)
     with a3:
-        st.markdown('<div class="dd-about-card"><div class="dd-about-title">🛡️ Fraud Prevention</div><div class="dd-about-desc">Spot phishing SMS, fake rewards, and OTP traps early with practical safety checks and quizzes.</div></div>', unsafe_allow_html=True)
+        st.markdown('<div class="dd-about-card"><div class="dd-about-title">Fraud Prevention</div><div class="dd-about-desc">Spot phishing SMS, fake rewards, and OTP traps early with practical safety checks and quizzes.</div></div>', unsafe_allow_html=True)
 
     st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
     st.markdown(
         '<div class="dd-about-card">'
-        '<div class="dd-about-title">👥 Team Innovators</div>'
+        '<div class="dd-about-title">Team Innovators</div>'
         '<div class="dd-about-desc"><b>Group Leader:</b> Mudassar Baig<br>'
         '<b>Team Members:</b> Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood</div>'
         '</div>',
@@ -842,7 +861,7 @@ elif page == "About":
 
 st.markdown(
     '<div class="dd-footer">'
-    '✨ <strong>Digital Dost</strong> • Empowering Digital Literacy with AI'
+    '<strong>Digital Dost</strong> • Empowering Digital Literacy with AI'
     '</div>',
     unsafe_allow_html=True
 )
