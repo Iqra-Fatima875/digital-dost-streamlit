@@ -17,20 +17,18 @@ st.set_page_config(
 )
 
 # ==================================================
-# PREMIUM MODERN AI DASHBOARD CSS
+# BALANCED MODERN CSS (CLEAR TYPING + CLEAN SIDEBAR)
 # ==================================================
 CUSTOM_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --background: #080f20;
-    --surface: #111d35;
-    --surface-light: #192844;
-    --primary: #648cff;
-    --secondary: #9b7bff;
-    --text: #edf3ff;
-    --muted: #a5b4cf;
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --primary: #3b82f6;
+    --secondary: #8b5cf6;
+    --text-main: #f8fafc;
 }
 
 html, body, [class*="css"] {
@@ -39,10 +37,10 @@ html, body, [class*="css"] {
 
 .stApp {
     background:
-        radial-gradient(ellipse at 15% 0%, #182c55 0%, transparent 38%),
-        radial-gradient(ellipse at 95% 20%, #291d50 0%, transparent 35%),
-        var(--background);
-    color: var(--text);
+        radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, #131c31 0%, #0f172a 100%);
+    color: var(--text-main);
 }
 
 [data-testid="stHeader"] {
@@ -50,38 +48,82 @@ html, body, [class*="css"] {
 }
 
 [data-testid="stMainBlockContainer"] {
-    max-width: 1200px;
+    max-width: 1180px;
     padding: 1.5rem 2rem 3rem 2rem;
 }
 
 h1, h2, h3 {
-    color: #f3f6ff !important;
+    color: #f8fafc !important;
     font-weight: 700 !important;
-    letter-spacing: -0.4px;
 }
 
 p, label, .stMarkdown {
-    color: #d1dcf0;
+    color: #e2e8f0;
 }
 
 /* Sidebar */
 [data-testid="stSidebar"] {
-    background: #0d172b;
-    border-right: 1px solid #263858;
+    background: linear-gradient(180deg, #17223b 0%, #111827 100%) !important;
+    border-right: 1px solid rgba(96, 165, 250, 0.25) !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
 }
 
-[data-testid="stSidebar"] * {
-    color: var(--text) !important;
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {
+    color: #60a5fa !important;
+    font-size: 1.4rem !important;
+    margin-bottom: 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #94a3b8 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 8px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: rgba(30, 41, 59, 0.85) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(59, 130, 246, 0.2) !important;
+    border-color: #60a5fa !important;
+    transform: translateX(3px);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label p {
+    color: #f8fafc !important;
+    font-weight: 500 !important;
+    font-size: 0.95rem !important;
+}
+
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-radius: 12px !important;
+    border: 2px solid #60a5fa !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stSidebar"] [data-baseweb="select"] * {
+    color: #0f172a !important;
 }
 
 /* Hero Section */
 .hero-box {
-    background: linear-gradient(120deg, #172b50, #282653 65%, #35265e);
-    border: 1px solid rgba(151, 169, 255, 0.28);
-    border-radius: 24px;
-    padding: 30px 32px;
-    margin: 10px 0 26px 0;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.30);
+    background: linear-gradient(125deg, #1e3a8a 0%, #3730a3 55%, #5b21b6 100%);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    border-radius: 22px;
+    padding: 28px 32px;
+    margin: 8px 0 26px 0;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.45);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -96,54 +138,56 @@ p, label, .stMarkdown {
 
 .hero-badge {
     display: inline-block;
-    background: rgba(100, 140, 255, 0.18);
-    border: 1px solid rgba(151, 169, 255, 0.45);
-    color: #b7cdff;
-    font-size: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.8px;
-    padding: 6px 14px;
+    padding: 5px 14px;
     border-radius: 999px;
     margin-bottom: 12px;
     text-transform: uppercase;
 }
 
 .hero-title {
-    color: #a9c3ff !important;
-    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    color: #ffffff !important;
+    font-size: clamp(2rem, 4.5vw, 3rem);
     font-weight: 800;
     margin: 0;
     line-height: 1.15;
 }
 
 .hero-subtitle {
-    color: #d9e4ff;
-    font-size: 15.5px;
-    line-height: 1.7;
+    color: #e0e7ff;
+    font-size: 1rem;
+    line-height: 1.65;
     margin-top: 10px;
 }
 
 .hero-avatar {
     flex-shrink: 0;
-    background: rgba(100, 140, 255, 0.12);
+    background: rgba(255, 255, 255, 0.12);
     padding: 10px;
     border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-/* Cards */
+/* Feature Cards */
 .feature-card {
-    background: linear-gradient(145deg, #172744, #111d35);
-    border: 1px solid rgba(139, 165, 255, 0.22);
+    background: linear-gradient(145deg, #243249, #1b273b);
+    border: 1px solid rgba(148, 163, 184, 0.28);
     border-radius: 18px;
-    padding: 20px;
+    padding: 22px;
     margin-bottom: 14px;
-    min-height: 140px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    min-height: 142px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .feature-card:hover {
-    border-color: rgba(120, 155, 255, 0.70);
+    background: linear-gradient(145deg, #2b3c57, #223047);
+    border-color: #60a5fa;
     transform: translateY(-4px);
 }
 
@@ -153,92 +197,127 @@ p, label, .stMarkdown {
 }
 
 .card-title {
-    font-size: 1.1rem;
+    font-size: 1.12rem;
     font-weight: 700;
-    color: #f3f6ff;
+    color: #ffffff;
     margin-bottom: 6px;
 }
 
 .card-desc {
-    font-size: 0.92rem;
-    color: #b9c7e0;
+    font-size: 0.93rem;
+    color: #cbd5e1;
     line-height: 1.55;
 }
 
-/* Section Heading */
 .section-heading {
-    font-size: 1.4rem;
+    font-size: 1.38rem;
     font-weight: 700;
-    color: #f3f6ff;
+    color: #f8fafc;
     margin: 22px 0 14px 0;
-    border-left: 4px solid #648cff;
+    border-left: 4px solid #38bdf8;
     padding-left: 12px;
 }
 
-/* Buttons */
+/* Clear Visible Typing Text Everywhere */
+[data-testid="stChatInput"] {
+    background-color: #ffffff !important;
+    border: 2px solid #3b82f6 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.25) !important;
+}
+
+[data-testid="stChatInput"] textarea {
+    color: #0f172a !important;
+    caret-color: #2563eb !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    background-color: transparent !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stChatInputSubmitButton"] {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+}
+
+.stTextInput input,
+.stTextArea textarea {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    caret-color: #2563eb !important;
+    border: 2px solid #60a5fa !important;
+    border-radius: 12px !important;
+    font-size: 0.98rem !important;
+    font-weight: 500 !important;
+}
+
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25) !important;
+}
+
+/* Buttons & Tabs */
 .stButton > button, .stFormSubmitButton > button {
-    background: linear-gradient(110deg, #527cf5, #8060df) !important;
+    background: linear-gradient(100deg, #2563eb, #7c3aed) !important;
     color: #ffffff !important;
     border: none !important;
     border-radius: 12px !important;
     min-height: 46px;
     font-weight: 600 !important;
     transition: all 0.2s ease !important;
-    box-shadow: 0 7px 18px rgba(82, 124, 245, 0.25) !important;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3) !important;
 }
 
 .stButton > button:hover, .stFormSubmitButton > button:hover {
-    background: linear-gradient(110deg, #7094ff, #9a7cf5) !important;
+    background: linear-gradient(100deg, #3b82f6, #8b5cf6) !important;
     transform: translateY(-2px) !important;
 }
 
-/* Tabs */
 .stTabs [data-baseweb="tab-list"] {
-    background: #111d35;
+    background: #1e293b;
     padding: 8px;
-    border: 1px solid #263858;
+    border: 1px solid rgba(148, 163, 184, 0.25);
     border-radius: 16px;
     gap: 8px;
 }
 
 .stTabs [data-baseweb="tab"] {
     background: transparent;
-    color: #b9c7e0 !important;
+    color: #cbd5e1 !important;
     border-radius: 11px;
     padding: 10px 14px;
     font-weight: 600;
 }
 
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(110deg, #527cf5, #8764e8) !important;
+    background: linear-gradient(100deg, #2563eb, #7c3aed) !important;
     color: #ffffff !important;
-}
-
-/* Inputs & Textareas */
-.stTextInput input, .stTextArea textarea, [data-baseweb="select"] > div {
-    background: #111d35 !important;
-    color: #ffffff !important;
-    border: 1px solid #344665 !important;
-    border-radius: 12px !important;
-}
-
-.stTextInput input:focus, .stTextArea textarea:focus {
-    border-color: #7898ff !important;
-    box-shadow: 0 0 0 2px rgba(120, 152, 255, 0.15) !important;
 }
 
 /* File Uploader */
 [data-testid="stFileUploader"] {
-    background: #111d35;
-    border: 1px dashed #526b9a;
+    background: #1e293b;
+    border: 2px dashed #60a5fa;
     border-radius: 16px;
     padding: 14px;
 }
 
 /* Chat Messages */
 [data-testid="stChatMessage"] {
-    background: #14223d;
-    border: 1px solid #293d60;
+    background: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.25);
     border-radius: 16px;
     padding: 14px;
     margin-bottom: 12px;
@@ -247,22 +326,21 @@ p, label, .stMarkdown {
 /* Footer */
 .footer-box {
     text-align: center;
-    padding: 25px 10px;
+    padding: 24px 10px;
     margin-top: 40px;
-    border-top: 1px solid #263858;
-    color: #9cacc9;
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
     font-size: 13.5px;
     line-height: 1.9;
 }
 
 .footer-box strong {
-    color: #e6edff;
+    color: #ffffff;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     [data-testid="stMainBlockContainer"] {
-        padding: 1.1rem 0.9rem 2rem 0.9rem;
+        padding: 1rem 0.85rem 2rem 0.85rem;
     }
     .hero-box {
         padding: 22px 18px;
@@ -281,18 +359,18 @@ ROBOT_SVG = """
 <svg width="110" height="110" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="ddGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#648cff"/>
-      <stop offset="100%" stop-color="#9b7bff"/>
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
     </linearGradient>
   </defs>
-  <circle cx="60" cy="60" r="54" stroke="url(#ddGrad)" stroke-width="3" fill="#0d172b"/>
-  <line x1="60" y1="18" x2="60" y2="30" stroke="#648cff" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="60" cy="15" r="5" fill="#9b7bff"/>
-  <rect x="28" y="30" width="64" height="50" rx="18" fill="#192844" stroke="url(#ddGrad)" stroke-width="3"/>
-  <rect x="38" y="42" width="44" height="24" rx="10" fill="#080f20"/>
-  <circle cx="50" cy="54" r="5" fill="#7898ff"/>
-  <circle cx="70" cy="54" r="5" fill="#7898ff"/>
-  <path d="M52 61 Q60 66 68 61" stroke="#b7cdff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="60" cy="60" r="54" stroke="url(#ddGrad)" stroke-width="3" fill="#0f172a"/>
+  <line x1="60" y1="18" x2="60" y2="30" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="60" cy="15" r="5" fill="#c084fc"/>
+  <rect x="28" y="30" width="64" height="50" rx="18" fill="#1e293b" stroke="url(#ddGrad)" stroke-width="3"/>
+  <rect x="38" y="42" width="44" height="24" rx="10" fill="#0f172a"/>
+  <circle cx="50" cy="54" r="5" fill="#38bdf8"/>
+  <circle cx="70" cy="54" r="5" fill="#38bdf8"/>
+  <path d="M52 61 Q60 66 68 61" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round" fill="none"/>
   <rect x="19" y="46" width="9" height="18" rx="4" fill="url(#ddGrad)"/>
   <rect x="92" y="46" width="9" height="18" rx="4" fill="url(#ddGrad)"/>
   <rect x="44" y="84" width="32" height="12" rx="6" fill="url(#ddGrad)"/>
@@ -415,6 +493,7 @@ def extract_pdf_text(uploaded_file) -> str:
         if txt.strip():
             full_text.append(f"--- Page {i+1} ---\n{txt}")
     return "\n".join(full_text)
+
 # ==================================================
 # SIDEBAR NAVIGATION & LANGUAGE SELECTOR
 # ==================================================
