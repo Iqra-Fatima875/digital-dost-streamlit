@@ -1,6 +1,6 @@
-
 import streamlit as st
 from groq import Groq
+from gtts import gTTS
 import base64
 from pypdf import PdfReader
 from io import BytesIO
@@ -26,11 +26,41 @@ language = st.selectbox(
     ["Roman Urdu", "Urdu", "English"]
 )
 
+
+# ---------------- TEXT TO SPEECH FUNCTION ----------------
+
+def speak_answer(text):
+    try:
+        if language == "Urdu":
+            voice_language = "ur"
+        else:
+            voice_language = "en"
+
+        audio_buffer = BytesIO()
+
+        tts = gTTS(
+            text=text,
+            lang=voice_language
+        )
+
+        tts.write_to_fp(audio_buffer)
+        audio_buffer.seek(0)
+
+        st.audio(
+            audio_buffer,
+            format="audio/mp3"
+        )
+
+    except Exception as e:
+        st.warning(f"Audio could not be generated: {e}")
+
+
 assistant_tab, form_tab, voice_tab = st.tabs([
     "💬 AI Digital Assistant",
     "📄 AI Form Explainer",
     "🎤 Voice Assistance"
 ])
+
 
 # ---------------- AI DIGITAL ASSISTANT ----------------
 
@@ -44,7 +74,9 @@ with assistant_tab:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
-    prompt = st.chat_input("Ask anything about digital technology...")
+    prompt = st.chat_input(
+        "Ask anything about digital technology..."
+    )
 
     if prompt:
         st.session_state.messages.append(
@@ -75,6 +107,9 @@ with assistant_tab:
                 answer = response.choices[0].message.content
                 st.markdown(answer)
 
+                st.write("🔊 Listen to Answer")
+                speak_answer(answer)
+
             st.session_state.messages.append(
                 {"role": "assistant", "content": answer}
             )
@@ -100,7 +135,9 @@ with form_tab:
 
     if uploaded_file:
         if uploaded_file.size > 6 * 1024 * 1024:
-            st.error("File is too large. Please upload a file under 6 MB.")
+            st.error(
+                "File is too large. Please upload a file under 6 MB."
+            )
 
         else:
             if uploaded_file.type == "application/pdf":
@@ -115,7 +152,9 @@ with form_tab:
 
             if st.button("Explain My Form", type="primary"):
                 try:
-                    with st.spinner("Digital Dost is reading your form..."):
+                    with st.spinner(
+                        "Digital Dost is reading your form..."
+                    ):
 
                         instructions = f"""
                         You are Digital Dost, a helpful form explanation
@@ -139,6 +178,7 @@ with form_tab:
 
                         if uploaded_file.type == "application/pdf":
                             reader = PdfReader(uploaded_file)
+
                             pdf_text = "\n".join(
                                 page.extract_text() or ""
                                 for page in reader.pages
@@ -149,6 +189,7 @@ with form_tab:
                                     "This PDF has no extractable text. "
                                     "Please upload a clear image of the form."
                                 )
+
                             else:
                                 response = client.chat.completions.create(
                                     model="openai/gpt-oss-20b",
@@ -167,10 +208,15 @@ with form_tab:
                                     ]
                                 )
 
-                                st.markdown("### Form Explanation")
-                                st.markdown(
+                                form_answer = (
                                     response.choices[0].message.content
                                 )
+
+                                st.markdown("### Form Explanation")
+                                st.markdown(form_answer)
+
+                                st.write("🔊 Listen to Explanation")
+                                speak_answer(form_answer)
 
                         else:
                             image_data = base64.b64encode(
@@ -203,10 +249,15 @@ with form_tab:
                                 ]
                             )
 
-                            st.markdown("### Form Explanation")
-                            st.markdown(
+                            form_answer = (
                                 response.choices[0].message.content
                             )
+
+                            st.markdown("### Form Explanation")
+                            st.markdown(form_answer)
+
+                            st.write("🔊 Listen to Explanation")
+                            speak_answer(form_answer)
 
                 except Exception as e:
                     st.error(f"Form explanation error: {e}")
@@ -222,7 +273,9 @@ with voice_tab:
         "understand technology."
     )
 
-    audio_file = st.audio_input("Record your question")
+    audio_file = st.audio_input(
+        "Record your question"
+    )
 
     if audio_file:
         st.audio(audio_file)
@@ -252,7 +305,7 @@ with voice_tab:
                                     "You are Digital Dost, a friendly "
                                     "digital literacy assistant. "
                                     "Explain everything step by step "
-                                    f"in simple {language}. "
+                                    f"in simple {language}."
                                 )
                             },
                             {
@@ -266,6 +319,9 @@ with voice_tab:
 
                     st.write("### Digital Dost's Answer")
                     st.markdown(answer)
+
+                    st.write("🔊 Listen to Voice Answer")
+                    speak_answer(answer)
 
             except Exception as e:
                 st.error(f"Voice Assistance Error: {e}")
