@@ -21,10 +21,10 @@ st.set_page_config(
 # ==================================================
 CUSTOM_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
 
 html, body, [class*="css"] {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     color-scheme: dark;
 }
 
@@ -47,10 +47,11 @@ html, body, [class*="css"] {
     padding: 1.2rem 2rem 3.5rem 2rem;
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, .dd-hero-title, .dd-side-title, .dd-card-title {
+    font-family: 'Space Grotesk', sans-serif !important;
     color: #f8fafc !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.02em;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em;
 }
 
 p, label, .stMarkdown, .stCaption {
@@ -58,119 +59,131 @@ p, label, .stMarkdown, .stCaption {
 }
 
 /* ==================================================
-   SIDEBAR (STYLED NAVIGATORS - NO BORING DOTS)
+   SIDEBAR (REFINED WRITING LAYOUT + CARD NAVIGATORS)
 ================================================== */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0b1020 0%, #111830 55%, #090d18 100%) !important;
-    border-right: 1px solid rgba(148, 163, 184, 0.18) !important;
+    background: linear-gradient(180deg, #0a0f1d 0%, #10172d 55%, #080c17 100%) !important;
+    border-right: 1px solid rgba(148, 163, 184, 0.16) !important;
 }
 
 .dd-side-brand {
-    background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(168, 85, 247, 0.20));
-    border: 1px solid rgba(34, 211, 238, 0.38);
-    border-radius: 18px;
-    padding: 14px;
-    margin-bottom: 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.22));
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
 }
 
-.dd-side-row { display: flex; align-items: center; gap: 11px; }
+.dd-side-row { display: flex; align-items: center; gap: 12px; }
 
 .dd-side-logo {
-    width: 44px; height: 44px; border-radius: 13px;
-    background: linear-gradient(135deg, #06b6d4, #9333ea);
+    width: 46px; height: 46px; border-radius: 14px;
+    background: linear-gradient(135deg, #22d3ee, #8b5cf6);
     display: flex; align-items: center; justify-content: center;
-    font-size: 22px; box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+    font-size: 23px; box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
     flex-shrink: 0;
 }
 
-.dd-side-title { font-size: 1.18rem; font-weight: 800; color: #ffffff; line-height: 1.1; }
-.dd-side-tag { font-size: 0.75rem; color: #67e8f9; margin-top: 3px; }
-
-.dd-side-label {
-    font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.1em; color: #94a3b8 !important; margin: 14px 0 7px 2px;
+.dd-side-title { font-size: 1.24rem; font-weight: 700; color: #ffffff; line-height: 1.1; }
+.dd-side-tag {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+    color: #67e8f9; margin-top: 4px;
 }
 
+.dd-side-label {
+    font-size: 0.69rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #94a3b8 !important;
+    margin: 18px 0 9px 4px;
+}
+
+/* Dark-blended Language Selectbox */
 [data-testid="stSidebar"] [data-baseweb="select"] > div {
-    background-color: #131c31 !important;
-    border: 1.5px solid rgba(34, 211, 238, 0.45) !important;
-    border-radius: 12px !important;
+    background: linear-gradient(180deg, #131c33 0%, #0e1526 100%) !important;
+    border: 1px solid rgba(125, 211, 252, 0.32) !important;
+    border-radius: 14px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 [data-testid="stSidebar"] [data-baseweb="select"] * {
     color: #f8fafc !important; font-weight: 600 !important;
 }
 
-/* Hide native radio circles & turn each option into a glowing navigator pill */
+/* Styled Navigator Cards (Zero Radio Dots) */
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label > div:first-child {
-    display: none !important;
+    gap: 8px;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label {
+    position: relative;
     display: flex !important;
     align-items: center !important;
-    background: rgba(15, 23, 42, 0.75) !important;
-    border: 1px solid rgba(148, 163, 184, 0.18) !important;
-    border-left: 4px solid rgba(34, 211, 238, 0.25) !important;
-    border-radius: 13px !important;
-    padding: 11px 14px !important;
+    background: rgba(15, 23, 42, 0.65) !important;
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
+    border-radius: 15px !important;
+    padding: 12px 14px 12px 16px !important;
     margin: 0 !important;
     cursor: pointer !important;
+    overflow: hidden;
     transition: all 0.2s ease !important;
 }
 
+/* Hide radio indicator reliably across Streamlit versions */
+[data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"] {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    pointer-events: none !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label > div:first-child:not(:has(p)):not(:has(span)) {
+    display: none !important;
+}
+
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:hover {
-    background: rgba(34, 211, 238, 0.14) !important;
-    border-color: rgba(34, 211, 238, 0.55) !important;
-    border-left-color: #22d3ee !important;
+    background: rgba(34, 211, 238, 0.11) !important;
+    border-color: rgba(34, 211, 238, 0.45) !important;
     transform: translateX(4px);
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(95deg, rgba(6, 182, 212, 0.30), rgba(147, 51, 234, 0.36)) !important;
-    border-color: rgba(103, 232, 249, 0.85) !important;
-    border-left: 4px solid #34d399 !important;
-    box-shadow: 0 8px 22px rgba(6, 182, 212, 0.22);
+    background: linear-gradient(105deg, rgba(34, 211, 238, 0.22), rgba(139, 92, 246, 0.28)) !important;
+    border: 1px solid rgba(103, 232, 249, 0.72) !important;
+    box-shadow: 0 10px 24px rgba(6, 182, 212, 0.18), inset 3px 0 0 #22d3ee;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label,
 [data-testid="stSidebar"] [data-testid="stRadio"] label * {
+    font-family: 'Space Grotesk', sans-serif !important;
     color: #f8fafc !important;
     opacity: 1 !important;
-    font-weight: 700 !important;
-    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    font-size: 0.93rem !important;
+    letter-spacing: -0.01em;
 }
 
 .dd-side-team {
-    background: rgba(15, 23, 42, 0.75);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-top: 8px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 16px;
+    padding: 13px 15px;
+    margin-top: 10px;
 }
-.dd-side-team strong { color: #67e8f9; }
-.dd-side-team p { font-size: 0.77rem; color: #cbd5e1 !important; margin: 4px 0 0 0; line-height: 1.5; }
+.dd-side-team strong { font-family: 'Space Grotesk', sans-serif; color: #67e8f9; font-size: 0.88rem; }
+.dd-side-team p { font-size: 0.77rem; color: #cbd5e1 !important; margin: 5px 0 0 0; line-height: 1.55; }
 
 /* ==================================================
    HERO SHOWCASE BANNER
 ================================================== */
 .dd-hero {
-    position: relative;
-    overflow: hidden;
+    position: relative; overflow: hidden;
     background:
         radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.35), transparent 50%),
         radial-gradient(circle at 15% 80%, rgba(6, 182, 212, 0.28), transparent 55%),
         linear-gradient(135deg, #0d1426 0%, #161d38 55%, #1d1536 100%);
     border: 1px solid rgba(125, 211, 252, 0.28);
-    border-radius: 26px;
-    padding: 30px 34px;
-    margin: 4px 0 22px 0;
+    border-radius: 26px; padding: 30px 34px; margin: 4px 0 22px 0;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     display: flex; align-items: center; justify-content: space-between;
     gap: 24px; flex-wrap: wrap;
@@ -179,11 +192,11 @@ p, label, .stMarkdown, .stCaption {
 .dd-pill {
     display: inline-flex; align-items: center; gap: 7px;
     background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.45);
-    color: #67e8f9; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
+    color: #67e8f9; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
     text-transform: uppercase; padding: 5px 13px; border-radius: 999px; margin-bottom: 12px;
 }
 .dd-hero-title {
-    font-size: clamp(2.2rem, 4.6vw, 3.25rem); font-weight: 800; line-height: 1.08; margin: 0;
+    font-size: clamp(2.2rem, 4.6vw, 3.25rem); line-height: 1.08; margin: 0;
     background: linear-gradient(90deg, #ffffff 0%, #67e8f9 55%, #d8b4fe 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
@@ -194,7 +207,8 @@ p, label, .stMarkdown, .stCaption {
    SECTION HEADERS & GLASS CARDS
 ================================================== */
 .dd-sec-title {
-    font-size: 1.32rem; font-weight: 800; color: #f8fafc;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.32rem; font-weight: 700; color: #f8fafc;
     margin: 24px 0 14px 0; display: flex; align-items: center; gap: 10px;
 }
 .dd-sec-title::after {
@@ -215,7 +229,7 @@ p, label, .stMarkdown, .stCaption {
 }
 .dd-card-banner { width: 100%; height: 104px; display: block; }
 .dd-card-body { padding: 18px 20px 20px 20px; }
-.dd-card-title { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+.dd-card-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
 .dd-card-desc { font-size: 0.91rem; color: #94a3b8; line-height: 1.55; min-height: 44px; }
 
 .dd-mini-card {
@@ -225,7 +239,7 @@ p, label, .stMarkdown, .stCaption {
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .dd-mini-card:hover { border-color: rgba(34, 211, 238, 0.55); transform: translateY(-3px); }
-.dd-mini-title { font-weight: 700; color: #f8fafc; font-size: 1.02rem; margin-bottom: 6px; }
+.dd-mini-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #f8fafc; font-size: 1.02rem; margin-bottom: 6px; }
 .dd-mini-desc { color: #94a3b8; font-size: 0.88rem; line-height: 1.5; }
 
 /* ==================================================
