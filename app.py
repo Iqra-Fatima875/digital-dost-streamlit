@@ -40,9 +40,14 @@ html, body, [class*="css"] {
     backdrop-filter: blur(14px);
 }
 
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div {
+    background: transparent !important;
+}
+
 [data-testid="stMainBlockContainer"] {
     max-width: 1200px;
-    padding: 1.2rem 2rem 3.5rem 2rem;
+    padding: 1.2rem 2rem 5.5rem 2rem;
 }
 
 h1, h2, h3, h4, .dd-hero-title, .dd-side-title, .dd-card-title {
@@ -67,12 +72,6 @@ p, label, .stMarkdown, .stCaption {
 @keyframes ddPulseGlow {
     0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), 0 0 0 0 rgba(139, 92, 246, 0.35); }
     50% { box-shadow: 0 0 28px rgba(139, 92, 246, 0.6), 0 0 0 6px rgba(56, 189, 248, 0.0); }
-}
-
-@keyframes ddBorderShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
 }
 
 @keyframes ddShineSweep {
@@ -124,22 +123,15 @@ p, label, .stMarkdown, .stCaption {
 }
 
 .dd-side-title { font-size: 1.16rem; font-weight: 700; color: #f8fafc; line-height: 1.12; letter-spacing: -0.02em; }
-.dd-side-tag {
-    font-size: 0.71rem; font-weight: 500; letter-spacing: 0.03em;
-    color: #94a3b8; margin-top: 3px;
-}
+.dd-side-tag { font-size: 0.71rem; font-weight: 500; letter-spacing: 0.03em; color: #94a3b8; margin-top: 3px; }
 
 .dd-side-badge {
     margin-left: auto;
-    font-size: 0.63rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #38bdf8;
+    font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #38bdf8;
     background: rgba(14, 165, 233, 0.16);
     border: 1px solid rgba(56, 189, 248, 0.38);
-    padding: 3px 8px;
-    border-radius: 999px;
+    padding: 3px 8px; border-radius: 999px;
 }
 
 .dd-side-label {
@@ -153,34 +145,25 @@ p, label, .stMarkdown, .stCaption {
     background: linear-gradient(180deg, #111b33 0%, #0b1222 100%) !important;
     border: 1px solid rgba(56, 189, 248, 0.35) !important;
     border-radius: 14px !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
-
-[data-testid="stSidebar"] [data-baseweb="select"] > div:hover,
-[data-testid="stSidebar"] [data-baseweb="select"] > div:focus-within {
-    border-color: rgba(56, 189, 248, 0.82) !important;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16), 0 10px 24px rgba(0, 0, 0, 0.45) !important;
-}
-
 [data-testid="stSidebar"] [data-baseweb="select"] * {
-    color: #f8fafc !important; font-weight: 600 !important; font-size: 0.92rem !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
 }
 
 .dd-lang-pill {
-    margin-top: 7px;
-    font-size: 0.74rem;
-    color: #7dd3fc;
-    padding: 0 4px;
+    margin-top: 7px; font-size: 0.74rem; color: #7dd3fc; padding: 0 4px;
 }
 
-/* Sidebar Nav Buttons (no radio circles) */
 [data-testid="stSidebar"] .stButton > button {
     width: 100% !important;
     justify-content: flex-start !important;
     text-align: left !important;
     background: rgba(15, 23, 42, 0.55) !important;
     color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
     border: 1px solid rgba(148, 163, 184, 0.12) !important;
     border-radius: 12px !important;
     min-height: 44px !important;
@@ -196,37 +179,29 @@ p, label, .stMarkdown, .stCaption {
     background: rgba(30, 41, 59, 0.9) !important;
     border-color: rgba(56, 189, 248, 0.45) !important;
     color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
     transform: translateX(4px) !important;
 }
 
 .dd-nav-active {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 10px 14px;
-    margin-bottom: 6px;
-    border-radius: 12px;
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 10px 14px; margin-bottom: 6px; border-radius: 12px;
     background: linear-gradient(95deg, rgba(14, 165, 233, 0.22), rgba(124, 58, 237, 0.24));
     border: 1px solid rgba(56, 189, 248, 0.65);
     box-shadow: 0 8px 22px rgba(14, 165, 233, 0.18), inset 3px 0 0 #38bdf8;
-    color: #ffffff;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-    font-weight: 600;
-    font-size: 0.9rem;
+    color: #ffffff; font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 600; font-size: 0.9rem;
 }
 
 .dd-side-team {
     background: rgba(13, 21, 39, 0.72);
     border: 1px solid rgba(148, 163, 184, 0.15);
-    border-radius: 14px;
-    padding: 13px 14px;
-    margin-top: 16px;
+    border-radius: 14px; padding: 13px 14px; margin-top: 16px;
 }
 .dd-side-team strong {
     display: flex; align-items: center; gap: 7px;
     font-family: 'Space Grotesk', system-ui, sans-serif;
-    color: #e2e8f0; font-size: 0.84rem; letter-spacing: 0.01em;
+    color: #e2e8f0; font-size: 0.84rem;
 }
 .dd-side-team p { font-size: 0.76rem; color: #94a3b8 !important; margin: 6px 0 0 0; line-height: 1.55; }
 
@@ -234,27 +209,17 @@ p, label, .stMarkdown, .stCaption {
    SECTION HEADINGS, HERO BANNER & CARDS
 ================================================== */
 .dd-sec-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    display: flex; align-items: center; gap: 12px;
     font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    font-size: 1.48rem;
-    font-weight: 700;
-    color: #f8fafc;
-    margin: 22px 0 16px 0;
+    font-size: 1.48rem; font-weight: 700; color: #f8fafc; margin: 22px 0 16px 0;
 }
 .dd-sec-heading::before {
-    content: "";
-    width: 6px;
-    height: 28px;
-    border-radius: 999px;
+    content: ""; width: 6px; height: 28px; border-radius: 999px;
     background: linear-gradient(180deg, #38bdf8, #a855f7);
     box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
 }
 .dd-sec-heading::after {
-    content: "";
-    flex: 1;
-    height: 1px;
+    content: ""; flex: 1; height: 1px;
     background: linear-gradient(90deg, rgba(148, 163, 184, 0.32), transparent);
 }
 
@@ -284,8 +249,7 @@ p, label, .stMarkdown, .stCaption {
 }
 .dd-hero-sub { color: #cbd5e1 !important; font-size: 1rem; line-height: 1.65; margin-top: 11px; max-width: 640px; }
 .dd-hero-art {
-    flex-shrink: 0;
-    animation: ddFloat 4.2s ease-in-out infinite;
+    flex-shrink: 0; animation: ddFloat 4.2s ease-in-out infinite;
     filter: drop-shadow(0 14px 30px rgba(56, 189, 248, 0.30));
 }
 
@@ -308,37 +272,40 @@ p, label, .stMarkdown, .stCaption {
 .dd-about-card {
     background: linear-gradient(160deg, rgba(19, 28, 49, 0.92), rgba(11, 16, 31, 0.96));
     border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 20px;
-    padding: 20px;
-    height: 100%;
-    transition: transform 0.22s ease, border-color 0.22s ease;
+    border-radius: 20px; padding: 20px; height: 100%;
 }
-.dd-about-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.6); }
 .dd-about-title { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; color: #ffffff; font-size: 1.08rem; margin-bottom: 8px; }
 .dd-about-desc { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
 
 .dd-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .dd-chip {
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #e0f2fe;
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #e0f2fe; font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
 }
 
-/* Main Action Buttons, Tabs, Forms & Inputs */
-[data-testid="stMain"] .stButton > button, .stFormSubmitButton > button {
+/* Main Action Buttons */
+[data-testid="stMainBlockContainer"] .stButton > button,
+[data-testid="stMainBlockContainer"] .stFormSubmitButton > button,
+.stFormSubmitButton > button {
     background: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 100%) !important;
-    color: #ffffff !important; font-weight: 700 !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-radius: 13px !important; min-height: 46px;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 700 !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 13px !important;
+    min-height: 46px;
     box-shadow: 0 8px 24px rgba(139, 92, 246, 0.32) !important;
     transition: all 0.2s ease !important;
 }
-[data-testid="stMain"] .stButton > button:hover, .stFormSubmitButton > button:hover {
-    filter: brightness(1.12); transform: translateY(-2px) !important;
+[data-testid="stMainBlockContainer"] .stButton > button *,
+[data-testid="stMainBlockContainer"] .stFormSubmitButton > button * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stMainBlockContainer"] .stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px) !important;
 }
 
 .stTabs [data-baseweb="tab-list"] {
@@ -356,44 +323,63 @@ p, label, .stMarkdown, .stCaption {
 [data-testid="stForm"] {
     background: rgba(15, 23, 42, 0.9);
     border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 20px;
-    padding: 22px;
+    border-radius: 20px; padding: 22px;
 }
 
 .stTextInput input, .stTextArea textarea {
     background-color: #11192e !important;
     color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
     border: 1.5px solid rgba(148, 163, 184, 0.32) !important;
     border-radius: 12px !important;
 }
 
-[data-testid="stChatInput"] {
-    background-color: #11192e !important;
-    border: 1.5px solid rgba(56, 189, 248, 0.55) !important;
+/* Chat Input Bar */
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] [data-baseweb="textarea"] {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: rgba(56, 189, 248, 0.55) !important;
     border-radius: 16px !important;
+}
+[data-testid="stChatInput"] textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+}
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #94a3b8 !important;
+    -webkit-text-fill-color: #94a3b8 !important;
+}
+[data-testid="stChatInput"] button {
+    background: linear-gradient(135deg, #0ea5e9, #8b5cf6) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+}
+[data-testid="stChatInput"] button svg {
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
 }
 
 [data-testid="stFileUploader"] {
     background: rgba(15, 23, 42, 0.85);
     border: 2px dashed rgba(56, 189, 248, 0.45);
-    border-radius: 16px;
-    padding: 16px;
+    border-radius: 16px; padding: 16px;
 }
 
 [data-testid="stChatMessage"] {
     background: rgba(17, 25, 45, 0.9);
     border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 12px;
+    border-radius: 16px; padding: 16px; margin-bottom: 12px;
 }
 
-.dd-footer {
+.dd-footer, .dd-footer strong {
     text-align: center;
     padding: 26px 12px;
     margin-top: 44px;
     border-top: 1px solid rgba(148, 163, 184, 0.18);
-    color: #94a3b8;
+    color: #cbd5e1 !important;
     font-size: 0.85rem;
 }
 </style>
