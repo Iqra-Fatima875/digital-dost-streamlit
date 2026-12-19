@@ -28,7 +28,6 @@ html, body, [class*="css"] {
     color-scheme: dark;
 }
 
-/* Deep Obsidian Ambient Canvas */
 .stApp {
     background:
         radial-gradient(ellipse 65% 45% at 12% 0%, rgba(34, 211, 238, 0.16) 0%, transparent 60%),
@@ -59,7 +58,7 @@ p, label, .stMarkdown, .stCaption {
 }
 
 /* ==================================================
-   SIDEBAR (GLASSY DARK RAIL)
+   SIDEBAR (STYLED NAVIGATORS - NO BORING DOTS)
 ================================================== */
 [data-testid="stSidebar"] {
     background: linear-gradient(180deg, #0b1020 0%, #111830 55%, #090d18 100%) !important;
@@ -67,95 +66,85 @@ p, label, .stMarkdown, .stCaption {
 }
 
 .dd-side-brand {
-    background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.18));
-    border: 1px solid rgba(34, 211, 238, 0.35);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(168, 85, 247, 0.20));
+    border: 1px solid rgba(34, 211, 238, 0.38);
     border-radius: 18px;
     padding: 14px;
     margin-bottom: 14px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
-.dd-side-row {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-}
+.dd-side-row { display: flex; align-items: center; gap: 11px; }
 
 .dd-side-logo {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
+    width: 44px; height: 44px; border-radius: 13px;
     background: linear-gradient(135deg, #06b6d4, #9333ea);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
     flex-shrink: 0;
 }
 
-.dd-side-title {
-    font-size: 1.18rem;
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1.1;
-}
-
-.dd-side-tag {
-    font-size: 0.75rem;
-    color: #67e8f9;
-    margin-top: 3px;
-}
+.dd-side-title { font-size: 1.18rem; font-weight: 800; color: #ffffff; line-height: 1.1; }
+.dd-side-tag { font-size: 0.75rem; color: #67e8f9; margin-top: 3px; }
 
 .dd-side-label {
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #94a3b8 !important;
-    margin: 14px 0 7px 2px;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #94a3b8 !important; margin: 14px 0 7px 2px;
 }
 
-/* Sidebar Language Select */
 [data-testid="stSidebar"] [data-baseweb="select"] > div {
     background-color: #131c31 !important;
     border: 1.5px solid rgba(34, 211, 238, 0.45) !important;
     border-radius: 12px !important;
 }
 [data-testid="stSidebar"] [data-baseweb="select"] * {
-    color: #f8fafc !important;
-    font-weight: 600 !important;
+    color: #f8fafc !important; font-weight: 600 !important;
 }
 
-/* Sidebar Navigation Pills */
+/* Hide native radio circles & turn each option into a glowing navigator pill */
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 }
+
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label > div:first-child {
+    display: none !important;
+}
+
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label {
-    background: rgba(255, 255, 255, 0.03) !important;
-    border: 1px solid rgba(148, 163, 184, 0.14) !important;
-    border-radius: 12px !important;
-    padding: 10px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    background: rgba(15, 23, 42, 0.75) !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    border-left: 4px solid rgba(34, 211, 238, 0.25) !important;
+    border-radius: 13px !important;
+    padding: 11px 14px !important;
     margin: 0 !important;
-    transition: all 0.18s ease !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
 }
+
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:hover {
-    background: rgba(34, 211, 238, 0.12) !important;
-    border-color: rgba(34, 211, 238, 0.45) !important;
-    transform: translateX(3px);
+    background: rgba(34, 211, 238, 0.14) !important;
+    border-color: rgba(34, 211, 238, 0.55) !important;
+    border-left-color: #22d3ee !important;
+    transform: translateX(4px);
 }
+
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(90deg, rgba(6, 182, 212, 0.28), rgba(147, 51, 234, 0.30)) !important;
-    border: 1px solid rgba(34, 211, 238, 0.75) !important;
-    box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+    background: linear-gradient(95deg, rgba(6, 182, 212, 0.30), rgba(147, 51, 234, 0.36)) !important;
+    border-color: rgba(103, 232, 249, 0.85) !important;
+    border-left: 4px solid #34d399 !important;
+    box-shadow: 0 8px 22px rgba(6, 182, 212, 0.22);
 }
+
 [data-testid="stSidebar"] [data-testid="stRadio"] label,
 [data-testid="stSidebar"] [data-testid="stRadio"] label * {
     color: #f8fafc !important;
     opacity: 1 !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
 }
 
 .dd-side-team {
@@ -182,123 +171,60 @@ p, label, .stMarkdown, .stCaption {
     border-radius: 26px;
     padding: 30px 34px;
     margin: 4px 0 22px 0;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
 }
-
-.dd-hero-left { flex: 1; min-width: 260px; z-index: 1; }
-
+.dd-hero-left { flex: 1; min-width: 260px; }
 .dd-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(34, 211, 238, 0.14);
-    border: 1px solid rgba(34, 211, 238, 0.45);
-    color: #67e8f9;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 5px 13px;
-    border-radius: 999px;
-    margin-bottom: 12px;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.45);
+    color: #67e8f9; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 5px 13px; border-radius: 999px; margin-bottom: 12px;
 }
-
 .dd-hero-title {
-    font-size: clamp(2.2rem, 4.6vw, 3.25rem);
-    font-weight: 800;
-    line-height: 1.08;
-    margin: 0;
+    font-size: clamp(2.2rem, 4.6vw, 3.25rem); font-weight: 800; line-height: 1.08; margin: 0;
     background: linear-gradient(90deg, #ffffff 0%, #67e8f9 55%, #d8b4fe 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
-
-.dd-hero-sub {
-    color: #cbd5e1 !important;
-    font-size: 1rem;
-    line-height: 1.65;
-    margin-top: 11px;
-    max-width: 640px;
-}
-
-.dd-hero-art {
-    flex-shrink: 0;
-    z-index: 1;
-    filter: drop-shadow(0 14px 28px rgba(34, 211, 238, 0.25));
-}
+.dd-hero-sub { color: #cbd5e1 !important; font-size: 1rem; line-height: 1.65; margin-top: 11px; max-width: 640px; }
+.dd-hero-art { flex-shrink: 0; filter: drop-shadow(0 14px 28px rgba(34, 211, 238, 0.25)); }
 
 /* ==================================================
    SECTION HEADERS & GLASS CARDS
 ================================================== */
 .dd-sec-title {
-    font-size: 1.32rem;
-    font-weight: 800;
-    color: #f8fafc;
-    margin: 24px 0 14px 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    font-size: 1.32rem; font-weight: 800; color: #f8fafc;
+    margin: 24px 0 14px 0; display: flex; align-items: center; gap: 10px;
 }
-
 .dd-sec-title::after {
-    content: "";
-    flex: 1;
-    height: 1px;
+    content: ""; flex: 1; height: 1px;
     background: linear-gradient(90deg, rgba(34, 211, 238, 0.45), transparent);
 }
 
 .dd-card {
-    background: linear-gradient(180deg, rgba(19, 28, 49, 0.92) 0%, rgba(13, 19, 36, 0.95) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 22px;
-    overflow: hidden;
-    margin-bottom: 12px;
+    background: linear-gradient(180deg, rgba(19, 28, 49, 0.94) 0%, rgba(13, 19, 36, 0.97) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    border-radius: 22px; overflow: hidden; margin-bottom: 12px;
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 .dd-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(34, 211, 238, 0.65);
-    box-shadow: 0 20px 44px rgba(6, 182, 212, 0.16);
+    transform: translateY(-5px); border-color: rgba(34, 211, 238, 0.7);
+    box-shadow: 0 20px 44px rgba(6, 182, 212, 0.18);
 }
-.dd-card-banner {
-    width: 100%;
-    height: 108px;
-    display: block;
-}
-.dd-card-body {
-    padding: 18px 20px 20px 20px;
-}
-.dd-card-title {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #ffffff;
-    margin-bottom: 6px;
-}
-.dd-card-desc {
-    font-size: 0.91rem;
-    color: #94a3b8;
-    line-height: 1.55;
-    min-height: 44px;
-}
+.dd-card-banner { width: 100%; height: 104px; display: block; }
+.dd-card-body { padding: 18px 20px 20px 20px; }
+.dd-card-title { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+.dd-card-desc { font-size: 0.91rem; color: #94a3b8; line-height: 1.55; min-height: 44px; }
 
 .dd-mini-card {
-    background: rgba(17, 25, 45, 0.85);
+    background: rgba(17, 25, 45, 0.88);
     border: 1px solid rgba(168, 85, 247, 0.25);
-    border-radius: 18px;
-    padding: 18px 20px;
-    height: 100%;
+    border-radius: 18px; padding: 18px 20px; height: 100%;
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
-.dd-mini-card:hover {
-    border-color: rgba(34, 211, 238, 0.55);
-    transform: translateY(-3px);
-}
+.dd-mini-card:hover { border-color: rgba(34, 211, 238, 0.55); transform: translateY(-3px); }
 .dd-mini-title { font-weight: 700; color: #f8fafc; font-size: 1.02rem; margin-bottom: 6px; }
 .dd-mini-desc { color: #94a3b8; font-size: 0.88rem; line-height: 1.5; }
 
@@ -307,118 +233,73 @@ p, label, .stMarkdown, .stCaption {
 ================================================== */
 .stButton > button, .stButton > button *,
 .stFormSubmitButton > button, .stFormSubmitButton > button * {
-    color: #ffffff !important;
-    font-weight: 700 !important;
+    color: #ffffff !important; font-weight: 700 !important;
 }
 .stButton > button, .stFormSubmitButton > button {
     background: linear-gradient(90deg, #06b6d4 0%, #7c3aed 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-radius: 13px !important;
-    min-height: 46px;
+    border-radius: 13px !important; min-height: 46px;
     box-shadow: 0 8px 24px rgba(124, 58, 237, 0.32) !important;
     transition: all 0.2s ease !important;
 }
 .stButton > button:hover, .stFormSubmitButton > button:hover {
-    filter: brightness(1.12);
-    transform: translateY(-2px) !important;
+    filter: brightness(1.12); transform: translateY(-2px) !important;
 }
 
 .stTabs [data-baseweb="tab-list"] {
-    background: #11182c;
-    padding: 6px;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 16px;
-    gap: 8px;
+    background: #11182c; padding: 6px; border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 16px; gap: 8px;
 }
 .stTabs [data-baseweb="tab"] {
-    color: #cbd5e1 !important;
-    border-radius: 12px;
-    padding: 10px 18px;
-    font-weight: 700;
+    color: #cbd5e1 !important; border-radius: 12px; padding: 10px 18px; font-weight: 700;
 }
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(90deg, #06b6d4, #7c3aed) !important;
-    color: #ffffff !important;
+    background: linear-gradient(90deg, #06b6d4, #7c3aed) !important; color: #ffffff !important;
 }
 
-/* Clean Dark Quiz Form */
 [data-testid="stForm"] {
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 20px;
-    padding: 22px;
+    background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 20px; padding: 22px;
 }
 [data-testid="stForm"] [data-testid="stRadio"] {
-    background: rgba(30, 41, 59, 0.55);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 14px;
+    background: rgba(30, 41, 59, 0.55); border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
 }
-[data-testid="stForm"] [data-testid="stRadio"] > label {
-    color: #f8fafc !important;
-    font-weight: 700 !important;
-}
+[data-testid="stForm"] [data-testid="stRadio"] > label { color: #f8fafc !important; font-weight: 700 !important; }
 [data-testid="stForm"] [data-testid="stRadio"] [role="radiogroup"] label,
-[data-testid="stForm"] [data-testid="stRadio"] [role="radiogroup"] label * {
-    color: #e2e8f0 !important;
-}
+[data-testid="stForm"] [data-testid="stRadio"] [role="radiogroup"] label * { color: #e2e8f0 !important; }
 
-/* Inputs & Chat */
 .stTextInput input, .stTextArea textarea, [data-baseweb="select"] > div {
-    background-color: #11192e !important;
-    color: #f8fafc !important;
-    caret-color: #22d3ee !important;
-    border: 1.5px solid rgba(148, 163, 184, 0.32) !important;
+    background-color: #11192e !important; color: #f8fafc !important;
+    caret-color: #22d3ee !important; border: 1.5px solid rgba(148, 163, 184, 0.32) !important;
     border-radius: 12px !important;
 }
 [data-testid="stChatInput"] {
-    background-color: #11192e !important;
-    border: 1.5px solid rgba(34, 211, 238, 0.55) !important;
+    background-color: #11192e !important; border: 1.5px solid rgba(34, 211, 238, 0.55) !important;
     border-radius: 16px !important;
 }
-[data-testid="stChatInput"] textarea {
-    color: #f8fafc !important;
-    caret-color: #22d3ee !important;
-}
-[data-testid="stChatInputSubmitButton"] {
-    background-color: #7c3aed !important;
-    color: #ffffff !important;
-}
+[data-testid="stChatInput"] textarea { color: #f8fafc !important; caret-color: #22d3ee !important; }
+[data-testid="stChatInputSubmitButton"] { background-color: #7c3aed !important; color: #ffffff !important; }
 
 [data-testid="stFileUploader"] {
-    background: rgba(15, 23, 42, 0.85);
-    border: 2px dashed rgba(34, 211, 238, 0.45);
-    border-radius: 16px;
-    padding: 16px;
+    background: rgba(15, 23, 42, 0.85); border: 2px dashed rgba(34, 211, 238, 0.45);
+    border-radius: 16px; padding: 16px;
 }
-
 [data-testid="stChatMessage"] {
-    background: rgba(17, 25, 45, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 12px;
+    background: rgba(17, 25, 45, 0.9); border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 16px; padding: 16px; margin-bottom: 12px;
 }
 
 [data-testid="stAlert"] {
-    background: rgba(30, 41, 59, 0.88) !important;
-    border: 1px solid rgba(34, 211, 238, 0.35) !important;
+    background: rgba(30, 41, 59, 0.88) !important; border: 1px solid rgba(34, 211, 238, 0.35) !important;
     border-radius: 14px !important;
 }
 [data-testid="stAlert"] p, [data-testid="stAlert"] div,
-[data-testid="stAlert"] span, [data-testid="stAlert"] strong {
-    color: #f8fafc !important;
-}
+[data-testid="stAlert"] span, [data-testid="stAlert"] strong { color: #f8fafc !important; }
 
 .dd-footer {
-    text-align: center;
-    padding: 26px 12px;
-    margin-top: 44px;
-    border-top: 1px solid rgba(148, 163, 184, 0.18);
-    color: #94a3b8;
-    font-size: 0.85rem;
-    line-height: 1.9;
+    text-align: center; padding: 26px 12px; margin-top: 44px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18); color: #94a3b8; font-size: 0.85rem; line-height: 1.9;
 }
 .dd-footer strong { color: #f8fafc; }
 
@@ -431,44 +312,21 @@ p, label, .stMarkdown, .stCaption {
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 # ==================================================
-# CUSTOM SVG ARTWORKS (HERO + FEATURE BANNERS)
+# CUSTOM SVG ARTWORKS (SINGLE-LINE SAFE)
 # ==================================================
-HERO_ART_SVG = """
-<svg width="136" height="122" viewBox="0 0 140 124" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="g1" x1="0" y1="0" x2="140" y2="124" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#22d3ee"/>
-      <stop offset="1" stop-color="#a855f7"/>
-    </linearGradient>
-  </defs>
-  <circle cx="70" cy="62" r="56" fill="url(#g1)" fill-opacity="0.14" stroke="url(#g1)" stroke-width="2"/>
-  <circle cx="70" cy="62" r="42" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5"/>
-  <line x1="70" y1="14" x2="70" y2="29" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="70" cy="11" r="6" fill="#34d399"/>
-  <rect x="34" y="29" width="72" height="54" rx="20" fill="#0f172a" stroke="url(#g1)" stroke-width="3"/>
-  <rect x="46" y="42" width="48" height="26" rx="11" fill="#020617"/>
-  <circle cx="59" cy="55" r="5.5" fill="#22d3ee"/>
-  <circle cx="81" cy="55" r="5.5" fill="#c084fc"/>
-  <path d="M60 64 Q70 70 80 64" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
-  <rect x="48" y="88" width="44" height="14" rx="7" fill="url(#g1)"/>
-</svg>
-"""
+HERO_ART_SVG = '<svg width="136" height="122" viewBox="0 0 140 124" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="140" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><circle cx="70" cy="62" r="56" fill="url(#g1)" fill-opacity="0.14" stroke="url(#g1)" stroke-width="2"/><circle cx="70" cy="62" r="42" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5"/><line x1="70" y1="14" x2="70" y2="29" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="11" r="6" fill="#34d399"/><rect x="34" y="29" width="72" height="54" rx="20" fill="#0f172a" stroke="url(#g1)" stroke-width="3"/><rect x="46" y="42" width="48" height="26" rx="11" fill="#020617"/><circle cx="59" cy="55" r="5.5" fill="#22d3ee"/><circle cx="81" cy="55" r="5.5" fill="#c084fc"/><path d="M60 64 Q70 70 80 64" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/><rect x="48" y="88" width="44" height="14" rx="7" fill="url(#g1)"/></svg>'
 
-def card_banner_svg(c1: str, c2: str, accent: str, label: str) -> str:
-    return f"""
-    <svg class="dd-card-banner" viewBox="0 0 600 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="bg_{label.replace(' ','')}" x1="0" y1="0" x2="600" y2="110" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="{c1}"/>
-          <stop offset="100%" stop-color="{c2}"/>
-        </linearGradient>
-      </defs>
-      <rect width="600" height="110" fill="url(#bg_{label.replace(' ','')})"/>
-      <circle cx="515" cy="24" r="68" fill="{accent}" fill-opacity="0.18"/>
-      <circle cx="435" cy="95" r="46" fill="#ffffff" fill-opacity="0.06"/>
-      <path d="M0 84 Q150 52 300 84 T600 72 L600 110 L0 110 Z" fill="#0b1120" fill-opacity="0.45"/>
-    </svg>
-    """
+def card_banner_svg(c1: str, c2: str, accent: str, gid: str) -> str:
+    return (
+        f'<svg class="dd-card-banner" viewBox="0 0 600 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
+        f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="600" y2="110" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0%" stop-color="{c1}"/><stop offset="100%" stop-color="{c2}"/></linearGradient></defs>'
+        f'<rect width="600" height="110" fill="url(#{gid})"/>'
+        f'<circle cx="515" cy="24" r="68" fill="{accent}" fill-opacity="0.22"/>'
+        f'<circle cx="435" cy="95" r="46" fill="#ffffff" fill-opacity="0.07"/>'
+        f'<path d="M0 84 Q150 52 300 84 T600 72 L600 110 L0 110 Z" fill="#0b1120" fill-opacity="0.45"/>'
+        f'</svg>'
+    )
 
 # ==================================================
 # SESSION STATE
@@ -500,10 +358,7 @@ def ask_groq(prompt: str, lang: str, system_role: str = "", messages_history=Non
     client = get_groq_client()
     if client is None:
         return "⚠️ GROQ_API_KEY is missing in Streamlit Secrets. Add it in App Settings → Secrets."
-    sys_msg = (
-        f"You are Digital Dost, a friendly AI digital literacy assistant. "
-        f"{language_instruction(lang)} {system_role}"
-    )
+    sys_msg = f"You are Digital Dost, a friendly AI digital literacy assistant. {language_instruction(lang)} {system_role}"
     messages = [{"role": "system", "content": sys_msg}]
     if messages_history:
         for m in messages_history[-6:]:
@@ -533,15 +388,13 @@ def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, 
     try:
         response = client.chat.completions.create(
             model="meta-llama/llama-4-scout-17b-16e-instruct",
-            messages=[
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": prompt_text},
-                        {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{b64_img}"}}
-                    ]
-                }
-            ],
+            messages=[{
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt_text},
+                    {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{b64_img}"}}
+                ]
+            }],
             temperature=0.4,
             max_tokens=1024
         )
@@ -590,21 +443,19 @@ def extract_pdf_text(uploaded_file) -> str:
 # ==================================================
 # SIDEBAR NAVIGATION & LANGUAGE SELECTOR
 # ==================================================
+nav_map = {
+    "🏠  Home Dashboard": "Home Dashboard",
+    "💬  AI Digital Assistant": "AI Digital Assistant",
+    "📄  AI Form Explainer": "AI Form Explainer",
+    "🎙️  Voice Assistance": "Voice Assistance",
+    "🛡️  Digital Safety Center": "Digital Safety Center",
+    "ℹ️  About Digital Dost": "About"
+}
+nav_labels = list(nav_map.keys())
+current_label = next((k for k, v in nav_map.items() if v == st.session_state.nav_page), nav_labels[0])
+
 with st.sidebar:
-    st.markdown(
-        """
-        <div class="dd-side-brand">
-            <div class="dd-side-row">
-                <div class="dd-side-logo">🤖</div>
-                <div>
-                    <div class="dd-side-title">Digital Dost</div>
-                    <div class="dd-side-tag">Cyber-Glass AI Suite</div>
-                </div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    st.markdown('<div class="dd-side-brand"><div class="dd-side-row"><div class="dd-side-logo">🤖</div><div><div class="dd-side-title">Digital Dost</div><div class="dd-side-tag">Cyber-Glass AI Suite</div></div></div></div>', unsafe_allow_html=True)
 
     st.markdown('<div class="dd-side-label">🌐 Language</div>', unsafe_allow_html=True)
     st.session_state.language = st.selectbox(
@@ -614,55 +465,22 @@ with st.sidebar:
         label_visibility="collapsed"
     )
 
-    st.markdown('<div class="dd-side-label">📌 Workspace</div>', unsafe_allow_html=True)
-    nav_options = [
-        "Home Dashboard",
-        "AI Digital Assistant",
-        "AI Form Explainer",
-        "Voice Assistance",
-        "Digital Safety Center",
-        "About"
-    ]
-    st.session_state.nav_page = st.radio(
+    st.markdown('<div class="dd-side-label">📌 Workspace Navigator</div>', unsafe_allow_html=True)
+    picked_label = st.radio(
         "Navigation",
-        nav_options,
-        index=nav_options.index(st.session_state.nav_page),
+        nav_labels,
+        index=nav_labels.index(current_label),
         label_visibility="collapsed"
     )
+    st.session_state.nav_page = nav_map[picked_label]
 
     st.divider()
-    st.markdown(
-        """
-        <div class="dd-side-team">
-            <strong>✨ Team Innovators</strong>
-            <p>
-                <b>Leader:</b> Mudassar Baig<br>
-                Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    st.markdown('<div class="dd-side-team"><strong>✨ Team Innovators</strong><p><b>Leader:</b> Mudassar Baig<br>Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood</p></div>', unsafe_allow_html=True)
 
 # ==================================================
 # HERO SECTION
 # ==================================================
-st.markdown(
-    f"""
-    <div class="dd-hero">
-        <div class="dd-hero-left">
-            <div class="dd-pill">⚡ AI Digital Literacy Studio</div>
-            <h1 class="dd-hero-title">Digital Dost</h1>
-            <p class="dd-hero-sub">
-                Technology Made Simple for Everyone — Learn digital skills, decode complex forms,
-                ask by voice, and stay protected from online scams in <b>English, Urdu, and Roman Urdu</b>.
-            </p>
-        </div>
-        <div class="dd-hero-art">{HERO_ART_SVG}</div>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+st.markdown(f'<div class="dd-hero"><div class="dd-hero-left"><div class="dd-pill">⚡ AI Digital Literacy Studio</div><h1 class="dd-hero-title">Digital Dost</h1><p class="dd-hero-sub">Technology Made Simple for Everyone — Learn digital skills, decode complex forms, ask by voice, and stay protected from online scams in <b>English, Urdu, and Roman Urdu</b>.</p></div><div class="dd-hero-art">{HERO_ART_SVG}</div></div>', unsafe_allow_html=True)
 
 # ==================================================
 # DIRECT BACK TO HOME BUTTON (INNER PAGES)
@@ -682,58 +500,26 @@ if st.session_state.nav_page == "Home Dashboard":
 
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown(f"""
-        <div class="dd-card">
-            {card_banner_svg("#0891b2", "#312e81", "#22d3ee", "Chat")}
-            <div class="dd-card-body">
-                <div class="dd-card-title">💬 AI Digital Assistant</div>
-                <div class="dd-card-desc">Ask any tech question and get simple step-by-step guidance with voice playback and chat history.</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(f'<div class="dd-card">{card_banner_svg("#0891b2", "#312e81", "#22d3ee", "g_chat")}<div class="dd-card-body"><div class="dd-card-title">💬 AI Digital Assistant</div><div class="dd-card-desc">Ask any tech question and get simple step-by-step guidance with voice playback and chat history.</div></div></div>', unsafe_allow_html=True)
         if st.button("Open AI Assistant →", key="btn_home_chat", use_container_width=True):
             st.session_state.nav_page = "AI Digital Assistant"
             st.rerun()
 
     with c2:
-        st.markdown(f"""
-        <div class="dd-card">
-            {card_banner_svg("#7c3aed", "#1e1b4b", "#c084fc", "Forms")}
-            <div class="dd-card-body">
-                <div class="dd-card-title">📄 AI Form Explainer</div>
-                <div class="dd-card-desc">Upload PDF forms or images (PNG, JPG, JPEG) to understand fields, instructions, and requirements clearly.</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(f'<div class="dd-card">{card_banner_svg("#7c3aed", "#1e1b4b", "#c084fc", "g_form")}<div class="dd-card-body"><div class="dd-card-title">📄 AI Form Explainer</div><div class="dd-card-desc">Upload PDF forms or images (PNG, JPG, JPEG) to understand fields, instructions, and requirements clearly.</div></div></div>', unsafe_allow_html=True)
         if st.button("Open Form Explainer →", key="btn_home_form", use_container_width=True):
             st.session_state.nav_page = "AI Form Explainer"
             st.rerun()
 
     c3, c4 = st.columns(2)
     with c3:
-        st.markdown(f"""
-        <div class="dd-card">
-            {card_banner_svg("#059669", "#0f172a", "#34d399", "Voice")}
-            <div class="dd-card-body">
-                <div class="dd-card-title">🎙️ Voice Assistance</div>
-                <div class="dd-card-desc">Record your question by voice, get instant speech-to-text, and hear the AI answer read aloud.</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(f'<div class="dd-card">{card_banner_svg("#059669", "#0f172a", "#34d399", "g_voice")}<div class="dd-card-body"><div class="dd-card-title">🎙️ Voice Assistance</div><div class="dd-card-desc">Record your question by voice, get instant speech-to-text, and hear the AI answer read aloud.</div></div></div>', unsafe_allow_html=True)
         if st.button("Open Voice Assistance →", key="btn_home_voice", use_container_width=True):
             st.session_state.nav_page = "Voice Assistance"
             st.rerun()
 
     with c4:
-        st.markdown(f"""
-        <div class="dd-card">
-            {card_banner_svg("#db2777", "#31102f", "#f472b6", "Safety")}
-            <div class="dd-card-body">
-                <div class="dd-card-title">🛡️ Digital Safety Center</div>
-                <div class="dd-card-desc">Check suspicious messages for scams, take an interactive cybersecurity quiz, and learn online safety tips.</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(f'<div class="dd-card">{card_banner_svg("#db2777", "#31102f", "#f472b6", "g_safe")}<div class="dd-card-body"><div class="dd-card-title">🛡️ Digital Safety Center</div><div class="dd-card-desc">Check suspicious messages for scams, take an interactive cybersecurity quiz, and learn online safety tips.</div></div></div>', unsafe_allow_html=True)
         if st.button("Open Safety Center →", key="btn_home_safety", use_container_width=True):
             st.session_state.nav_page = "Digital Safety Center"
             st.rerun()
@@ -741,26 +527,11 @@ if st.session_state.nav_page == "Home Dashboard":
     st.markdown('<div class="dd-sec-title">📚 Quick Learning</div>', unsafe_allow_html=True)
     ql1, ql2, ql3 = st.columns(3)
     with ql1:
-        st.markdown("""
-        <div class="dd-mini-card">
-            <div class="dd-mini-title">📱 Smartphone Basics</div>
-            <div class="dd-mini-desc">Learn WhatsApp, email, settings, storage cleanup, and online banking safely.</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown('<div class="dd-mini-card"><div class="dd-mini-title">📱 Smartphone Basics</div><div class="dd-mini-desc">Learn WhatsApp, email, settings, storage cleanup, and online banking safely.</div></div>', unsafe_allow_html=True)
     with ql2:
-        st.markdown("""
-        <div class="dd-mini-card">
-            <div class="dd-mini-title">🧾 Online Forms & Portals</div>
-            <div class="dd-mini-desc">Understand CNIC, passport, scholarship, and bank forms without confusion.</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown('<div class="dd-mini-card"><div class="dd-mini-title">🧾 Online Forms & Portals</div><div class="dd-mini-desc">Understand CNIC, passport, scholarship, and bank forms without confusion.</div></div>', unsafe_allow_html=True)
     with ql3:
-        st.markdown("""
-        <div class="dd-mini-card">
-            <div class="dd-mini-title">🔒 Stay Safe Online</div>
-            <div class="dd-mini-desc">Never share your OTP, PIN, or password. Verify unknown links before clicking.</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown('<div class="dd-mini-card"><div class="dd-mini-title">🔒 Stay Safe Online</div><div class="dd-mini-desc">Never share your OTP, PIN, or password. Verify unknown links before clicking.</div></div>', unsafe_allow_html=True)
 
 # ==================================================
 # PAGE 2: AI DIGITAL ASSISTANT
@@ -800,11 +571,7 @@ elif st.session_state.nav_page == "AI Digital Assistant":
                 if audio_data:
                     st.audio(audio_data, format="audio/mp3")
 
-        st.session_state.chat_history.append({
-            "role": "assistant",
-            "content": reply,
-            "audio": audio_data
-        })
+        st.session_state.chat_history.append({"role": "assistant", "content": reply, "audio": audio_data})
 
 # ==================================================
 # PAGE 3: AI FORM EXPLAINER
@@ -814,10 +581,7 @@ elif st.session_state.nav_page == "AI Form Explainer":
     st.write("Upload any **PDF document** or **Image (PNG, JPG, JPEG)** of a form. Digital Dost will explain all fields simply.")
 
     uploaded_file = st.file_uploader("Upload PDF or Image Form", type=["pdf", "png", "jpg", "jpeg"])
-    user_note = st.text_input(
-        "Optional: What do you want explained?",
-        placeholder="e.g., Explain what documents I need and which fields are mandatory."
-    )
+    user_note = st.text_input("Optional: What do you want explained?", placeholder="e.g., Explain what documents I need and which fields are mandatory.")
 
     if uploaded_file is not None:
         file_ext = uploaded_file.name.split(".")[-1].lower()
@@ -972,12 +736,7 @@ elif st.session_state.nav_page == "Digital Safety Center":
         for idx, (icon, title, desc) in enumerate(tips):
             target = t_col1 if idx % 2 == 0 else t_col2
             with target:
-                st.markdown(f"""
-                <div class="dd-mini-card" style="margin-bottom:12px;">
-                    <div class="dd-mini-title">{icon} {title}</div>
-                    <div class="dd-mini-desc">{desc}</div>
-                </div>
-                """, unsafe_allow_html=True)
+                st.markdown(f'<div class="dd-mini-card" style="margin-bottom:12px;"><div class="dd-mini-title">{icon} {title}</div><div class="dd-mini-desc">{desc}</div></div>', unsafe_allow_html=True)
 
 # ==================================================
 # PAGE 6: ABOUT DIGITAL DOST
@@ -986,46 +745,13 @@ elif st.session_state.nav_page == "About":
     st.markdown('<div class="dd-sec-title">ℹ️ About Digital Dost</div>', unsafe_allow_html=True)
     a1, a2 = st.columns(2)
     with a1:
-        st.markdown(f"""
-        <div class="dd-card">
-            {card_banner_svg("#0d9488", "#0f172a", "#2dd4bf", "Mission")}
-            <div class="dd-card-body">
-                <div class="dd-card-title">🎯 Our Mission</div>
-                <div class="dd-card-desc">Bridge the digital divide by helping students, elders, and first-time smartphone users understand technology, forms, and online safety in English, Urdu, and Roman Urdu.</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(f'<div class="dd-card">{card_banner_svg("#0d9488", "#0f172a", "#2dd4bf", "g_mis")}<div class="dd-card-body"><div class="dd-card-title">🎯 Our Mission</div><div class="dd-card-desc">Bridge the digital divide by helping students, elders, and first-time smartphone users understand technology, forms, and online safety in English, Urdu, and Roman Urdu.</div></div></div>', unsafe_allow_html=True)
     with a2:
-        st.markdown(f"""
-        <div class="dd-card">
-            {card_banner_svg("#4f46e5", "#1e1b4b", "#818cf8", "Stack")}
-            <div class="dd-card-body">
-                <div class="dd-card-title">⚙️ Technology Stack</div>
-                <div class="dd-card-desc">Built with Python, Streamlit, Groq API (LLaMA & Whisper), gTTS voice synthesis, pypdf, Pillow, and custom SVG/CSS glassmorphism.</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(f'<div class="dd-card">{card_banner_svg("#4f46e5", "#1e1b4b", "#818cf8", "g_stk")}<div class="dd-card-body"><div class="dd-card-title">⚙️ Technology Stack</div><div class="dd-card-desc">Built with Python, Streamlit, Groq API (LLaMA & Whisper), gTTS voice synthesis, pypdf, Pillow, and custom SVG/CSS glassmorphism.</div></div></div>', unsafe_allow_html=True)
 
-    st.markdown("""
-    <div class="dd-mini-card">
-        <div class="dd-mini-title">👥 Team Innovators</div>
-        <div class="dd-mini-desc">
-            <b>Group Leader:</b> Mudassar Baig<br>
-            <b>Team Members:</b> Iqra Fatima, Laiba Qazi, Tayyaba, Mahrukh Baig, Zainab Mahmood, Mudassar Baig
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown('<div class="dd-mini-card"><div class="dd-mini-title">👥 Team Innovators</div><div class="dd-mini-desc"><b>Group Leader:</b> Mudassar Baig<br><b>Team Members:</b> Iqra Fatima, Laiba Qazi, Tayyaba, Mahrukh Baig, Zainab Mahmood, Mudassar Baig</div></div>', unsafe_allow_html=True)
 
 # ==================================================
 # FOOTER
 # ==================================================
-st.markdown(
-    """
-    <div class="dd-footer">
-        <strong>Digital Dost</strong> — Technology Made Simple for Everyone<br>
-        Built by <strong>Team Innovators</strong> | Group Leader: <strong>Mudassar Baig</strong><br>
-        Team Members: Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood • Mudassar Baig
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+st.markdown('<div class="dd-footer"><strong>Digital Dost</strong> — Technology Made Simple for Everyone<br>Built by <strong>Team Innovators</strong> | Group Leader: <strong>Mudassar Baig</strong><br>Team Members: Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood • Mudassar Baig</div>', unsafe_allow_html=True)
