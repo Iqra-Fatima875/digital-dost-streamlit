@@ -455,11 +455,55 @@ if "nav_page" not in st.session_state:
     st.session_state.nav_page = "Home Dashboard"
 
 # ==================================================
-# BACKEND HELPERS (GROQ, TTS, PDF, IMAGE)
+# BACKEND HELPERS (GROQ + AUTO MODEL DISCOVERY)
 # ==================================================
 def get_groq_client():
     api_key = st.secrets.get("GROQ_API_KEY", None)
     return Groq(api_key=api_key) if api_key else None
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def get_available_groq_models(api_key: str):
+    client = Groq(api_key=api_key)
+    models = client.models.list()
+    return [m.id for m in models.data]
+
+def pick_text_model(client, api_key: str) -> str:
+    preferred = [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "moonshotai/kimi-k2-instruct",
+        "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant",
+    ]
+    try:
+        available = get_available_groq_models(api_key)
+        for p in preferred:
+            if p in available:
+                return p
+        for m in available:
+            if "whisper" not in m.lower() and "guard" not in m.lower() and "tts" not in m.lower():
+                return m
+    except Exception:
+        pass
+    return "openai/gpt-oss-120b"
+
+def pick_vision_model(client, api_key: str):
+    preferred_vision = [
+        "meta-llama/llama-4-scout-17b-16e-instruct",
+        "meta-llama/llama-4-maverick-17b-128e-instruct",
+    ]
+    try:
+        available = get_available_groq_models(api_key)
+        for p in preferred_vision:
+            if p in available:
+                return p
+        for m in available:
+            low = m.lower()
+            if "vision" in low or "scout" in low or "maverick" in low or "vl" in low:
+                return m
+    except Exception:
+        pass
+    return None
 
 def language_instruction(lang: str) -> str:
     if lang == "Urdu":
@@ -469,30 +513,41 @@ def language_instruction(lang: str) -> str:
     return "Respond in simple, clear, beginner-friendly English."
 
 def ask_groq(prompt: str, lang: str, system_role: str = "", messages_history=None) -> str:
-    client = get_groq_client()
-    if client is None:
+    api_key = st.secrets.get("GROQ_API_KEY", None)
+    if not api_key:
         return "⚠️ GROQ_API_KEY is missing in Streamlit Secrets. Add it in App Settings → Secrets."
+    client = Groq(api_key=api_key)
     sys_msg = f"You are Digital Dost, a friendly AI digital literacy assistant. {language_instruction(lang)} {system_role}"
     messages = [{"role": "system", "content": sys_msg}]
     if messages_history:
         for m in messages_history[-6:]:
             messages.append({"role": m["role"], "content": m["content"]})
     messages.append({"role": "user", "content": prompt})
+
+    model_id = pick_text_model(client, api_key)
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=model_id,
             messages=messages,
             temperature=0.6,
             max_tokens=1024
         )
         return response.choices[0].message.content
     except Exception as e:
-        return f"⚠️ AI Error: {str(e)}"
+        return f"⚠️ AI Error ({model_id}): {str(e)}"
 
 def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, lang: str) -> str:
-    client = get_groq_client()
-    if client is None:
+    api_key = st.secrets.get("GROQ_API_KEY", None)
+    if not api_key:
         return "⚠️ GROQ_API_KEY is missing in Streamlit Secrets."
+    client = Groq(api_key=api_key)
+    vision_model = pick_vision_model(client, api_key)
+    if not vision_model:
+        return (
+            "⚠️ No active vision model is available on your Groq API key right now. "
+            "Tip: If this is a PDF or document, use the **Upload PDF Document** tab, or export/crop text to ask in **AI Assistant**."
+        )
+
     b64_img = base64.b64encode(image_bytes).decode("utf-8")
     prompt_text = (
         f"Explain this uploaded form or document image in very simple, beginner-friendly language. "
@@ -501,7 +556,7 @@ def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, 
     )
     try:
         response = client.chat.completions.create(
-            model="meta-llama/llama-4-scout-17b-16e-instruct",
+            model=vision_model,
             messages=[{
                 "role": "user",
                 "content": [
@@ -514,7 +569,7 @@ def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, 
         )
         return response.choices[0].message.content
     except Exception as e:
-        return f"⚠️ Image analysis error: {str(e)}"
+        return f"⚠️ Image analysis error ({vision_model}): {str(e)}"
 
 def text_to_speech_bytes(text: str, lang: str):
     try:
