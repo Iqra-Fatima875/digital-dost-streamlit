@@ -1,3 +1,4 @@
+
 import streamlit as st
 from groq import Groq
 from gtts import gTTS
@@ -167,6 +168,7 @@ with form_tab:
 
                         if uploaded_file.type == "application/pdf":
                             reader = PdfReader(uploaded_file)
+
                             pdf_text = "\n".join(
                                 page.extract_text() or ""
                                 for page in reader.pages
@@ -177,6 +179,7 @@ with form_tab:
                                     "This PDF has no extractable text. "
                                     "Please upload a clear image."
                                 )
+
                             else:
                                 response = client.chat.completions.create(
                                     model="openai/gpt-oss-20b",
@@ -331,7 +334,7 @@ with safety_tab:
 
         st.write(
             "Paste a suspicious SMS, email or message. "
-            "Digital Dost will help you identify warning signs."
+            "Digital Dost will help identify warning signs."
         )
 
         st.warning(
@@ -340,8 +343,10 @@ with safety_tab:
 
         suspicious_message = st.text_area(
             "Paste your suspicious message here",
-            placeholder="Example: Congratulations! You won a prize. "
-                        "Click this link to claim it..."
+            placeholder=(
+                "Example: Congratulations! You won a prize. "
+                "Click this link to claim it..."
+            )
         )
 
         if st.button("Check This Message", type="primary"):
@@ -353,7 +358,9 @@ with safety_tab:
 
             else:
                 try:
-                    with st.spinner("Checking message for warning signs..."):
+                    with st.spinner(
+                        "Checking message for warning signs..."
+                    ):
                         response = client.chat.completions.create(
                             model="openai/gpt-oss-20b",
                             messages=[
@@ -506,8 +513,10 @@ with safety_tab:
             if score == len(questions):
                 st.balloons()
                 st.write("Excellent! You are a Cyber Safety Star! 🌟")
+
             elif score >= 3:
                 st.write("Good job! Keep learning and stay safe. 👍")
+
             else:
                 st.write("Keep practicing. You can improve! 💪")
 
@@ -517,6 +526,7 @@ with safety_tab:
                         f"Q{index + 1}: Correct! "
                         f"{question['explanation']}"
                     )
+
                 else:
                     st.error(
                         f"Q{index + 1}: Correct answer: "
@@ -563,8 +573,4 @@ with safety_tab:
                 "🚨 Report Online Scams",
                 "Save relevant evidence and report suspicious activity "
                 "through official channels."
-            )
-        ]
-
-        for title, description in safety_tips:
-       
+        
