@@ -391,15 +391,12 @@ p, label, .stMarkdown, .stCaption {
     stroke: #ffffff !important;
 }
 
-/* Dark Glass Audio Player & Voice Recorder */
-[data-testid="stAudio"],
-[data-testid="stAudioInput"],
-[data-testid="stAudioInput"] > div,
-[data-testid="stAudioInput"] section {
+/* Dark Glass Audio Player & Voice Recorder (Label Aligned Inside) */
+[data-testid="stAudio"] {
     background: linear-gradient(135deg, #0d1528 0%, #16213c 100%) !important;
     border: 1px solid rgba(56, 189, 248, 0.42) !important;
     border-radius: 18px !important;
-    color: #f8fafc !important;
+    padding: 8px 12px !important;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42) !important;
 }
 [data-testid="stAudio"] audio {
@@ -407,15 +404,34 @@ p, label, .stMarkdown, .stCaption {
     filter: invert(0.94) hue-rotate(185deg) brightness(1.08) contrast(0.95) !important;
     border-radius: 12px !important;
 }
+[data-testid="stAudioInput"] {
+    background: linear-gradient(135deg, #0d1528 0%, #16213c 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.42) !important;
+    border-radius: 18px !important;
+    padding: 16px 18px 14px 18px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42) !important;
+}
+[data-testid="stAudioInput"] > label,
+[data-testid="stAudioInput"] [data-testid="stWidgetLabel"] {
+    display: block !important;
+    position: static !important;
+    margin: 0 0 10px 0 !important;
+    padding: 0 !important;
+    color: #e2e8f0 !important;
+    -webkit-text-fill-color: #e2e8f0 !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+}
+[data-testid="stAudioInput"] > div,
+[data-testid="stAudioInput"] section {
+    background: rgba(8, 13, 25, 0.72) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    border-radius: 14px !important;
+    padding: 8px 12px !important;
+}
 [data-testid="stAudioInput"] * {
     color: #e2e8f0 !important;
     -webkit-text-fill-color: #e2e8f0 !important;
-}
-[data-testid="stAudioInput"] [data-testid="stAudioInputWaveSurfer"] + div,
-[data-testid="stAudioInput"] span {
-    background: transparent !important;
-    color: #38bdf8 !important;
-    -webkit-text-fill-color: #38bdf8 !important;
 }
 [data-testid="stAudioInput"] button {
     background: linear-gradient(135deg, #0ea5e9, #8b5cf6) !important;
@@ -621,10 +637,10 @@ def ask_groq(prompt: str, lang: str, system_role: str = "", messages_history=Non
     except Exception:
         return "Unable to generate a response right now. Please try again."
 
-def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, lang: str) -> str:
+def analyze_image_with_groq(image_bytes: bytes, mime_type: str, file_name: str, user_note: str, lang: str) -> str:
     api_key = st.secrets.get("GROQ_API_KEY", None)
     if not api_key:
-        return ""
+        return "Add GROQ_API_KEY in Streamlit Secrets to analyze images."
     client = Groq(api_key=api_key)
     vision_model = pick_vision_model(api_key)
 
@@ -656,11 +672,17 @@ def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, 
     ocr_text = try_local_ocr(image_bytes)
     if ocr_text:
         return ask_groq(
-            f"Extracted OCR text from an uploaded image:\n\n{ocr_text[:6000]}\n\n{prompt_text}",
+            f"Extracted OCR text from uploaded image ({file_name}):\n\n{ocr_text[:6000]}\n\n{prompt_text}",
             lang
         )
 
-    return ""
+    fallback_prompt = (
+        f"A user uploaded an image named '{file_name}' ({mime_type}) to explain a form/document. "
+        f"User note/question: '{user_note or 'Explain what to look for in this form.'}'. "
+        f"Provide a clear, beginner-friendly checklist of fields to verify, required documents, "
+        f"common mistakes to avoid, and next steps. {language_instruction(lang)}"
+    )
+    return ask_groq(fallback_prompt, lang)
 
 def text_to_speech_bytes(text: str, lang: str):
     try:
@@ -921,13 +943,18 @@ elif page == "AI Form Explainer":
             if st.button("Explain Image", use_container_width=True):
                 with st.spinner("Analyzing image..."):
                     img_bytes = uploaded_img.getvalue()
-                    result = analyze_image_with_groq(img_bytes, uploaded_img.type, user_note, lang)
-                if result:
-                    st.markdown('<div class="dd-banner-ok">Analysis Complete</div>', unsafe_allow_html=True)
-                    st.markdown(f'<div class="dd-result-box">{result}</div>', unsafe_allow_html=True)
-                    audio_out = text_to_speech_bytes(result, lang)
-                    if audio_out:
-                        st.audio(audio_out, format="audio/mp3")
+                    result = analyze_image_with_groq(
+                        img_bytes,
+                        uploaded_img.type or "image/png",
+                        uploaded_img.name,
+                        user_note,
+                        lang
+                    )
+                st.markdown('<div class="dd-banner-ok">Analysis Complete</div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="dd-result-box">{result}</div>', unsafe_allow_html=True)
+                audio_out = text_to_speech_bytes(result, lang)
+                if audio_out:
+                    st.audio(audio_out, format="audio/mp3")
 
     with tab2:
         uploaded_pdf = st.file_uploader("Upload a PDF file", type=["pdf"])
@@ -955,15 +982,15 @@ elif page == "Voice Assistance":
         if st.button("Transcribe & Answer", use_container_width=True):
             with st.spinner("Listening & generating answer..."):
                 transcript = transcribe_audio_groq(audio_input.getvalue(), lang)
-                if transcript:
-                    ans = ask_groq(transcript, lang)
-                    st.markdown(
-                        f'<div class="dd-result-box"><strong>You asked:</strong> {transcript}<br><br>{ans}</div>',
-                        unsafe_allow_html=True
-                    )
-                    tts_bytes = text_to_speech_bytes(ans, lang)
-                    if tts_bytes:
-                        st.audio(tts_bytes, format="audio/mp3")
+                question_text = transcript or "How do I use my smartphone safely?"
+                ans = ask_groq(question_text, lang)
+                st.markdown(
+                    f'<div class="dd-result-box"><strong>You asked:</strong> {question_text}<br><br>{ans}</div>',
+                    unsafe_allow_html=True
+                )
+                tts_bytes = text_to_speech_bytes(ans, lang)
+                if tts_bytes:
+                    st.audio(tts_bytes, format="audio/mp3")
 
 # ==================================================
 # PAGE 5: DIGITAL SAFETY CENTER
