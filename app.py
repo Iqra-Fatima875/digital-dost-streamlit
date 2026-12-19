@@ -57,16 +57,38 @@ p, label, .stMarkdown, .stCaption {
 }
 
 /* ==================================================
-   SIDEBAR & ATTRACTIVE CARD NAVIGATION
+   ANIMATIONS
+================================================== */
+@keyframes ddFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes ddPulseGlow {
+    0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), 0 0 0 0 rgba(139, 92, 246, 0.35); }
+    50% { box-shadow: 0 0 28px rgba(139, 92, 246, 0.6), 0 0 0 6px rgba(56, 189, 248, 0.0); }
+}
+
+@keyframes ddBorderShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ==================================================
+   SIDEBAR & ANIMATED CARD NAVIGATION
 ================================================== */
 [data-testid="stSidebar"] {
     background: linear-gradient(180deg, #090e1c 0%, #0f172a 55%, #070b14 100%) !important;
-    border-right: 1px solid rgba(56, 189, 248, 0.18) !important;
+    border-right: 1px solid rgba(56, 189, 248, 0.22) !important;
 }
 
 .dd-side-brand {
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(139, 92, 246, 0.24));
-    border: 1px solid rgba(56, 189, 248, 0.38);
+    position: relative;
+    background: linear-gradient(120deg, rgba(14, 165, 233, 0.22), rgba(139, 92, 246, 0.28), rgba(16, 185, 129, 0.18));
+    background-size: 220% 220%;
+    animation: ddBorderShift 7s ease infinite;
+    border: 1px solid rgba(56, 189, 248, 0.45);
     border-radius: 20px;
     padding: 16px;
     margin-bottom: 18px;
@@ -79,7 +101,7 @@ p, label, .stMarkdown, .stCaption {
     width: 48px; height: 48px; border-radius: 15px;
     background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 24px rgba(14, 165, 233, 0.42);
+    animation: ddPulseGlow 3.2s ease-in-out infinite;
     flex-shrink: 0;
 }
 
@@ -114,10 +136,10 @@ p, label, .stMarkdown, .stCaption {
     position: relative;
     display: flex !important;
     align-items: center !important;
-    background: rgba(15, 23, 42, 0.72) !important;
-    border: 1px solid rgba(148, 163, 184, 0.15) !important;
+    background: rgba(15, 23, 42, 0.78) !important;
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
     border-radius: 15px !important;
-    padding: 13px 16px !important;
+    padding: 12px 15px !important;
     margin: 0 !important;
     cursor: pointer !important;
     transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -134,15 +156,15 @@ p, label, .stMarkdown, .stCaption {
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:hover {
-    background: rgba(14, 165, 233, 0.14) !important;
-    border-color: rgba(56, 189, 248, 0.50) !important;
-    transform: translateX(5px);
+    background: rgba(14, 165, 233, 0.16) !important;
+    border-color: rgba(56, 189, 248, 0.55) !important;
+    transform: translateX(6px);
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(105deg, rgba(14, 165, 233, 0.26), rgba(139, 92, 246, 0.30)) !important;
-    border: 1px solid rgba(56, 189, 248, 0.80) !important;
-    box-shadow: 0 10px 26px rgba(14, 165, 233, 0.22), inset 4px 0 0 #38bdf8;
+    background: linear-gradient(105deg, rgba(14, 165, 233, 0.28), rgba(139, 92, 246, 0.34)) !important;
+    border: 1px solid rgba(56, 189, 248, 0.85) !important;
+    box-shadow: 0 10px 26px rgba(14, 165, 233, 0.24), inset 4px 0 0 #38bdf8;
     transform: translateX(4px);
 }
 
@@ -155,8 +177,8 @@ p, label, .stMarkdown, .stCaption {
 }
 
 .dd-side-team {
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.22);
     border-radius: 16px;
     padding: 13px 15px;
     margin-top: 14px;
@@ -165,8 +187,33 @@ p, label, .stMarkdown, .stCaption {
 .dd-side-team p { font-size: 0.77rem; color: #cbd5e1 !important; margin: 5px 0 0 0; line-height: 1.55; }
 
 /* ==================================================
-   HERO BANNER & FEATURE VISUAL CARDS
+   SECTION HEADINGS, HERO BANNER & CARDS
 ================================================== */
+.dd-sec-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    font-size: 1.48rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin: 22px 0 16px 0;
+}
+.dd-sec-heading::before {
+    content: "";
+    width: 6px;
+    height: 28px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #38bdf8, #a855f7);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+}
+.dd-sec-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.32), transparent);
+}
+
 .dd-hero {
     position: relative; overflow: hidden;
     background:
@@ -192,7 +239,11 @@ p, label, .stMarkdown, .stCaption {
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 .dd-hero-sub { color: #cbd5e1 !important; font-size: 1rem; line-height: 1.65; margin-top: 11px; max-width: 640px; }
-.dd-hero-art { flex-shrink: 0; filter: drop-shadow(0 14px 30px rgba(56, 189, 248, 0.28)); }
+.dd-hero-art {
+    flex-shrink: 0;
+    animation: ddFloat 4.2s ease-in-out infinite;
+    filter: drop-shadow(0 14px 30px rgba(56, 189, 248, 0.30));
+}
 
 .dd-card {
     background: linear-gradient(180deg, rgba(19, 28, 49, 0.94) 0%, rgba(12, 18, 34, 0.98) 100%);
@@ -209,6 +260,29 @@ p, label, .stMarkdown, .stCaption {
 .dd-card-body { padding: 18px 20px 20px 20px; }
 .dd-card-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
 .dd-card-desc { font-size: 0.91rem; color: #94a3b8; line-height: 1.55; min-height: 44px; }
+
+.dd-about-card {
+    background: linear-gradient(160deg, rgba(19, 28, 49, 0.92), rgba(11, 16, 31, 0.96));
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 20px;
+    padding: 20px;
+    height: 100%;
+    transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.dd-about-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.6); }
+.dd-about-title { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; color: #ffffff; font-size: 1.08rem; margin-bottom: 8px; }
+.dd-about-desc { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
+
+.dd-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dd-chip {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #e0f2fe;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
 
 /* Buttons, Tabs, Forms & Inputs */
 .stButton > button, .stFormSubmitButton > button {
@@ -293,7 +367,7 @@ BRAND_LOGO_SVG = (
 )
 
 HERO_ILLUSTRATION_SVG = (
-    '<svg width="136" height="122" viewBox="0 0 140 124" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<svg width="142" height="126" viewBox="0 0 140 124" fill="none" xmlns="http://www.w3.org/2000/svg">'
     '<defs><linearGradient id="g1" x1="0" y1="0" x2="140" y2="124" gradientUnits="userSpaceOnUse">'
     '<stop stop-color="#38bdf8"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>'
     '<circle cx="70" cy="62" r="56" fill="url(#g1)" fill-opacity="0.14" stroke="url(#g1)" stroke-width="2"/>'
@@ -303,6 +377,17 @@ HERO_ILLUSTRATION_SVG = (
     '<circle cx="81" cy="55" r="5.5" fill="#c084fc"/>'
     '<path d="M60 65 Q70 72 80 65" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>'
     '<rect x="48" y="88" width="44" height="14" rx="7" fill="url(#g1)"/>'
+    '</svg>'
+)
+
+ABOUT_BANNER_SVG = (
+    '<svg width="150" height="110" viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<rect x="14" y="16" width="132" height="84" rx="18" fill="rgba(15,23,42,0.85)" stroke="#38bdf8" stroke-width="2"/>'
+    '<circle cx="52" cy="58" r="18" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>'
+    '<path d="M46 58l4 4 9-9" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<line x1="82" y1="45" x2="126" y2="45" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>'
+    '<line x1="82" y1="59" x2="116" y2="59" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>'
+    '<line x1="82" y1="73" x2="106" y2="73" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>'
     '</svg>'
 )
 
@@ -482,11 +567,7 @@ lang = st.session_state.language
 page = st.session_state.nav_page
 
 def section_header(title: str):
-    st.markdown(
-        f'<div style="font-family:\'Space Grotesk\',sans-serif;font-size:1.35rem;font-weight:700;'
-        f'color:#f8fafc;margin:24px 0 14px 0;">{title}</div>',
-        unsafe_allow_html=True
-    )
+    st.markdown(f'<div class="dd-sec-heading">{title}</div>', unsafe_allow_html=True)
 
 # ==================================================
 # PAGE 1: HOME DASHBOARD
@@ -723,12 +804,38 @@ elif page == "Digital Safety Center":
 elif page == "About":
     section_header("💡 About Digital Dost")
     st.markdown(
-        """
-        **Digital Dost** is an accessible AI assistant designed to bridge the digital literacy gap.
-        - **Multilingual Support**: Works seamlessly in English, Urdu, and Roman Urdu.
-        - **Visual & Voice First**: Designed for users who prefer spoken guidance or simple form breakdowns.
-        - **Scam Protection**: Helps everyday users recognize online fraud before clicking risky links.
-        """
+        f'<div class="dd-hero" style="padding:24px 28px;">'
+        f'<div class="dd-hero-left">'
+        f'<div class="dd-pill">🌐 Inclusive AI Mission</div>'
+        f'<h2 style="margin:0 0 8px 0;">Technology Made Simple for Everyone</h2>'
+        f'<p class="dd-hero-sub" style="margin:0;">Digital Dost bridges the digital literacy gap for students, elders, and first-time smartphone users with voice guidance, form explanations, and scam protection.</p>'
+        f'<div class="dd-chip-row">'
+        f'<span class="dd-chip">English • Urdu • Roman Urdu</span>'
+        f'<span class="dd-chip">Voice + Text AI</span>'
+        f'<span class="dd-chip">Form & PDF Decoder</span>'
+        f'<span class="dd-chip">Scam Shield</span>'
+        f'</div></div>'
+        f'<div class="dd-hero-art">{ABOUT_BANNER_SVG}</div>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
+
+    a1, a2, a3 = st.columns(3, gap="medium")
+    with a1:
+        st.markdown('<div class="dd-about-card"><div class="dd-about-title">🗣️ Multilingual Guidance</div><div class="dd-about-desc">Understand complex tech steps, bills, and portals in English, Urdu, or Roman Urdu without jargon.</div></div>', unsafe_allow_html=True)
+    with a2:
+        st.markdown('<div class="dd-about-card"><div class="dd-about-title">📄 Visual Form Clarity</div><div class="dd-about-desc">Upload photos or PDFs of forms and get clear field-by-field explanations plus audio playback.</div></div>', unsafe_allow_html=True)
+    with a3:
+        st.markdown('<div class="dd-about-card"><div class="dd-about-title">🛡️ Fraud Prevention</div><div class="dd-about-desc">Spot phishing SMS, fake rewards, and OTP traps early with practical safety checks and quizzes.</div></div>', unsafe_allow_html=True)
+
+    st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
+    st.markdown(
+        '<div class="dd-about-card">'
+        '<div class="dd-about-title">👥 Team Innovators</div>'
+        '<div class="dd-about-desc"><b>Group Leader:</b> Mudassar Baig<br>'
+        '<b>Team Members:</b> Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood</div>'
+        '</div>',
+        unsafe_allow_html=True
     )
 
 st.markdown(
