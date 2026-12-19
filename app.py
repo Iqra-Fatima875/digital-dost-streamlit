@@ -362,6 +362,43 @@ p, label, .stMarkdown, .stCaption {
     stroke: #ffffff !important;
 }
 
+/* Dark Glass Audio Player & Voice Recorder */
+[data-testid="stAudio"],
+[data-testid="stAudioInput"],
+[data-testid="stAudioInput"] > div,
+[data-testid="stAudioInput"] section {
+    background: linear-gradient(135deg, #0f172a 0%, #172038 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.38) !important;
+    border-radius: 16px !important;
+    color: #f8fafc !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38) !important;
+}
+[data-testid="stAudio"] audio {
+    width: 100% !important;
+    filter: invert(0.94) hue-rotate(185deg) brightness(1.08) contrast(0.95) !important;
+    border-radius: 12px !important;
+}
+[data-testid="stAudioInput"] * {
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+}
+[data-testid="stAudioInput"] button {
+    background: linear-gradient(135deg, #0ea5e9, #8b5cf6) !important;
+    border-radius: 999px !important;
+}
+
+/* Dark Glass Alerts (info, success, warning, error) */
+[data-testid="stAlert"] {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(23, 32, 56, 0.94)) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    border-radius: 14px !important;
+    color: #f8fafc !important;
+}
+[data-testid="stAlert"] * {
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+}
+
 [data-testid="stFileUploader"] {
     background: rgba(15, 23, 42, 0.85);
     border: 2px dashed rgba(56, 189, 248, 0.45);
@@ -455,7 +492,7 @@ if "nav_page" not in st.session_state:
     st.session_state.nav_page = "Home Dashboard"
 
 # ==================================================
-# BACKEND HELPERS (GROQ + AUTO MODEL DISCOVERY)
+# BACKEND HELPERS (GROQ + AUTO MODEL DISCOVERY + OCR FALLBACK)
 # ==================================================
 def get_groq_client():
     api_key = st.secrets.get("GROQ_API_KEY", None)
@@ -467,7 +504,7 @@ def get_available_groq_models(api_key: str):
     models = client.models.list()
     return [m.id for m in models.data]
 
-def pick_text_model(client, api_key: str) -> str:
+def pick_text_model(api_key: str) -> str:
     preferred = [
         "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
@@ -481,13 +518,14 @@ def pick_text_model(client, api_key: str) -> str:
             if p in available:
                 return p
         for m in available:
-            if "whisper" not in m.lower() and "guard" not in m.lower() and "tts" not in m.lower():
+            low = m.lower()
+            if not any(k in low for k in ["whisper", "guard", "tts", "orpheus", "safeguard"]):
                 return m
     except Exception:
         pass
     return "openai/gpt-oss-120b"
 
-def pick_vision_model(client, api_key: str):
+def pick_vision_model(api_key: str):
     preferred_vision = [
         "meta-llama/llama-4-scout-17b-16e-instruct",
         "meta-llama/llama-4-maverick-17b-128e-instruct",
@@ -499,11 +537,19 @@ def pick_vision_model(client, api_key: str):
                 return p
         for m in available:
             low = m.lower()
-            if "vision" in low or "scout" in low or "maverick" in low or "vl" in low:
+            if any(k in low for k in ["vision", "scout", "maverick", "vl"]):
                 return m
     except Exception:
         pass
     return None
+
+def try_local_ocr(image_bytes: bytes) -> str:
+    try:
+        import pytesseract
+        img = Image.open(io.BytesIO(image_bytes))
+        return (pytesseract.image_to_string(img) or "").strip()
+    except Exception:
+        return ""
 
 def language_instruction(lang: str) -> str:
     if lang == "Urdu":
@@ -524,7 +570,7 @@ def ask_groq(prompt: str, lang: str, system_role: str = "", messages_history=Non
             messages.append({"role": m["role"], "content": m["content"]})
     messages.append({"role": "user", "content": prompt})
 
-    model_id = pick_text_model(client, api_key)
+    model_id = pick_text_model(api_key)
     try:
         response = client.chat.completions.create(
             model=model_id,
@@ -541,35 +587,45 @@ def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, 
     if not api_key:
         return "⚠️ GROQ_API_KEY is missing in Streamlit Secrets."
     client = Groq(api_key=api_key)
-    vision_model = pick_vision_model(client, api_key)
-    if not vision_model:
-        return (
-            "⚠️ No active vision model is available on your Groq API key right now. "
-            "Tip: If this is a PDF or document, use the **Upload PDF Document** tab, or export/crop text to ask in **AI Assistant**."
-        )
+    vision_model = pick_vision_model(api_key)
 
-    b64_img = base64.b64encode(image_bytes).decode("utf-8")
     prompt_text = (
         f"Explain this uploaded form or document image in very simple, beginner-friendly language. "
         f"List important fields to fill, instructions, deadlines, and any warnings. "
         f"User note: {user_note or 'Explain everything clearly.'}. {language_instruction(lang)}"
     )
-    try:
-        response = client.chat.completions.create(
-            model=vision_model,
-            messages=[{
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": prompt_text},
-                    {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{b64_img}"}}
-                ]
-            }],
-            temperature=0.4,
-            max_tokens=1024
+
+    if vision_model:
+        b64_img = base64.b64encode(image_bytes).decode("utf-8")
+        try:
+            response = client.chat.completions.create(
+                model=vision_model,
+                messages=[{
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": prompt_text},
+                        {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{b64_img}"}}
+                    ]
+                }],
+                temperature=0.4,
+                max_tokens=1024
+            )
+            return response.choices[0].message.content
+        except Exception:
+            pass
+
+    ocr_text = try_local_ocr(image_bytes)
+    if ocr_text:
+        return ask_groq(
+            f"Extracted OCR text from an uploaded image:\n\n{ocr_text[:6000]}\n\n{prompt_text}",
+            lang
         )
-        return response.choices[0].message.content
-    except Exception as e:
-        return f"⚠️ Image analysis error ({vision_model}): {str(e)}"
+
+    return (
+        "ℹ️ Your current Groq API key does not have an active vision model enabled, "
+        "and local OCR is unavailable on this cloud container. "
+        "For best results, upload a **PDF** in the next tab, or paste/type the form text into **AI Assistant**."
+    )
 
 def text_to_speech_bytes(text: str, lang: str):
     try:
