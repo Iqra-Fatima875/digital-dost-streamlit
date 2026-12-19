@@ -17,34 +17,33 @@ st.set_page_config(
 )
 
 # ==================================================
-# NEW ATTRACTIVE, USER-FRIENDLY LIGHT-MODERN CSS
+# COHESIVE MODERN CSS (TEAL-INDIGO-CORAL + SHARP BUTTONS)
 # ==================================================
 CUSTOM_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg-main: #f4f7fc;
-    --card-bg: #ffffff;
-    --primary: #2563eb;
-    --secondary: #7c3aed;
-    --accent: #06b6d4;
-    --text-dark: #0f172a;
-    --text-muted: #475569;
-    --border-light: #e2e8f0;
+    --bg-app: #eef4fb;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --brand-start: #0f766e;
+    --brand-mid: #2563eb;
+    --brand-end: #4f46e5;
+    --accent: #e11d48;
 }
 
 html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Main App Background - Fresh, Clean & Easy on the Eyes */
 .stApp {
     background:
-        radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.08) 0%, transparent 40%),
-        var(--bg-main);
-    color: var(--text-dark);
+        radial-gradient(circle at 8% 0%, rgba(15, 118, 110, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 95% 8%, rgba(79, 70, 229, 0.12) 0%, transparent 40%),
+        var(--bg-app);
+    color: var(--ink);
 }
 
 [data-testid="stHeader"] {
@@ -53,7 +52,7 @@ html, body, [class*="css"] {
 
 [data-testid="stMainBlockContainer"] {
     max-width: 1180px;
-    padding: 1.5rem 2rem 3rem 2rem;
+    padding: 1.4rem 2rem 3rem 2rem;
 }
 
 h1, h2, h3, h4 {
@@ -65,56 +64,66 @@ p, label, .stMarkdown {
     color: #1e293b;
 }
 
-/* Sidebar - Clean Crisp White with Soft Shadow */
+/* Sidebar - Deep Slate-Indigo for Rich Contrast */
 [data-testid="stSidebar"] {
-    background: #ffffff !important;
-    border-right: 1px solid #e2e8f0 !important;
-    box-shadow: 2px 0 18px rgba(15, 23, 42, 0.04);
+    background: linear-gradient(180deg, #0f172a 0%, #172554 100%) !important;
+    border-right: 1px solid rgba(148, 163, 184, 0.25) !important;
 }
 
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {
-    color: #2563eb !important;
-    font-size: 1.45rem !important;
+    color: #5eead4 !important;
+    font-size: 1.4rem !important;
     margin-bottom: 0 !important;
 }
 
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] strong,
+[data-testid="stSidebar"] label {
+    color: #f1f5f9 !important;
+}
+
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-    color: #64748b !important;
+    color: #cbd5e1 !important;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] {
     gap: 8px;
 }
 
-[data-testid="stSidebar"] [role="radiogroup"] label {
-    background: #f8fafc !important;
-    border: 1px solid #e2e8f0 !important;
+[data-testid="stSidebar"] [role="radiogroup"] > label {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
     border-radius: 12px !important;
     padding: 10px 14px !important;
     margin: 0 !important;
-    transition: all 0.2s ease !important;
-    cursor: pointer !important;
+    transition: all 0.18s ease !important;
 }
 
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {
-    background: #eff6ff !important;
-    border-color: #3b82f6 !important;
+[data-testid="stSidebar"] [role="radiogroup"] > label:hover {
+    background: rgba(94, 234, 212, 0.18) !important;
+    border-color: #5eead4 !important;
     transform: translateX(3px);
 }
 
-[data-testid="stSidebar"] [role="radiogroup"] label p {
-    color: #0f172a !important;
+[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) {
+    background: linear-gradient(95deg, #0d9488, #2563eb) !important;
+    border-color: #99f6e4 !important;
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.35);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] > label p {
+    color: #ffffff !important;
     font-weight: 600 !important;
     font-size: 0.94rem !important;
 }
 
-/* Hero Banner - Vibrant Blue-Indigo Gradient */
+/* Hero Banner */
 .hero-box {
-    background: linear-gradient(120deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
+    background: linear-gradient(125deg, #0f766e 0%, #1d4ed8 55%, #4338ca 100%);
     border-radius: 22px;
     padding: 28px 34px;
-    margin: 6px 0 22px 0;
-    box-shadow: 0 14px 34px rgba(37, 99, 235, 0.22);
+    margin: 6px 0 20px 0;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -150,7 +159,7 @@ p, label, .stMarkdown {
 }
 
 .hero-subtitle {
-    color: #e0e7ff !important;
+    color: #f0fdfa !important;
     font-size: 1rem;
     line-height: 1.65;
     margin-top: 10px;
@@ -158,28 +167,30 @@ p, label, .stMarkdown {
 
 .hero-avatar {
     flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.16);
     padding: 10px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-/* Feature & Tip Cards */
+/* Feature Cards */
 .feature-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #0d9488;
     border-radius: 18px;
     padding: 22px;
     margin-bottom: 12px;
     min-height: 142px;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .feature-card:hover {
-    border-color: #3b82f6;
+    border-color: #2563eb;
+    border-top-color: #2563eb;
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14);
 }
 
 .card-icon {
@@ -204,111 +215,118 @@ p, label, .stMarkdown {
     font-size: 1.38rem;
     font-weight: 800;
     color: #0f172a;
-    margin: 22px 0 14px 0;
-    border-left: 4px solid #2563eb;
+    margin: 20px 0 14px 0;
+    border-left: 4px solid #0d9488;
     padding-left: 12px;
 }
 
-/* Buttons */
-.stButton > button, .stFormSubmitButton > button {
-    background: linear-gradient(100deg, #2563eb, #6366f1) !important;
+/* Buttons - High Contrast Solid Fill + Crisp White Text */
+.stButton > button,
+.stButton > button *,
+.stFormSubmitButton > button,
+.stFormSubmitButton > button * {
     color: #ffffff !important;
-    border: none !important;
-    border-radius: 12px !important;
-    min-height: 46px;
-    font-weight: 600 !important;
-    transition: all 0.2s ease !important;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22) !important;
+    font-weight: 700 !important;
 }
 
-.stButton > button:hover, .stFormSubmitButton > button:hover {
-    background: linear-gradient(100deg, #1d4ed8, #4f46e5) !important;
+.stButton > button,
+.stFormSubmitButton > button {
+    background: linear-gradient(100deg, #0f766e, #2563eb) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    min-height: 46px;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25) !important;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: linear-gradient(100deg, #115e59, #1d4ed8) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.30) !important;
 }
 
 /* Tabs */
 .stTabs [data-baseweb="tab-list"] {
     background: #ffffff;
     padding: 6px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #cbd5e1;
     border-radius: 14px;
     gap: 6px;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 .stTabs [data-baseweb="tab"] {
     background: transparent;
-    color: #475569 !important;
+    color: #334155 !important;
     border-radius: 10px;
     padding: 10px 16px;
     font-weight: 600;
 }
 
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(100deg, #2563eb, #6366f1) !important;
+    background: linear-gradient(100deg, #0f766e, #2563eb) !important;
     color: #ffffff !important;
 }
 
-/* Inputs, Textareas & Chat Input - CRYSTAL CLEAR TYPING */
+/* Inputs, Textareas & Selectboxes */
 .stTextInput input,
 .stTextArea textarea,
 [data-baseweb="select"] > div {
     background-color: #ffffff !important;
     color: #0f172a !important;
-    caret-color: #2563eb !important;
-    border: 1.5px solid #cbd5e1 !important;
+    caret-color: #0f766e !important;
+    border: 1.5px solid #94a3b8 !important;
     border-radius: 12px !important;
     font-size: 0.98rem !important;
 }
 
+[data-baseweb="select"] * {
+    color: #0f172a !important;
+}
+
 .stTextInput input:focus,
 .stTextArea textarea:focus {
-    border-color: #2563eb !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+    border-color: #0f766e !important;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16) !important;
 }
 
 [data-testid="stChatInput"] {
     background-color: #ffffff !important;
-    border: 2px solid #2563eb !important;
+    border: 2px solid #0f766e !important;
     border-radius: 16px !important;
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12) !important;
 }
 
 [data-testid="stChatInput"] textarea {
     color: #0f172a !important;
-    caret-color: #2563eb !important;
+    caret-color: #0f766e !important;
     font-size: 1rem !important;
 }
 
 [data-testid="stChatInputSubmitButton"] {
-    background-color: #2563eb !important;
+    background-color: #0f766e !important;
     color: #ffffff !important;
     border-radius: 12px !important;
 }
 
-/* File Uploader */
+/* File Uploader & Chat Messages & Quiz Form */
 [data-testid="stFileUploader"] {
     background: #ffffff;
-    border: 2px dashed #60a5fa;
+    border: 2px dashed #0d9488;
     border-radius: 16px;
     padding: 16px;
 }
 
-/* Chat Messages */
-[data-testid="stChatMessage"] {
+[data-testid="stChatMessage"],
+[data-testid="stForm"] {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #cbd5e1;
     border-radius: 16px;
-    padding: 14px;
+    padding: 16px;
     margin-bottom: 12px;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
-/* FIX: Quiz & Alert Boxes (Success, Error, Info, Warning) - SHARP READABLE TEXT */
+/* Alerts - Sharp Dark Text */
 [data-testid="stAlert"] {
     border-radius: 14px !important;
-    border-width: 1px !important;
 }
 
 [data-testid="stAlert"] p,
@@ -321,15 +339,6 @@ p, label, .stMarkdown {
 
 [data-testid="stAlert"] strong {
     font-weight: 700 !important;
-}
-
-/* Quiz Form Card */
-[data-testid="stForm"] {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
 }
 
 /* Footer */
@@ -368,20 +377,20 @@ ROBOT_SVG = """
 <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="ddGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#a78bfa"/>
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
     </linearGradient>
   </defs>
-  <circle cx="60" cy="60" r="54" stroke="#ffffff" stroke-width="3" fill="rgba(255,255,255,0.12)"/>
+  <circle cx="60" cy="60" r="54" stroke="#ffffff" stroke-width="3" fill="rgba(255,255,255,0.14)"/>
   <line x1="60" y1="18" x2="60" y2="30" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="60" cy="15" r="5" fill="#fde047"/>
+  <circle cx="60" cy="15" r="5" fill="#fb7185"/>
   <rect x="28" y="30" width="64" height="50" rx="18" fill="#ffffff" stroke="url(#ddGrad)" stroke-width="3"/>
   <rect x="38" y="42" width="44" height="24" rx="10" fill="#0f172a"/>
-  <circle cx="50" cy="54" r="5" fill="#38bdf8"/>
-  <circle cx="70" cy="54" r="5" fill="#38bdf8"/>
-  <path d="M52 61 Q60 66 68 61" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-  <rect x="19" y="46" width="9" height="18" rx="4" fill="#38bdf8"/>
-  <rect x="92" y="46" width="9" height="18" rx="4" fill="#a78bfa"/>
+  <circle cx="50" cy="54" r="5" fill="#5eead4"/>
+  <circle cx="70" cy="54" r="5" fill="#5eead4"/>
+  <path d="M52 61 Q60 66 68 61" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <rect x="19" y="46" width="9" height="18" rx="4" fill="#5eead4"/>
+  <rect x="92" y="46" width="9" height="18" rx="4" fill="#60a5fa"/>
   <rect x="44" y="84" width="32" height="12" rx="6" fill="#ffffff"/>
 </svg>
 """
@@ -559,7 +568,7 @@ st.markdown(
 # DIRECT BACK TO HOME BUTTON (ON ALL INNER PAGES)
 # ==================================================
 if st.session_state.nav_page != "Home Dashboard":
-    col_back, _ = st.columns([1, 3])
+    col_back, _ = st.columns([1.4, 3])
     with col_back:
         if st.button("🏠 Back to Home", key="btn_back_home_top", use_container_width=True):
             st.session_state.nav_page = "Home Dashboard"
