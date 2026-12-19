@@ -1,6 +1,423 @@
-# ==========================================
+import streamlit as st
+from groq import Groq
+from gtts import gTTS
+from pypdf import PdfReader
+from PIL import Image
+import io
+import base64
+
+# ==================================================
+# PAGE CONFIGURATION
+# ==================================================
+st.set_page_config(
+    page_title="Digital Dost | Technology Made Simple",
+    page_icon="🤖",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# ==================================================
+# PREMIUM MODERN AI DASHBOARD CSS
+# ==================================================
+CUSTOM_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #080f20;
+    --surface: #111d35;
+    --surface-light: #192844;
+    --primary: #648cff;
+    --secondary: #9b7bff;
+    --text: #edf3ff;
+    --muted: #a5b4cf;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+.stApp {
+    background:
+        radial-gradient(ellipse at 15% 0%, #182c55 0%, transparent 38%),
+        radial-gradient(ellipse at 95% 20%, #291d50 0%, transparent 35%),
+        var(--background);
+    color: var(--text);
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1200px;
+    padding: 1.5rem 2rem 3rem 2rem;
+}
+
+h1, h2, h3 {
+    color: #f3f6ff !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.4px;
+}
+
+p, label, .stMarkdown {
+    color: #d1dcf0;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: #0d172b;
+    border-right: 1px solid #263858;
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--text) !important;
+}
+
+/* Hero Section */
+.hero-box {
+    background: linear-gradient(120deg, #172b50, #282653 65%, #35265e);
+    border: 1px solid rgba(151, 169, 255, 0.28);
+    border-radius: 24px;
+    padding: 30px 32px;
+    margin: 10px 0 26px 0;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.30);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 240px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(100, 140, 255, 0.18);
+    border: 1px solid rgba(151, 169, 255, 0.45);
+    color: #b7cdff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    color: #a9c3ff !important;
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.15;
+}
+
+.hero-subtitle {
+    color: #d9e4ff;
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.hero-avatar {
+    flex-shrink: 0;
+    background: rgba(100, 140, 255, 0.12);
+    padding: 10px;
+    border-radius: 50%;
+}
+
+/* Cards */
+.feature-card {
+    background: linear-gradient(145deg, #172744, #111d35);
+    border: 1px solid rgba(139, 165, 255, 0.22);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    min-height: 140px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+    border-color: rgba(120, 155, 255, 0.70);
+    transform: translateY(-4px);
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f3f6ff;
+    margin-bottom: 6px;
+}
+
+.card-desc {
+    font-size: 0.92rem;
+    color: #b9c7e0;
+    line-height: 1.55;
+}
+
+/* Section Heading */
+.section-heading {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #f3f6ff;
+    margin: 22px 0 14px 0;
+    border-left: 4px solid #648cff;
+    padding-left: 12px;
+}
+
+/* Buttons */
+.stButton > button, .stFormSubmitButton > button {
+    background: linear-gradient(110deg, #527cf5, #8060df) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    min-height: 46px;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 7px 18px rgba(82, 124, 245, 0.25) !important;
+}
+
+.stButton > button:hover, .stFormSubmitButton > button:hover {
+    background: linear-gradient(110deg, #7094ff, #9a7cf5) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    background: #111d35;
+    padding: 8px;
+    border: 1px solid #263858;
+    border-radius: 16px;
+    gap: 8px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: transparent;
+    color: #b9c7e0 !important;
+    border-radius: 11px;
+    padding: 10px 14px;
+    font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(110deg, #527cf5, #8764e8) !important;
+    color: #ffffff !important;
+}
+
+/* Inputs & Textareas */
+.stTextInput input, .stTextArea textarea, [data-baseweb="select"] > div {
+    background: #111d35 !important;
+    color: #ffffff !important;
+    border: 1px solid #344665 !important;
+    border-radius: 12px !important;
+}
+
+.stTextInput input:focus, .stTextArea textarea:focus {
+    border-color: #7898ff !important;
+    box-shadow: 0 0 0 2px rgba(120, 152, 255, 0.15) !important;
+}
+
+/* File Uploader */
+[data-testid="stFileUploader"] {
+    background: #111d35;
+    border: 1px dashed #526b9a;
+    border-radius: 16px;
+    padding: 14px;
+}
+
+/* Chat Messages */
+[data-testid="stChatMessage"] {
+    background: #14223d;
+    border: 1px solid #293d60;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+/* Footer */
+.footer-box {
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 40px;
+    border-top: 1px solid #263858;
+    color: #9cacc9;
+    font-size: 13.5px;
+    line-height: 1.9;
+}
+
+.footer-box strong {
+    color: #e6edff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"] {
+        padding: 1.1rem 0.9rem 2rem 0.9rem;
+    }
+    .hero-box {
+        padding: 22px 18px;
+        text-align: center;
+        justify-content: center;
+    }
+}
+</style>
+"""
+st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
+# ==================================================
+# AI ROBOT SVG AVATAR
+# ==================================================
+ROBOT_SVG = """
+<svg width="110" height="110" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ddGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#648cff"/>
+      <stop offset="100%" stop-color="#9b7bff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" stroke="url(#ddGrad)" stroke-width="3" fill="#0d172b"/>
+  <line x1="60" y1="18" x2="60" y2="30" stroke="#648cff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="60" cy="15" r="5" fill="#9b7bff"/>
+  <rect x="28" y="30" width="64" height="50" rx="18" fill="#192844" stroke="url(#ddGrad)" stroke-width="3"/>
+  <rect x="38" y="42" width="44" height="24" rx="10" fill="#080f20"/>
+  <circle cx="50" cy="54" r="5" fill="#7898ff"/>
+  <circle cx="70" cy="54" r="5" fill="#7898ff"/>
+  <path d="M52 61 Q60 66 68 61" stroke="#b7cdff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <rect x="19" y="46" width="9" height="18" rx="4" fill="url(#ddGrad)"/>
+  <rect x="92" y="46" width="9" height="18" rx="4" fill="url(#ddGrad)"/>
+  <rect x="44" y="84" width="32" height="12" rx="6" fill="url(#ddGrad)"/>
+</svg>
+"""
+
+# ==================================================
+# SESSION STATE
+# ==================================================
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+if "language" not in st.session_state:
+    st.session_state.language = "English"
+if "nav_page" not in st.session_state:
+    st.session_state.nav_page = "Home Dashboard"
+
+# ==================================================
+# BACKEND HELPERS (GROQ, TTS, PDF, IMAGE)
+# ==================================================
+def get_groq_client():
+    api_key = st.secrets.get("GROQ_API_KEY", None)
+    if not api_key:
+        return None
+    return Groq(api_key=api_key)
+
+def language_instruction(lang: str) -> str:
+    if lang == "Urdu":
+        return "Respond strictly in simple, clear Urdu (اردو script) that beginners can easily understand."
+    elif lang == "Roman Urdu":
+        return "Respond strictly in simple, friendly Roman Urdu (Urdu written in English letters) that beginners can easily understand."
+    return "Respond in simple, clear, beginner-friendly English."
+
+def ask_groq(prompt: str, lang: str, system_role: str = "", messages_history=None) -> str:
+    client = get_groq_client()
+    if client is None:
+        return "⚠️ GROQ_API_KEY is missing in Streamlit Secrets. Add it in App Settings → Secrets."
+    sys_msg = (
+        f"You are Digital Dost, a friendly AI digital literacy assistant. "
+        f"{language_instruction(lang)} {system_role}"
+    )
+    messages = [{"role": "system", "content": sys_msg}]
+    if messages_history:
+        for m in messages_history[-6:]:
+            messages.append({"role": m["role"], "content": m["content"]})
+    messages.append({"role": "user", "content": prompt})
+    try:
+        response = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=messages,
+            temperature=0.6,
+            max_tokens=1024
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        return f"⚠️ AI Error: {str(e)}"
+
+def analyze_image_with_groq(image_bytes: bytes, mime_type: str, user_note: str, lang: str) -> str:
+    client = get_groq_client()
+    if client is None:
+        return "⚠️ GROQ_API_KEY is missing in Streamlit Secrets."
+    b64_img = base64.b64encode(image_bytes).decode("utf-8")
+    prompt_text = (
+        f"Explain this uploaded form or document image in very simple, beginner-friendly language. "
+        f"List important fields to fill, instructions, deadlines, and any warnings. "
+        f"User note: {user_note or 'Explain everything clearly.'}. {language_instruction(lang)}"
+    )
+    try:
+        response = client.chat.completions.create(
+            model="meta-llama/llama-4-scout-17b-16e-instruct",
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": prompt_text},
+                        {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{b64_img}"}}
+                    ]
+                }
+            ],
+            temperature=0.4,
+            max_tokens=1024
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        return f"⚠️ Image analysis error: {str(e)}"
+
+def text_to_speech_bytes(text: str, lang: str):
+    try:
+        tts_lang = "ur" if lang == "Urdu" else "en"
+        clean_text = text.replace("*", "").replace("#", "")[:1200]
+        fp = io.BytesIO()
+        tts = gTTS(text=clean_text, lang=tts_lang, slow=False)
+        tts.write_to_fp(fp)
+        fp.seek(0)
+        return fp.read()
+    except Exception:
+        return None
+
+def transcribe_audio_groq(audio_bytes: bytes, lang: str) -> str:
+    client = get_groq_client()
+    if client is None:
+        return ""
+    try:
+        whisper_lang = "ur" if lang in ["Urdu", "Roman Urdu"] else "en"
+        audio_file = io.BytesIO(audio_bytes)
+        audio_file.name = "voice_question.wav"
+        transcription = client.audio.transcriptions.create(
+            file=audio_file,
+            model="whisper-large-v3-turbo",
+            language=whisper_lang
+        )
+        return transcription.text
+    except Exception as e:
+        return f"ERROR: {str(e)}"
+
+def extract_pdf_text(uploaded_file) -> str:
+    reader = PdfReader(uploaded_file)
+    full_text = []
+    for i, page in enumerate(reader.pages):
+        txt = page.extract_text() or ""
+        if txt.strip():
+            full_text.append(f"--- Page {i+1} ---\n{txt}")
+    return "\n".join(full_text)
+# ==================================================
 # SIDEBAR NAVIGATION & LANGUAGE SELECTOR
-# ==========================================
+# ==================================================
 with st.sidebar:
     st.markdown("## 🤖 Digital Dost")
     st.caption("Technology Made Simple for Everyone")
@@ -19,24 +436,23 @@ with st.sidebar:
         "Voice Assistance",
         "Digital Safety Center"
     ]
-    selected_nav = st.radio(
+    st.session_state.nav_page = st.radio(
         "📌 Navigation",
         nav_options,
         index=nav_options.index(st.session_state.nav_page)
     )
-    st.session_state.nav_page = selected_nav
 
     st.divider()
     st.markdown("**Team Innovators**")
     st.caption("Leader: Mudassar Baig")
     st.caption("Members: Iqra Fatima, Laiba Qazi, Tayyaba, Mahrukh Baig, Zainab Mahmood")
 
-# ==========================================
-# HERO SECTION (SHOWN ON ALL PAGES)
-# ==========================================
+# ==================================================
+# HERO SECTION
+# ==================================================
 st.markdown(
     f"""
-    <div class="hero-container">
+    <div class="hero-box">
         <div class="hero-text">
             <div class="hero-badge">AI-Powered Digital Literacy Platform</div>
             <h1 class="hero-title">Digital Dost</h1>
@@ -51,16 +467,16 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-# ==========================================
+# ==================================================
 # PAGE 1: HOME DASHBOARD
-# ==========================================
+# ==================================================
 if st.session_state.nav_page == "Home Dashboard":
     st.markdown('<div class="section-heading">🚀 Core Features</div>', unsafe_allow_html=True)
 
     c1, c2 = st.columns(2)
     with c1:
         st.markdown("""
-        <div class="glass-card">
+        <div class="feature-card">
             <div class="card-icon">💬</div>
             <div class="card-title">AI Digital Assistant</div>
             <div class="card-desc">Ask any tech question and get simple step-by-step guidance with voice playback and chat history.</div>
@@ -72,7 +488,7 @@ if st.session_state.nav_page == "Home Dashboard":
 
     with c2:
         st.markdown("""
-        <div class="glass-card">
+        <div class="feature-card">
             <div class="card-icon">📄</div>
             <div class="card-title">AI Form Explainer</div>
             <div class="card-desc">Upload PDF forms or images (PNG, JPG, JPEG) to understand fields, instructions, and requirements clearly.</div>
@@ -85,7 +501,7 @@ if st.session_state.nav_page == "Home Dashboard":
     c3, c4 = st.columns(2)
     with c3:
         st.markdown("""
-        <div class="glass-card">
+        <div class="feature-card">
             <div class="card-icon">🎙️</div>
             <div class="card-title">Voice Assistance</div>
             <div class="card-desc">Record your question by voice, get instant speech-to-text, and hear the AI answer read aloud.</div>
@@ -97,7 +513,7 @@ if st.session_state.nav_page == "Home Dashboard":
 
     with c4:
         st.markdown("""
-        <div class="glass-card">
+        <div class="feature-card">
             <div class="card-icon">🛡️</div>
             <div class="card-title">Digital Safety Center</div>
             <div class="card-desc">Check suspicious messages for scams, take an interactive cybersecurity quiz, and learn online safety tips.</div>
@@ -111,40 +527,40 @@ if st.session_state.nav_page == "Home Dashboard":
     ql1, ql2, ql3 = st.columns(3)
     with ql1:
         st.markdown("""
-        <div class="glass-card">
+        <div class="feature-card">
             <div class="card-title">📱 Smartphone Basics</div>
-            <div class="card-desc">Learn how to use WhatsApp, email, settings, storage cleanup, and online banking safely.</div>
+            <div class="card-desc">Learn WhatsApp, email, settings, storage cleanup, and online banking safely.</div>
         </div>
         """, unsafe_allow_html=True)
     with ql2:
         st.markdown("""
-        <div class="glass-card">
-            <div class="card-title">🧾 Online Forms & Gov Portals</div>
-            <div class="card-desc">Understand CNIC, passport, scholarship, and bank forms without getting confused by jargon.</div>
+        <div class="feature-card">
+            <div class="card-title">🧾 Online Forms & Portals</div>
+            <div class="card-desc">Understand CNIC, passport, scholarship, and bank forms without confusion.</div>
         </div>
         """, unsafe_allow_html=True)
     with ql3:
         st.markdown("""
-        <div class="glass-card">
+        <div class="feature-card">
             <div class="card-title">🔒 Stay Safe Online</div>
-            <div class="card-desc">Never share your OTP, PIN, or password. Verify unknown links before clicking them.</div>
+            <div class="card-desc">Never share your OTP, PIN, or password. Verify unknown links before clicking.</div>
         </div>
         """, unsafe_allow_html=True)
 
-# ==========================================
+# ==================================================
 # PAGE 2: AI DIGITAL ASSISTANT
-# ==========================================
+# ==================================================
 elif st.session_state.nav_page == "AI Digital Assistant":
     st.markdown('<div class="section-heading">💬 AI Digital Assistant</div>', unsafe_allow_html=True)
     st.caption(f"Current Language: **{st.session_state.language}** — Ask any technology question below.")
 
-    col_ctrl1, col_ctrl2 = st.columns([3, 1])
-    with col_ctrl2:
+    _, col_ctrl = st.columns([3, 1])
+    with col_ctrl:
         if st.button("🗑️ Clear Chat", use_container_width=True):
             st.session_state.chat_history = []
             st.rerun()
 
-    for idx, msg in enumerate(st.session_state.chat_history):
+    for msg in st.session_state.chat_history:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
             if msg["role"] == "assistant" and msg.get("audio"):
@@ -168,18 +584,19 @@ elif st.session_state.nav_page == "AI Digital Assistant":
                 audio_data = text_to_speech_bytes(reply, st.session_state.language)
                 if audio_data:
                     st.audio(audio_data, format="audio/mp3")
+
         st.session_state.chat_history.append({
             "role": "assistant",
             "content": reply,
             "audio": audio_data
         })
 
-# ==========================================
+# ==================================================
 # PAGE 3: AI FORM EXPLAINER
-# ==========================================
+# ==================================================
 elif st.session_state.nav_page == "AI Form Explainer":
     st.markdown('<div class="section-heading">📄 AI Form Explainer</div>', unsafe_allow_html=True)
-    st.write("Upload any **PDF document** or **Image (PNG, JPG, JPEG)** of a form. Digital Dost will explain all fields and instructions simply.")
+    st.write("Upload any **PDF document** or **Image (PNG, JPG, JPEG)** of a form. Digital Dost will explain all fields simply.")
 
     uploaded_file = st.file_uploader(
         "Upload PDF or Image Form",
@@ -198,7 +615,7 @@ elif st.session_state.nav_page == "AI Form Explainer":
                 with st.spinner("Reading and analyzing PDF..."):
                     pdf_text = extract_pdf_text(uploaded_file)
                     if not pdf_text.strip():
-                        st.warning("Could not extract readable text from this PDF (it may be scanned). Try uploading a clear image/screenshot of the page instead.")
+                        st.warning("Could not extract readable text from this PDF. Try uploading a clear image/screenshot instead.")
                     else:
                         prompt = (
                             f"Explain this form/document clearly for a beginner. "
@@ -226,9 +643,9 @@ elif st.session_state.nav_page == "AI Form Explainer":
                     if audio_data:
                         st.audio(audio_data, format="audio/mp3")
 
-# ==========================================
+# ==================================================
 # PAGE 4: VOICE ASSISTANCE
-# ==========================================
+# ==================================================
 elif st.session_state.nav_page == "Voice Assistance":
     st.markdown('<div class="section-heading">🎙️ Voice Assistance</div>', unsafe_allow_html=True)
     st.write(f"Record your question below. Selected response language: **{st.session_state.language}**")
@@ -251,14 +668,13 @@ elif st.session_state.nav_page == "Voice Assistance":
                     if tts_bytes:
                         st.audio(tts_bytes, format="audio/mp3")
 
-# ==========================================
+# ==================================================
 # PAGE 5: DIGITAL SAFETY CENTER
-# ==========================================
+# ==================================================
 elif st.session_state.nav_page == "Digital Safety Center":
     st.markdown('<div class="section-heading">🛡️ Digital Safety Center</div>', unsafe_allow_html=True)
     tab_scam, tab_quiz, tab_tips = st.tabs(["🚨 Scam Checker", "🧠 Safety Quiz", "💡 Safety Tips"])
 
-    # --- A. Scam Checker ---
     with tab_scam:
         st.subheader("Check Suspicious Messages, Emails, or Links")
         st.warning("🔒 Reminder: NEVER share your OTP, PIN, bank details, or passwords with anyone.")
@@ -266,3 +682,102 @@ elif st.session_state.nav_page == "Digital Safety Center":
             "Paste the suspicious SMS, WhatsApp message, email, or link here:",
             height=140,
             placeholder="e.g., Congratulations! You won 500,000 PKR. Click this link and share your OTP to claim..."
+        )
+        if st.button("🔍 Analyze for Scams", use_container_width=True):
+            if not suspicious_text.strip():
+                st.error("Please paste a message or link first.")
+            else:
+                with st.spinner("Checking scam indicators..."):
+                    scam_prompt = (
+                        f"Analyze this message/email/link for online scam or phishing signs. "
+                        f"1) State Risk Level (High / Medium / Low). "
+                        f"2) Explain clearly why it may be suspicious. "
+                        f"3) Give safety recommendations. "
+                        f"4) Remind the user never to share passwords, OTPs, or PINs.\n\n"
+                        f"Content to check:\n{suspicious_text}"
+                    )
+                    result = ask_groq(scam_prompt, st.session_state.language)
+                    st.markdown(result)
+
+    with tab_quiz:
+        st.subheader("Interactive Cybersecurity Quiz")
+        quiz_questions = [
+            {
+                "q": "1. Someone calls saying they are from your bank and asks for your 4-digit OTP code. What should you do?",
+                "options": ["Share it immediately", "Hang up and call the official bank number", "Send it via SMS"],
+                "answer": "Hang up and call the official bank number",
+                "explanation": "Banks never ask for your OTP or PIN over the phone or WhatsApp."
+            },
+            {
+                "q": "2. Which of these is the strongest password?",
+                "options": ["12345678", "password2026", "D@gital!Dost#94"],
+                "answer": "D@gital!Dost#94",
+                "explanation": "Strong passwords combine uppercase, lowercase, numbers, and symbols."
+            },
+            {
+                "q": "3. You receive a link claiming you won a free phone and must pay a small fee first. What is this?",
+                "options": ["A safe giveaway", "An online scam / phishing attempt", "A government subsidy"],
+                "answer": "An online scam / phishing attempt",
+                "explanation": "Fake prize messages asking for fees or personal info are classic scams."
+            },
+            {
+                "q": "4. Why should you turn on Two-Factor Authentication (2FA)?",
+                "options": ["It adds an extra security layer", "It makes your phone faster", "It gives free internet"],
+                "answer": "It adds an extra security layer",
+                "explanation": "2FA protects your account even if someone steals your password."
+            }
+        ]
+
+        user_answers = []
+        with st.form("safety_quiz_form"):
+            for i, item in enumerate(quiz_questions):
+                choice = st.radio(item["q"], item["options"], key=f"quiz_q_{i}")
+                user_answers.append(choice)
+            submitted = st.form_submit_button("✅ Submit Quiz", use_container_width=True)
+
+        if submitted:
+            score = 0
+            st.markdown("### 📊 Quiz Results")
+            for i, item in enumerate(quiz_questions):
+                if user_answers[i] == item["answer"]:
+                    score += 1
+                    st.success(f"Q{i+1}: Correct! — {item['explanation']}")
+                else:
+                    st.error(f"Q{i+1}: Incorrect. Correct answer: **{item['answer']}** — {item['explanation']}")
+            st.info(f"🏆 **Your Score: {score} / {len(quiz_questions)}**")
+
+    with tab_tips:
+        st.subheader("Practical Online Safety Tips")
+        tips = [
+            ("🔑", "Use Strong Passwords", "Avoid names or birthdays. Use long, unique passwords with letters, numbers, and symbols."),
+            ("📲", "Protect Your OTP & PIN", "Your OTP is like a house key. Never share it with anyone claiming to be from a bank or company."),
+            ("🎣", "Beware of Phishing Links", "Do not click suspicious links promising free money, jobs, or urgent account verification."),
+            ("👤", "Social Media Privacy", "Keep personal details, CNIC photos, and home address private on Facebook and Instagram."),
+            ("🛡️", "Enable 2FA Everywhere", "Turn on Two-Step Verification on WhatsApp, Gmail, and social media accounts."),
+            ("💳", "Avoid Online Fraud", "Shop only from trusted websites and check reviews before sending advance payments.")
+        ]
+        t_col1, t_col2 = st.columns(2)
+        for idx, (icon, title, desc) in enumerate(tips):
+            target = t_col1 if idx % 2 == 0 else t_col2
+            with target:
+                st.markdown(f"""
+                <div class="feature-card">
+                    <div class="card-icon">{icon}</div>
+                    <div class="card-title">{title}</div>
+                    <div class="card-desc">{desc}</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+# ==================================================
+# FOOTER
+# ==================================================
+st.markdown(
+    """
+    <div class="footer-box">
+        <strong>Digital Dost</strong> — Technology Made Simple for Everyone<br>
+        Built by <strong>Team Innovators</strong> | Group Leader: <strong>Mudassar Baig</strong><br>
+        Team Members: Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood • Mudassar Baig
+    </div>
+    """,
+    unsafe_allow_html=True
+)
