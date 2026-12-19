@@ -75,6 +75,11 @@ p, label, .stMarkdown, .stCaption {
     100% { background-position: 0% 50%; }
 }
 
+@keyframes ddShineSweep {
+    0% { transform: translateX(-120%) rotate(18deg); }
+    55%, 100% { transform: translateX(260%) rotate(18deg); }
+}
+
 /* ==================================================
    SIDEBAR (EXECUTIVE / PRO SAAS)
 ================================================== */
@@ -85,14 +90,27 @@ p, label, .stMarkdown, .stCaption {
 
 .dd-side-brand {
     position: relative;
-    background: linear-gradient(125deg, rgba(14, 165, 233, 0.16), rgba(139, 92, 246, 0.20), rgba(15, 23, 42, 0.92));
-    background-size: 220% 220%;
-    animation: ddBorderShift 8s ease infinite;
-    border: 1px solid rgba(148, 163, 184, 0.26);
-    border-radius: 18px;
-    padding: 15px 16px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(168, 85, 247, 0.34), transparent 55%),
+        linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(15, 23, 42, 0.94) 55%, rgba(124, 58, 237, 0.24));
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 20px;
+    padding: 16px;
     margin-bottom: 18px;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dd-side-brand::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -30%;
+    width: 45%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    animation: ddShineSweep 5.5s ease-in-out infinite;
+    pointer-events: none;
 }
 
 .dd-side-row { display: flex; align-items: center; gap: 13px; }
@@ -111,20 +129,49 @@ p, label, .stMarkdown, .stCaption {
     color: #94a3b8; margin-top: 3px;
 }
 
+.dd-side-badge {
+    margin-left: auto;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(14, 165, 233, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
 .dd-side-label {
     display: flex; align-items: center; gap: 8px;
     font-size: 0.67rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.14em; color: #64748b !important;
+    letter-spacing: 0.14em; color: #94a3b8 !important;
     margin: 18px 0 8px 4px;
 }
 
 [data-testid="stSidebar"] [data-baseweb="select"] > div {
-    background: #0d1527 !important;
-    border: 1px solid rgba(148, 163, 184, 0.24) !important;
-    border-radius: 12px !important;
+    background: linear-gradient(180deg, #111b33 0%, #0b1222 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
+
+[data-testid="stSidebar"] [data-baseweb="select"] > div:hover,
+[data-testid="stSidebar"] [data-baseweb="select"] > div:focus-within {
+    border-color: rgba(56, 189, 248, 0.82) !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16), 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
 [data-testid="stSidebar"] [data-baseweb="select"] * {
-    color: #e2e8f0 !important; font-weight: 500 !important; font-size: 0.9rem !important;
+    color: #f8fafc !important; font-weight: 600 !important; font-size: 0.92rem !important;
+}
+
+.dd-lang-pill {
+    margin-top: 7px;
+    font-size: 0.74rem;
+    color: #7dd3fc;
+    padding: 0 4px;
 }
 
 /* Sidebar Nav Buttons (no radio circles) */
@@ -533,6 +580,12 @@ nav_items = [
     ("About", "About Digital Dost"),
 ]
 
+lang_hints = {
+    "English": "Active: English",
+    "Urdu": "Active: اردو (Urdu)",
+    "Roman Urdu": "Active: Roman Urdu",
+}
+
 with st.sidebar:
     st.markdown(
         f'<div class="dd-side-brand">'
@@ -540,6 +593,7 @@ with st.sidebar:
         f'<div class="dd-side-logo">{BRAND_LOGO_SVG}</div>'
         f'<div><div class="dd-side-title">Digital Dost</div>'
         f'<div class="dd-side-tag">AI Literacy Suite</div></div>'
+        f'<span class="dd-side-badge">AI</span>'
         f'</div></div>',
         unsafe_allow_html=True
     )
@@ -555,6 +609,10 @@ with st.sidebar:
         ["English", "Urdu", "Roman Urdu"],
         index=["English", "Urdu", "Roman Urdu"].index(st.session_state.language),
         label_visibility="collapsed"
+    )
+    st.markdown(
+        f'<div class="dd-lang-pill">{lang_hints[st.session_state.language]}</div>',
+        unsafe_allow_html=True
     )
 
     st.markdown(
