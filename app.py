@@ -122,7 +122,7 @@ p, label, .stMarkdown {
     border: 1px solid rgba(147, 197, 253, 0.35);
     border-radius: 22px;
     padding: 28px 32px;
-    margin: 8px 0 26px 0;
+    margin: 8px 0 22px 0;
     box-shadow: 0 16px 40px rgba(15, 23, 42, 0.45);
     display: flex;
     align-items: center;
@@ -545,6 +545,16 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
+# ==================================================
+# DIRECT BACK TO HOME BUTTON (ON ALL INNER PAGES)
+# ==================================================
+if st.session_state.nav_page != "Home Dashboard":
+    col_back, _ = st.columns([1, 3])
+    with col_back:
+        if st.button("🏠 Back to Home", key="btn_back_home_top", use_container_width=True):
+            st.session_state.nav_page = "Home Dashboard"
+            st.rerun()
 
 # ==================================================
 # PAGE 1: HOME DASHBOARD
