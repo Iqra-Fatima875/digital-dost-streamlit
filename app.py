@@ -1,5 +1,9 @@
+
 import streamlit as st
 from groq import Groq
+import base64
+from pypdf import PdfReader
+from io import BytesIO
 
 st.set_page_config(
     page_title="Digital Dost",
@@ -7,12 +11,14 @@ st.set_page_config(
     layout="wide"
 )
 
+client = Groq(api_key=st.secrets["GROQ_API_KEY"])
+
 st.title("🤝 Digital Dost")
 st.subheader("Technology Made Simple for Everyone")
 
 st.write(
-    "Learn digital skills with simple guidance "
-    "in English, Urdu and Roman Urdu."
+    "Your friendly digital guide. Learn everyday technology "
+    "with simple step-by-step instructions."
 )
 
 language = st.selectbox(
@@ -20,49 +26,189 @@ language = st.selectbox(
     ["Roman Urdu", "Urdu", "English"]
 )
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+assistant_tab, form_tab = st.tabs([
+    "💬 AI Digital Assistant",
+    "📄 AI Form Explainer"
+])
 
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+# ---------------- AI DIGITAL ASSISTANT ----------------
 
-prompt = st.chat_input("Ask Digital Dost anything...")
+with assistant_tab:
+    st.header("Ask Digital Dost")
 
-if prompt:
-    st.session_state.messages.append(
-        {"role": "user", "content": prompt}
-    )
+    if "messages" not in st.session_state:
+        st.session_state.messages = []
 
-    with st.chat_message("user"):
-        st.markdown(prompt)
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
 
-    try:
-        client = Groq(api_key=st.secrets["GROQ_API_KEY"])
+    prompt = st.chat_input("Ask anything about digital technology...")
 
-        with st.chat_message("assistant"):
-            response = client.chat.completions.create(
-                model="openai/gpt-oss-20b",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You are Digital Dost, a friendly digital "
-                            "literacy assistant. Explain technology "
-                            "step by step in simple language. "
-                            f"Always reply in {language}."
-                        )
-                    },
-                    *st.session_state.messages
-                ]
-            )
-
-            answer = response.choices[0].message.content
-            st.markdown(answer)
-
+    if prompt:
         st.session_state.messages.append(
-            {"role": "assistant", "content": answer}
+            {"role": "user", "content": prompt}
         )
 
-    except Exception as e:
-        st.error(f"Something went wrong: {e}")
+        with st.chat_message("user"):
+            st.markdown(prompt)
+
+        try:
+            with st.chat_message("assistant"):
+                response = client.chat.completions.create(
+                    model="openai/gpt-oss-20b",
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": (
+                                "You are Digital Dost, a friendly digital "
+                                "literacy assistant. Explain technology "
+                                "step by step in simple language. "
+                                f"Always reply in {language}."
+                            )
+                        },
+                        *st.session_state.messages
+                    ]
+                )
+
+                answer = response.choices[0].message.content
+                st.markdown(answer)
+
+            st.session_state.messages.append(
+                {"role": "assistant", "content": answer}
+            )
+
+        except Exception as e:
+            st.error(f"AI Error: {e}")
+
+
+# ---------------- AI FORM EXPLAINER ----------------
+
+with form_tab:
+    st.header("📄 Understand Your Forms Easily")
+
+    st.write(
+        "Upload a form image or PDF. Digital Dost will explain "
+        "its purpose, important fields and required documents."
+    )
+
+    uploaded_file = st.file_uploader(
+        "Upload your form",
+        type=["pdf", "png", "jpg", "jpeg"]
+    )
+
+    if uploaded_file:
+        if uploaded_file.size > 6 * 1024 * 1024:
+            st.error("File is too large. Please upload a file under 6 MB.")
+
+        else:
+            if uploaded_file.type == "application/pdf":
+                st.info("PDF uploaded successfully.")
+
+            else:
+                st.image(
+                    uploaded_file,
+                    caption="Uploaded Form",
+                    use_container_width=True
+                )
+
+            if st.button("Explain My Form", type="primary"):
+                try:
+                    with st.spinner("Digital Dost is reading your form..."):
+
+                        instructions = f"""
+                        You are Digital Dost, a helpful form explanation
+                        assistant.
+
+                        Explain this form in {language}.
+
+                        Include:
+                        1. Form name and purpose.
+                        2. Important fields and what to enter.
+                        3. Required documents.
+                        4. Step-by-step instructions.
+                        5. Important warnings.
+                        6. Common mistakes to avoid.
+
+                        If something is unclear or unreadable,
+                        clearly mention it. Never invent missing details.
+                        Remind users not to share sensitive information
+                        such as passwords, PINs or OTPs.
+                        """
+
+                        if uploaded_file.type == "application/pdf":
+                            reader = PdfReader(uploaded_file)
+                            pdf_text = "\n".join(
+                                page.extract_text() or ""
+                                for page in reader.pages
+                            )
+
+                            if not pdf_text.strip():
+                                st.warning(
+                                    "This PDF has no extractable text. "
+                                    "Please upload a clear image of the form."
+                                )
+                            else:
+                                response = client.chat.completions.create(
+                                    model="openai/gpt-oss-20b",
+                                    messages=[
+                                        {
+                                            "role": "system",
+                                            "content": instructions
+                                        },
+                                        {
+                                            "role": "user",
+                                            "content": (
+                                                "Explain this form:\n"
+                                                + pdf_text[:30000]
+                                            )
+                                        }
+                                    ]
+                                )
+
+                                st.markdown("### Form Explanation")
+                                st.markdown(
+                                    response.choices[0].message.content
+                                )
+
+                        else:
+                            image_data = base64.b64encode(
+                                uploaded_file.getvalue()
+                            ).decode("utf-8")
+
+                            mime_type = uploaded_file.type
+
+                            response = client.chat.completions.create(
+                                model="qwen/qwen3.8-27b",
+                                messages=[
+                                    {
+                                        "role": "user",
+                                        "content": [
+                                            {
+                                                "type": "text",
+                                                "text": instructions
+                                            },
+                                            {
+                                                "type": "image_url",
+                                                "image_url": {
+                                                    "url": (
+                                                        f"data:{mime_type};"
+                                                        f"base64,{image_data}"
+                                                    )
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            )
+
+                            st.markdown("### Form Explanation")
+                            st.markdown(
+                                response.choices[0].message.content
+                            )
+
+                except Exception as e:
+                    st.error(f"Form explanation error: {e}")
+
+st.divider()
+st.caption("🤝 Digital Dost | Technology for Everyone")
