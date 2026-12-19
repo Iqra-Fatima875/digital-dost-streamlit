@@ -381,9 +381,11 @@ HERO_ILLUSTRATION_SVG = (
 )
 
 ABOUT_BANNER_SVG = (
-    '<svg width="150" height="110" viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg">'
-    '<rect x="14" y="16" width="132" height="84" rx="18" fill="rgba(15,23,42,0.85)" stroke="#38bdf8" stroke-width="2"/>'
-    '<circle cx="52" cy="58" r="18" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>'
+    '<svg width="160" height="115" viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<defs><linearGradient id="abGlow" x1="0" y1="0" x2="160" y2="115" gradientUnits="userSpaceOnUse">'
+    '<stop stop-color="#38bdf8"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>'
+    '<rect x="14" y="16" width="132" height="84" rx="18" fill="rgba(15,23,42,0.85)" stroke="url(#abGlow)" stroke-width="2.2"/>'
+    '<circle cx="52" cy="58" r="18" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="2"/>'
     '<path d="M46 58l4 4 9-9" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
     '<line x1="82" y1="45" x2="126" y2="45" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>'
     '<line x1="82" y1="59" x2="116" y2="59" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>'
@@ -804,7 +806,7 @@ elif page == "Digital Safety Center":
 elif page == "About":
     section_header("💡 About Digital Dost")
     st.markdown(
-        f'<div class="dd-hero" style="padding:24px 28px;">'
+        f'<div class="dd-hero" style="padding:24px 28px;background:radial-gradient(circle at 85% 25%, rgba(139,92,246,0.42), transparent 55%),linear-gradient(135deg,#0d1429 0%,#1a163b 60%,#121b33 100%);">'
         f'<div class="dd-hero-left">'
         f'<div class="dd-pill">🌐 Inclusive AI Mission</div>'
         f'<h2 style="margin:0 0 8px 0;">Technology Made Simple for Everyone</h2>'
