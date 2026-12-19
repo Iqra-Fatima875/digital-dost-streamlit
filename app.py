@@ -667,7 +667,12 @@ with tab3:
 
 
 # ---------------- DIGITAL SAFETY CENTER ----------------
-
+assistant_tab, form_tab, voice_tab, safety_tab = st.tabs([
+    "🤖 AI Assistant",
+    "📄 Form Explainer",
+    "🎙️ Voice Assistance",
+    "🛡️ Digital Safety Center"
+])
 with safety_tab:
 
     st.markdown("## 🛡️ Digital Safety Center")
