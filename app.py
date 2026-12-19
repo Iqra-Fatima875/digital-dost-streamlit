@@ -21,45 +21,8 @@ st.set_page_config(
 # ==================================================
 CUSTOM_CSS = """
 <style>
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  src: url(https://gstatic.com) format('truetype');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  src: url(https://gstatic.com) format('truetype');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  src: url(https://gstatic.com) format('truetype');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  src: url(https://gstatic.com) format('truetype');
-}
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 600;
-  src: url(https://gstatic.com) format('truetype');
-}
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 700;
-  src: url(https://gstatic.com) format('truetype');
-}
-
 html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color-scheme: dark;
 }
 
@@ -83,7 +46,7 @@ html, body, [class*="css"] {
 }
 
 h1, h2, h3, h4, .dd-hero-title, .dd-side-title, .dd-card-title {
-    font-family: 'Space Grotesk', sans-serif !important;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif !important;
     color: #f8fafc !important;
     font-weight: 700 !important;
     letter-spacing: -0.025em;
@@ -185,7 +148,7 @@ p, label, .stMarkdown, .stCaption {
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label,
 [data-testid="stSidebar"] [data-testid="stRadio"] label * {
-    font-family: 'Space Grotesk', sans-serif !important;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif !important;
     color: #f8fafc !important;
     font-weight: 600 !important;
     font-size: 0.94rem !important;
@@ -198,7 +161,7 @@ p, label, .stMarkdown, .stCaption {
     padding: 13px 15px;
     margin-top: 14px;
 }
-.dd-side-team strong { font-family: 'Space Grotesk', sans-serif; color: #38bdf8; font-size: 0.88rem; }
+.dd-side-team strong { font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif; color: #38bdf8; font-size: 0.88rem; }
 .dd-side-team p { font-size: 0.77rem; color: #cbd5e1 !important; margin: 5px 0 0 0; line-height: 1.55; }
 
 /* ==================================================
@@ -267,7 +230,8 @@ p, label, .stMarkdown, .stCaption {
 .stTabs [data-baseweb="tab"] {
     color: #cbd5e1 !important; border-radius: 12px; padding: 10px 18px; font-weight: 700;
 }
-.stTabs [aria-selected="true"] {background: linear-gradient(90deg, #0ea5e9, #8b5cf6) !important;
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(90deg, #0ea5e9, #8b5cf6) !important;
     color: #ffffff !important;
 }
 
@@ -519,7 +483,8 @@ page = st.session_state.nav_page
 
 def section_header(title: str):
     st.markdown(
-        f'<div style="font-family:\'Space Grotesk\',sans-serif;font-size:1.35rem;font-weight:700;'f'color:#f8fafc;margin:24px 0 14px 0;">{title}</div>',
+        f'<div style="font-family:\'Space Grotesk\',sans-serif;font-size:1.35rem;font-weight:700;'
+        f'color:#f8fafc;margin:24px 0 14px 0;">{title}</div>',
         unsafe_allow_html=True
     )
 
@@ -713,7 +678,8 @@ elif page == "Digital Safety Center":
     section_header("🛡️ Digital Safety & Scam Checker")
     tab_scam, tab_quiz = st.tabs(["🔍 Suspicious Message / Link Checker", "🧠 Quick Safety Quiz"])
 
-    with tab_scam:sus_msg = st.text_area("Paste any suspicious SMS, WhatsApp message, or email here:", height=130)
+    with tab_scam:
+        sus_msg = st.text_area("Paste any suspicious SMS, WhatsApp message, or email here:", height=130)
         if st.button("🛡️ Check for Scam", use_container_width=True):
             if sus_msg.strip():
                 with st.spinner("Scanning for fraud indicators..."):
