@@ -17,32 +17,33 @@ st.set_page_config(
 )
 
 # ==================================================
-# COHESIVE MODERN CSS (TEAL-INDIGO-CORAL + SHARP BUTTONS)
+# AURORA GLASS UI CSS (SIDEBAR + DASHBOARD REDESIGN)
 # ==================================================
 CUSTOM_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg-app: #eef4fb;
+    --bg-canvas: #edf2f9;
     --surface: #ffffff;
     --ink: #0f172a;
     --muted: #475569;
-    --brand-start: #0f766e;
-    --brand-mid: #2563eb;
-    --brand-end: #4f46e5;
-    --accent: #e11d48;
+    --cyan: #06b6d4;
+    --indigo: #4f46e5;
+    --coral: #f43f5e;
 }
 
 html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
+/* Main Canvas */
 .stApp {
     background:
-        radial-gradient(circle at 8% 0%, rgba(15, 118, 110, 0.12) 0%, transparent 38%),
-        radial-gradient(circle at 95% 8%, rgba(79, 70, 229, 0.12) 0%, transparent 40%),
-        var(--bg-app);
+        radial-gradient(circle at 12% 0%, rgba(6, 182, 212, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 90% 6%, rgba(124, 58, 237, 0.13) 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(244, 63, 94, 0.06) 0%, transparent 45%),
+        var(--bg-canvas);
     color: var(--ink);
 }
 
@@ -52,7 +53,7 @@ html, body, [class*="css"] {
 
 [data-testid="stMainBlockContainer"] {
     max-width: 1180px;
-    padding: 1.4rem 2rem 3rem 2rem;
+    padding: 1.3rem 2rem 3rem 2rem;
 }
 
 h1, h2, h3, h4 {
@@ -64,51 +65,124 @@ p, label, .stMarkdown {
     color: #1e293b;
 }
 
-/* Sidebar - Deep Slate-Indigo for Rich Contrast */
+/* ==================================================
+   ATTRACTIVE SIDEBAR (NOT A PLAIN RADIO LIST)
+================================================== */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0f172a 0%, #172554 100%) !important;
-    border-right: 1px solid rgba(148, 163, 184, 0.25) !important;
+    background:
+        radial-gradient(circle at 20% 0%, rgba(6, 182, 212, 0.22) 0%, transparent 48%),
+        linear-gradient(180deg, #0b132b 0%, #1c2541 55%, #161b33 100%) !important;
+    border-right: 1px solid rgba(125, 211, 252, 0.25) !important;
+    box-shadow: 6px 0 28px rgba(11, 19, 43, 0.22);
 }
 
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {
-    color: #5eead4 !important;
-    font-size: 1.4rem !important;
-    margin-bottom: 0 !important;
+[data-testid="stSidebar"] [data-testid="stMainBlockContainer"],
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1rem;
 }
 
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] strong,
+.sidebar-brand-card {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(99, 102, 241, 0.26));
+    border: 1px solid rgba(165, 243, 252, 0.35);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-brand-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 14px rgba(6, 182, 212, 0.35);
+}
+
+.sidebar-brand-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.sidebar-brand-sub {
+    font-size: 0.78rem;
+    color: #bae6fd;
+    margin-top: 3px;
+    line-height: 1.35;
+}
+
+.sidebar-section-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: #67e8f9 !important;
+    margin: 14px 0 8px 2px;
+}
+
 [data-testid="stSidebar"] label {
-    color: #f1f5f9 !important;
+    color: #e2e8f0 !important;
+    font-weight: 600 !important;
 }
 
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-    color: #cbd5e1 !important;
+[data-testid="stSidebar"] hr {
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    margin: 14px 0 !important;
 }
 
+/* Language Selectbox in Sidebar */
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background: #ffffff !important;
+    border: 2px solid #22d3ee !important;
+    border-radius: 13px !important;
+    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.2);
+}
+
+[data-testid="stSidebar"] [data-baseweb="select"] * {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+}
+
+/* Navigation Cards (Styled Radio Group) */
 [data-testid="stSidebar"] [role="radiogroup"] {
-    gap: 8px;
+    gap: 8px !important;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] > label {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-radius: 12px !important;
-    padding: 10px 14px !important;
+    position: relative;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    border-left: 4px solid transparent !important;
+    border-radius: 13px !important;
+    padding: 11px 14px !important;
     margin: 0 !important;
-    transition: all 0.18s ease !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] > label:hover {
-    background: rgba(94, 234, 212, 0.18) !important;
-    border-color: #5eead4 !important;
-    transform: translateX(3px);
+    background: rgba(34, 211, 238, 0.14) !important;
+    border-color: rgba(103, 232, 249, 0.55) !important;
+    border-left-color: #22d3ee !important;
+    transform: translateX(4px);
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(95deg, #0d9488, #2563eb) !important;
-    border-color: #99f6e4 !important;
-    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.35);
+    background: linear-gradient(95deg, rgba(6, 182, 212, 0.32), rgba(99, 102, 241, 0.36)) !important;
+    border-color: #67e8f9 !important;
+    border-left: 4px solid #22d3ee !important;
+    box-shadow: 0 8px 20px rgba(6, 182, 212, 0.24);
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] > label p {
@@ -117,17 +191,41 @@ p, label, .stMarkdown {
     font-size: 0.94rem !important;
 }
 
-/* Hero Banner */
+.sidebar-team-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 15px;
+    padding: 13px 14px;
+    margin-top: 10px;
+}
+
+.sidebar-team-title {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.sidebar-team-text {
+    color: #cbd5e1;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+/* ==================================================
+   HERO SECTION
+================================================== */
 .hero-box {
-    background: linear-gradient(125deg, #0f766e 0%, #1d4ed8 55%, #4338ca 100%);
-    border-radius: 22px;
+    background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 48%, #7c3aed 100%);
+    border: 1px solid rgba(165, 243, 252, 0.35);
+    border-radius: 24px;
     padding: 28px 34px;
-    margin: 6px 0 20px 0;
-    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+    margin: 4px 0 20px 0;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 22px;
     flex-wrap: wrap;
 }
 
@@ -138,12 +236,12 @@ p, label, .stMarkdown {
 
 .hero-badge {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    color: #ffffff !important;
+    background: rgba(34, 211, 238, 0.2);
+    border: 1px solid rgba(165, 243, 252, 0.5);
+    color: #cffafe !important;
     font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.9px;
     padding: 5px 14px;
     border-radius: 999px;
     margin-bottom: 12px;
@@ -152,14 +250,14 @@ p, label, .stMarkdown {
 
 .hero-title {
     color: #ffffff !important;
-    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-size: clamp(2.1rem, 4.5vw, 3.1rem);
     font-weight: 800;
     margin: 0;
-    line-height: 1.15;
+    line-height: 1.12;
 }
 
 .hero-subtitle {
-    color: #f0fdfa !important;
+    color: #e2e8f0 !important;
     font-size: 1rem;
     line-height: 1.65;
     margin-top: 10px;
@@ -167,60 +265,53 @@ p, label, .stMarkdown {
 
 .hero-avatar {
     flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.12);
     padding: 10px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(165, 243, 252, 0.4);
 }
 
-/* Feature Cards */
+/* ==================================================
+   FEATURE & LEARNING CARDS
+================================================== */
 .feature-card {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-top: 4px solid #0d9488;
-    border-radius: 18px;
+    border: 1px solid #dbe4f0;
+    border-top: 4px solid #06b6d4;
+    border-radius: 20px;
     padding: 22px;
     margin-bottom: 12px;
-    min-height: 142px;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    min-height: 145px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.feature-card.indigo-top { border-top-color: #4f46e5; }
+.feature-card.violet-top { border-top-color: #8b5cf6; }
+.feature-card.coral-top  { border-top-color: #f43f5e; }
+
 .feature-card:hover {
-    border-color: #2563eb;
-    border-top-color: #2563eb;
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14);
+    border-color: #4f46e5;
+    box-shadow: 0 14px 30px rgba(79, 70, 229, 0.14);
 }
 
-.card-icon {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-.card-title {
-    font-size: 1.12rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 6px;
-}
-
-.card-desc {
-    font-size: 0.93rem;
-    color: #475569;
-    line-height: 1.55;
-}
+.card-icon { font-size: 30px; margin-bottom: 10px; }
+.card-title { font-size: 1.14rem; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.card-desc { font-size: 0.93rem; color: #475569; line-height: 1.55; }
 
 .section-heading {
     font-size: 1.38rem;
     font-weight: 800;
     color: #0f172a;
-    margin: 20px 0 14px 0;
-    border-left: 4px solid #0d9488;
+    margin: 22px 0 14px 0;
+    border-left: 4px solid #4f46e5;
     padding-left: 12px;
 }
 
-/* Buttons - High Contrast Solid Fill + Crisp White Text */
+/* ==================================================
+   BUTTONS, TABS, INPUTS & ALERTS
+================================================== */
 .stButton > button,
 .stButton > button *,
 .stFormSubmitButton > button,
@@ -231,86 +322,76 @@ p, label, .stMarkdown {
 
 .stButton > button,
 .stFormSubmitButton > button {
-    background: linear-gradient(100deg, #0f766e, #2563eb) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    border-radius: 12px !important;
+    background: linear-gradient(95deg, #0891b2, #4f46e5) !important;
+    border: none !important;
+    border-radius: 13px !important;
     min-height: 46px;
     transition: all 0.2s ease !important;
-    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25) !important;
+    box-shadow: 0 7px 18px rgba(79, 70, 229, 0.24) !important;
 }
 
 .stButton > button:hover,
 .stFormSubmitButton > button:hover {
-    background: linear-gradient(100deg, #115e59, #1d4ed8) !important;
+    background: linear-gradient(95deg, #0e7490, #4338ca) !important;
     transform: translateY(-2px) !important;
 }
 
-/* Tabs */
 .stTabs [data-baseweb="tab-list"] {
     background: #ffffff;
     padding: 6px;
-    border: 1px solid #cbd5e1;
-    border-radius: 14px;
+    border: 1px solid #dbe4f0;
+    border-radius: 15px;
     gap: 6px;
 }
 
 .stTabs [data-baseweb="tab"] {
-    background: transparent;
     color: #334155 !important;
-    border-radius: 10px;
+    border-radius: 11px;
     padding: 10px 16px;
     font-weight: 600;
 }
 
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(100deg, #0f766e, #2563eb) !important;
+    background: linear-gradient(95deg, #0891b2, #4f46e5) !important;
     color: #ffffff !important;
 }
 
-/* Inputs, Textareas & Selectboxes */
 .stTextInput input,
 .stTextArea textarea,
 [data-baseweb="select"] > div {
     background-color: #ffffff !important;
     color: #0f172a !important;
-    caret-color: #0f766e !important;
+    caret-color: #4f46e5 !important;
     border: 1.5px solid #94a3b8 !important;
     border-radius: 12px !important;
-    font-size: 0.98rem !important;
-}
-
-[data-baseweb="select"] * {
-    color: #0f172a !important;
 }
 
 .stTextInput input:focus,
 .stTextArea textarea:focus {
-    border-color: #0f766e !important;
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16) !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
 }
 
 [data-testid="stChatInput"] {
     background-color: #ffffff !important;
-    border: 2px solid #0f766e !important;
+    border: 2px solid #4f46e5 !important;
     border-radius: 16px !important;
 }
 
 [data-testid="stChatInput"] textarea {
     color: #0f172a !important;
-    caret-color: #0f766e !important;
-    font-size: 1rem !important;
+    caret-color: #4f46e5 !important;
 }
 
 [data-testid="stChatInputSubmitButton"] {
-    background-color: #0f766e !important;
+    background-color: #4f46e5 !important;
     color: #ffffff !important;
     border-radius: 12px !important;
 }
 
-/* File Uploader & Chat Messages & Quiz Form */
 [data-testid="stFileUploader"] {
     background: #ffffff;
-    border: 2px dashed #0d9488;
+    border: 2px dashed #4f46e5;
     border-radius: 16px;
     padding: 16px;
 }
@@ -318,17 +399,13 @@ p, label, .stMarkdown {
 [data-testid="stChatMessage"],
 [data-testid="stForm"] {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #dbe4f0;
     border-radius: 16px;
     padding: 16px;
     margin-bottom: 12px;
 }
 
-/* Alerts - Sharp Dark Text */
-[data-testid="stAlert"] {
-    border-radius: 14px !important;
-}
-
+[data-testid="stAlert"] { border-radius: 14px !important; }
 [data-testid="stAlert"] p,
 [data-testid="stAlert"] div,
 [data-testid="stAlert"] span,
@@ -336,12 +413,8 @@ p, label, .stMarkdown {
     color: #0f172a !important;
     font-weight: 500 !important;
 }
+[data-testid="stAlert"] strong { font-weight: 700 !important; }
 
-[data-testid="stAlert"] strong {
-    font-weight: 700 !important;
-}
-
-/* Footer */
 .footer-box {
     text-align: center;
     padding: 24px 10px;
@@ -351,20 +424,11 @@ p, label, .stMarkdown {
     font-size: 13.5px;
     line-height: 1.9;
 }
-
-.footer-box strong {
-    color: #0f172a;
-}
+.footer-box strong { color: #0f172a; }
 
 @media (max-width: 768px) {
-    [data-testid="stMainBlockContainer"] {
-        padding: 1rem 0.85rem 2rem 0.85rem;
-    }
-    .hero-box {
-        padding: 22px 18px;
-        text-align: center;
-        justify-content: center;
-    }
+    [data-testid="stMainBlockContainer"] { padding: 1rem 0.85rem 2rem 0.85rem; }
+    .hero-box { padding: 22px 18px; text-align: center; justify-content: center; }
 }
 </style>
 """
@@ -377,20 +441,20 @@ ROBOT_SVG = """
 <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="ddGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5eead4"/>
-      <stop offset="100%" stop-color="#60a5fa"/>
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
     </linearGradient>
   </defs>
-  <circle cx="60" cy="60" r="54" stroke="#ffffff" stroke-width="3" fill="rgba(255,255,255,0.14)"/>
-  <line x1="60" y1="18" x2="60" y2="30" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="60" cy="60" r="54" stroke="#67e8f9" stroke-width="3" fill="rgba(255,255,255,0.12)"/>
+  <line x1="60" y1="18" x2="60" y2="30" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>
   <circle cx="60" cy="15" r="5" fill="#fb7185"/>
   <rect x="28" y="30" width="64" height="50" rx="18" fill="#ffffff" stroke="url(#ddGrad)" stroke-width="3"/>
   <rect x="38" y="42" width="44" height="24" rx="10" fill="#0f172a"/>
-  <circle cx="50" cy="54" r="5" fill="#5eead4"/>
-  <circle cx="70" cy="54" r="5" fill="#5eead4"/>
-  <path d="M52 61 Q60 66 68 61" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-  <rect x="19" y="46" width="9" height="18" rx="4" fill="#5eead4"/>
-  <rect x="92" y="46" width="9" height="18" rx="4" fill="#60a5fa"/>
+  <circle cx="50" cy="54" r="5" fill="#22d3ee"/>
+  <circle cx="70" cy="54" r="5" fill="#22d3ee"/>
+  <path d="M52 61 Q60 66 68 61" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <rect x="19" y="46" width="9" height="18" rx="4" fill="#22d3ee"/>
+  <rect x="92" y="46" width="9" height="18" rx="4" fill="#a78bfa"/>
   <rect x="44" y="84" width="32" height="12" rx="6" fill="#ffffff"/>
 </svg>
 """
@@ -516,16 +580,30 @@ def extract_pdf_text(uploaded_file) -> str:
 # SIDEBAR NAVIGATION & LANGUAGE SELECTOR
 # ==================================================
 with st.sidebar:
-    st.markdown("## 🤖 Digital Dost")
-    st.caption("Technology Made Simple for Everyone")
-    st.divider()
-
-    st.session_state.language = st.selectbox(
-        "🌐 Select Language / زبان منتخب کریں",
-        ["English", "Urdu", "Roman Urdu"],
-        index=["English", "Urdu", "Roman Urdu"].index(st.session_state.language)
+    st.markdown(
+        """
+        <div class="sidebar-brand-card">
+            <div class="sidebar-brand-top">
+                <div class="sidebar-brand-icon">🤖</div>
+                <div>
+                    <div class="sidebar-brand-name">Digital Dost</div>
+                    <div class="sidebar-brand-sub">Technology Made Simple for Everyone</div>
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
+    st.markdown('<div class="sidebar-section-label">🌐 Language</div>', unsafe_allow_html=True)
+    st.session_state.language = st.selectbox(
+        "Select Language / زبان منتخب کریں",
+        ["English", "Urdu", "Roman Urdu"],
+        index=["English", "Urdu", "Roman Urdu"].index(st.session_state.language),
+        label_visibility="collapsed"
+    )
+
+    st.markdown('<div class="sidebar-section-label">📌 Workspace</div>', unsafe_allow_html=True)
     nav_options = [
         "Home Dashboard",
         "AI Digital Assistant",
@@ -534,15 +612,25 @@ with st.sidebar:
         "Digital Safety Center"
     ]
     st.session_state.nav_page = st.radio(
-        "📌 Navigation",
+        "Navigation",
         nav_options,
-        index=nav_options.index(st.session_state.nav_page)
+        index=nav_options.index(st.session_state.nav_page),
+        label_visibility="collapsed"
     )
 
     st.divider()
-    st.markdown("**Team Innovators**")
-    st.caption("Leader: Mudassar Baig")
-    st.caption("Members: Iqra Fatima, Laiba Qazi, Tayyaba, Mahrukh Baig, Zainab Mahmood")
+    st.markdown(
+        """
+        <div class="sidebar-team-card">
+            <div class="sidebar-team-title">✨ Team Innovators</div>
+            <div class="sidebar-team-text">
+                <b>Leader:</b> Mudassar Baig<br>
+                Iqra Fatima • Laiba Qazi • Tayyaba • Mahrukh Baig • Zainab Mahmood
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 # ==================================================
 # HERO SECTION
@@ -595,7 +683,7 @@ if st.session_state.nav_page == "Home Dashboard":
 
     with c2:
         st.markdown("""
-        <div class="feature-card">
+        <div class="feature-card indigo-top">
             <div class="card-icon">📄</div>
             <div class="card-title">AI Form Explainer</div>
             <div class="card-desc">Upload PDF forms or images (PNG, JPG, JPEG) to understand fields, instructions, and requirements clearly.</div>
@@ -608,7 +696,7 @@ if st.session_state.nav_page == "Home Dashboard":
     c3, c4 = st.columns(2)
     with c3:
         st.markdown("""
-        <div class="feature-card">
+        <div class="feature-card violet-top">
             <div class="card-icon">🎙️</div>
             <div class="card-title">Voice Assistance</div>
             <div class="card-desc">Record your question by voice, get instant speech-to-text, and hear the AI answer read aloud.</div>
@@ -620,7 +708,7 @@ if st.session_state.nav_page == "Home Dashboard":
 
     with c4:
         st.markdown("""
-        <div class="feature-card">
+        <div class="feature-card coral-top">
             <div class="card-icon">🛡️</div>
             <div class="card-title">Digital Safety Center</div>
             <div class="card-desc">Check suspicious messages for scams, take an interactive cybersecurity quiz, and learn online safety tips.</div>
@@ -641,14 +729,14 @@ if st.session_state.nav_page == "Home Dashboard":
         """, unsafe_allow_html=True)
     with ql2:
         st.markdown("""
-        <div class="feature-card">
+        <div class="feature-card indigo-top">
             <div class="card-title">🧾 Online Forms & Portals</div>
             <div class="card-desc">Understand CNIC, passport, scholarship, and bank forms without confusion.</div>
         </div>
         """, unsafe_allow_html=True)
     with ql3:
         st.markdown("""
-        <div class="feature-card">
+        <div class="feature-card coral-top">
             <div class="card-title">🔒 Stay Safe Online</div>
             <div class="card-desc">Never share your OTP, PIN, or password. Verify unknown links before clicking.</div>
         </div>
