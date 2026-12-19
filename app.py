@@ -766,7 +766,8 @@ with tab4:
                 question["options"],
                 key=f"quiz_question_{index}",
                 index=None
-            )st.markdown("---")
+            ) 
+            st.markdown("---")
 
         if st.button("✅ Submit Quiz", key="submit_quiz"):
             unanswered = [
