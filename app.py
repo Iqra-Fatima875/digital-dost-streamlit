@@ -697,10 +697,12 @@ MESSAGE:
                         scam_result = get_answer(scam_prompt)
 
                         st.markdown("### 🛡️ Safety Analysis")
-                        st.write(scam_result)except Exception as error:
-                        st.error(
-                            f"Message check nahi ho saka: {error}"
-                    )
+                                                st.write(scam_result)
+
+                    except Exception as error:
+                        st.error(f"Message check nahi ho saka: {error}")
+                        
+                    
                     # ----------------------------------------------
     # SAFETY QUIZ
     # ----------------------------------------------
