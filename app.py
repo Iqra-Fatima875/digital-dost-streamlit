@@ -20,6 +20,44 @@ st.set_page_config(
 # OBSIDIAN AURORA GLASS THEME CSS
 # ==================================================
 CUSTOM_CSS = """
+/* FIX: Sidebar content getting cut off */
+[data-testid="stSidebar"] {
+    overflow-x: hidden !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    overflow-x: hidden !important;
+}
+
+[data-testid="stSidebar"] .block-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.dd-side-brand {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.dd-side-row {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.dd-side-title,
+.dd-side-tag {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+}
 <style>
 html, body, [class*="css"] {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
