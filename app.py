@@ -619,6 +619,64 @@ p, label, .stMarkdown, .stCaption {
     }
 }
 
+/* ===== DIGITAL DOST SIDEBAR VISIBILITY FIX ===== */
+
+/* Keep sidebar visible when expanded */
+[data-testid="stSidebar"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 280px !important;
+    background: linear-gradient(
+        160deg,
+        #10243F,
+        #101D38,
+        #251644
+    ) !important;
+}
+
+/* Make collapsed sidebar toggle visible */
+[data-testid="stSidebarCollapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 999999 !important;
+}
+
+/* Toggle button design */
+[data-testid="stSidebarCollapsedControl"] button {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: linear-gradient(
+        135deg,
+        #0284c7,
+        #7c3aed
+    ) !important;
+    border: 2px solid #38bdf8 !important;
+    border-radius: 12px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    box-shadow: 0 0 15px rgba(56,189,248,0.5) !important;
+}
+
+/* Toggle icon */
+[data-testid="stSidebarCollapsedControl"] svg {
+    color: white !important;
+    fill: none !important;
+    stroke: white !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar close button */
+[data-testid="stSidebarCollapseButton"] button {
+    background: #17345B !important;
+    border: 1px solid #38bdf8 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+
 </style>
 """
 
