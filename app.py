@@ -37,12 +37,13 @@ html, body, [class*="css"] {
 }
 
 [data-testid="stHeader"] {
-    background: rgba(6, 9, 19, 0.65) !important;
-    backdrop-filter: blur(14px);
+    background: rgba(6, 9, 19, 0.45) !important;
+    backdrop-filter: blur(10px);
+    z-index: 99990 !important;
 }
 
 [data-testid="stToolbar"] {
-    opacity: 0.72;
+    opacity: 0.85;
 }
 
 [data-testid="stBottom"],
@@ -85,7 +86,7 @@ p, label, .stMarkdown, .stCaption {
 }
 
 /* ==================================================
-   SIDEBAR - PREMIUM BLUE PURPLE DESIGN
+   SIDEBAR & TOGGLE BUTTONS (100% VISIBLE FIX)
 ================================================== */
 [data-testid="stSidebar"] {
     background: linear-gradient(
@@ -94,17 +95,69 @@ p, label, .stMarkdown, .stCaption {
         #101D38 50%,
         #251644 100%
     ) !important;
-
     border-right: 2px solid #00D9FF !important;
-
-    box-shadow:
-        4px 0 25px rgba(0, 217, 255, 0.20) !important;
+    box-shadow: 4px 0 25px rgba(0, 217, 255, 0.25) !important;
+    z-index: 99995 !important;
 }
 
-[data-testid="stSidebar"] > div:first-child {
+[data-testid="stSidebar"] > div:first-child,
+[data-testid="stSidebarHeader"],
+[data-testid="stSidebarUserContent"] {
     background: transparent !important;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapseButton"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 999999 !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="collapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarHeader"] button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #0284c7, #7c3aed) !important;
+    border: 2px solid #00E5FF !important;
+    border-radius: 12px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.85), 0 0 24px rgba(139, 92, 246, 0.5) !important;
+    cursor: pointer !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] button:hover,
+[data-testid="collapsedControl"] button:hover,
+[data-testid="stSidebarCollapseButton"] button:hover,
+[data-testid="stSidebarHeader"] button:hover {
+    transform: scale(1.07) !important;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 1) !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="collapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarHeader"] button svg {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    opacity: 1 !important;
+    width: 22px !important;
+    height: 22px !important;
+}
 .dd-side-brand {
     position: relative;
     overflow: hidden;
@@ -224,71 +277,6 @@ p, label, .stMarkdown, .stCaption {
 .dd-side-team p { font-size: 0.76rem; color: #94a3b8 !important; margin: 6px 0 0 0; line-height: 1.55; }
 
 /* ==================================================
-   DIGITAL DOST - SIDEBAR TOGGLE FIX
-================================================== */
-
-/* Target the actual sidebar toggle */
-[data-testid="stSidebarCollapsedControl"],
-[data-testid="stSidebarCollapsedControl"] button {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-
-    background: linear-gradient(
-        135deg,
-        #075985,
-        #6D28D9
-    ) !important;
-
-    border: 2px solid #00E5FF !important;
-    border-radius: 12px !important;
-
-    min-width: 46px !important;
-    min-height: 44px !important;
-
-    box-shadow:
-        0 0 12px rgba(0, 229, 255, 0.8),
-        0 0 22px rgba(139, 92, 246, 0.5) !important;
-
-    z-index: 999999 !important;
-}
-
-/* Actual toggle icon */
-[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="stSidebarCollapsedControl"] button svg {
-    color: #FFFFFF !important;
-    stroke: #FFFFFF !important;
-    fill: none !important;
-    opacity: 1 !important;
-    width: 25px !important;
-    height: 25px !important;
-}
-
-/* Sidebar background */
-[data-testid="stSidebar"] {
-    background: linear-gradient(
-        160deg,
-        #10243F 0%,
-        #101D38 50%,
-        #251644 100%
-    ) !important;
-
-    border-right: 2px solid #00D9FF !important;
-}
-
-/* Open sidebar close button */
-[data-testid="stSidebarCollapseButton"] button {
-    background: #17345B !important;
-    border: 2px solid #00E5FF !important;
-    opacity: 1 !important;
-}
-
-[data-testid="stSidebarCollapseButton"] svg {
-    color: #00E5FF !important;
-    stroke: #00E5FF !important;
-}
-
-/* ==================================================
    SECTION HEADINGS, HERO BANNER & CARDS
 ================================================== */
 .dd-sec-heading {
@@ -351,7 +339,6 @@ p, label, .stMarkdown, .stCaption {
 .dd-card-body { padding: 18px 20px 20px 20px; }
 .dd-card-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
 .dd-card-desc { font-size: 0.91rem; color: #94a3b8; line-height: 1.55; min-height: 44px; }
-
 .dd-banner {
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(139, 92, 246, 0.16));
     border: 1px solid rgba(56, 189, 248, 0.38);
@@ -602,25 +589,14 @@ p, label, .stMarkdown, .stCaption {
         min-height: 0 !important;
     }
 
-    [data-testid="stSidebarCollapsedControl"] {
-        display: flex !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-    }
-
-    [data-testid="stSidebarCollapsedControl"] button {
-        width: 46px !important;
-        height: 44px !important;
-    }
-
     [data-testid="stSidebar"] {
         min-width: 280px !important;
         max-width: 85vw !important;
     }
 }
-
 </style>
 """
+
 
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 # ==================================================
