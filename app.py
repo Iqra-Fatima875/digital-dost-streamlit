@@ -677,14 +677,31 @@ p, label, .stMarkdown, .stCaption {
     opacity: 1 !important;
 }
 
-/* Sidebar top header color */
-[data-testid="stSidebarHeader"] {
-    background: #172b50 !important;
+/* Sidebar collapse / expand button (<< and >>) */
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stExpandSidebarButton"] button,
+[data-testid="collapsedControl"] button {
+    background-color: #2e344e !important; /* Halka blue-gray background */
+    color: #ffffff !important;            /* Pure white icon */
+    border: 1px solid #6366f1 !important; /* Subtle purple/blue border */
+    border-radius: 8px !important;
+    opacity: 1 !important;
 }
 
-[data-testid="stSidebarHeader"] button {
-    background: #263f68 !important;
-    color: white !important;
+/* Hover karne par color */
+[data-testid="stSidebarCollapseButton"] button:hover,
+[data-testid="stExpandSidebarButton"] button:hover,
+[data-testid="collapsedControl"] button:hover {
+    background-color: #6366f1 !important;
+    color: #ffffff !important;
+}
+
+/* Button ke andar wale SVG arrow icon ko white karna */
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stExpandSidebarButton"] svg,
+[data-testid="collapsedControl"] svg {
+    fill: #ffffff !important;
+    color: #ffffff !important;
 }
 
 </style>
