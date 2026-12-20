@@ -88,19 +88,22 @@ p, label, .stMarkdown, .stCaption {
 /* ==================================================
    SIDEBAR - PREMIUM BLUE PURPLE DESIGN
 ================================================== */
-/* SIDEBAR FULL VISIBLE COLOR FIX */
 [data-testid="stSidebar"] {
-    background: #172b50 !important;
-    min-width: 320px !important;
-}
+    background: linear-gradient(
+        160deg,
+        #10243F 0%,
+        #101D38 50%,
+        #251644 100%
+    ) !important;
 
-[data-testid="stSidebar"] > div,
-[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
-    background: #172b50 !important;
+    border-right: 2px solid #00D9FF !important;
+
+    box-shadow:
+        4px 0 25px rgba(0, 217, 255, 0.20) !important;
 }
 
 [data-testid="stSidebar"] > div:first-child {
-    background: #172b50 !important;
+    background: transparent !important;
 }
 
 .dd-side-brand {
