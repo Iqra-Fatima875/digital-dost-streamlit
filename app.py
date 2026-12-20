@@ -703,6 +703,11 @@ p, label, .stMarkdown, .stCaption {
     fill: #ffffff !important;
     color: #ffffff !important;
 }
+/* Sidebar ke top header ka background */
+[data-testid="stSidebarHeader"] {
+    background-color: #161b33 !important; /* Ya koi bhi lighter shade */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
 
 </style>
 """
