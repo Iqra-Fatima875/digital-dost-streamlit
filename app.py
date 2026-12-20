@@ -524,49 +524,7 @@ p, label, .stMarkdown, .stCaption {
         min-height: 0 !important;
     }
 }
-/* =========================================
-   DIGITAL DOST - BRIGHT SIDEBAR MENU ICON
-========================================= */
 
-/* Sidebar open/close menu button */
-[data-testid="stSidebarCollapsedControl"] button,
-[data-testid="stSidebarCollapseButton"] button,
-[data-testid="stHeader"] button {
-    background: linear-gradient(
-        135deg,
-        rgba(0, 225, 255, 0.22),
-        rgba(145, 80, 255, 0.28)
-    ) !important;
-
-    border: 1px solid #00E5FF !important;
-    border-radius: 12px !important;
-
-    box-shadow:
-        0 0 10px rgba(0, 229, 255, 0.45),
-        0 0 20px rgba(145, 80, 255, 0.25) !important;
-}
-
-/* Three-line menu icon */
-[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="stSidebarCollapseButton"] svg,
-[data-testid="stHeader"] button svg {
-    color: #00E5FF !important;
-    fill: #00E5FF !important;
-    stroke: #00E5FF !important;
-    width: 25px !important;
-    height: 25px !important;
-}
-
-/* Hover effect */
-[data-testid="stHeader"] button:hover {
-    background: rgba(0, 229, 255, 0.30) !important;
-    box-shadow: 0 0 18px #00E5FF !important;
-}
-
-/* Keep header visible */
-[data-testid="stHeader"] {
-    background: transparent !important;
-}
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
