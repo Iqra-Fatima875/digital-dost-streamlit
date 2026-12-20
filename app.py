@@ -36,23 +36,19 @@ html, body, [class*="css"] {
     color: #f1f5f9 !important;
 }
 
-header,
+/* Hide black top header strip */
+.stApp > header,
 header[data-testid="stHeader"],
-[data-testid="stHeader"],
-[data-testid="stHeader"] > div,
-.stAppHeader,
-.stAppHeader > div,
-[data-testid="stToolbar"],
-[data-testid="stDecoration"] {
-    background: #172b50 !important;
-    background-color: #172b50 !important;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.35) !important;
-    backdrop-filter: blur(14px);
-    opacity: 1 !important;
+[data-testid="stHeader"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-bottom: none !important;
+    height: 0px !important;
+    min-height: 0px !important;
 }
 
 [data-testid="stToolbar"] {
-    opacity: 0.92 !important;
+    opacity: 0.72;
 }
 
 [data-testid="stBottom"],
