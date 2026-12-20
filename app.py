@@ -20,44 +20,7 @@ st.set_page_config(
 # OBSIDIAN AURORA GLASS THEME CSS
 # ==================================================
 CUSTOM_CSS = """
-/* FIX: Sidebar content getting cut off */
-[data-testid="stSidebar"] {
-    overflow-x: hidden !important;
-}
 
-[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-    overflow-x: hidden !important;
-}
-
-[data-testid="stSidebar"] .block-container {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    max-width: 100% !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
-
-.dd-side-brand {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    box-sizing: border-box !important;
-}
-
-.dd-side-row {
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-}
-
-.dd-side-title,
-.dd-side-tag {
-    white-space: normal !important;
-    overflow-wrap: break-word !important;
-}
 <style>
 html, body, [class*="css"] {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -125,22 +88,19 @@ p, label, .stMarkdown, .stCaption {
 /* ==================================================
    SIDEBAR - PREMIUM BLUE PURPLE DESIGN
 ================================================== */
+/* SIDEBAR FULL VISIBLE COLOR FIX */
 [data-testid="stSidebar"] {
-    background: linear-gradient(
-        160deg,
-        #10243F 0%,
-        #101D38 50%,
-        #251644 100%
-    ) !important;
+    background: #172b50 !important;
+    min-width: 320px !important;
+}
 
-    border-right: 2px solid #00D9FF !important;
-
-    box-shadow:
-        4px 0 25px rgba(0, 217, 255, 0.20) !important;
+[data-testid="stSidebar"] > div,
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    background: #172b50 !important;
 }
 
 [data-testid="stSidebar"] > div:first-child {
-    background: transparent !important;
+    background: #172b50 !important;
 }
 
 .dd-side-brand {
