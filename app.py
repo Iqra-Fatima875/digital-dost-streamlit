@@ -85,11 +85,24 @@ p, label, .stMarkdown, .stCaption {
 }
 
 /* ==================================================
-   SIDEBAR (EXECUTIVE / PRO SAAS)
+   SIDEBAR - PREMIUM BLUE PURPLE DESIGN
 ================================================== */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #070b16 0%, #0d1426 55%, #060912 100%) !important;
-    border-right: 1px solid rgba(148, 163, 184, 0.16) !important;
+    background: linear-gradient(
+        160deg,
+        #10243F 0%,
+        #101D38 50%,
+        #251644 100%
+    ) !important;
+
+    border-right: 2px solid #00D9FF !important;
+
+    box-shadow:
+        4px 0 25px rgba(0, 217, 255, 0.20) !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background: transparent !important;
 }
 
 .dd-side-brand {
@@ -209,6 +222,61 @@ p, label, .stMarkdown, .stCaption {
     color: #e2e8f0; font-size: 0.84rem;
 }
 .dd-side-team p { font-size: 0.76rem; color: #94a3b8 !important; margin: 6px 0 0 0; line-height: 1.55; }
+
+/* ==================================================
+   SIDEBAR MENU ICON - BRIGHT CYAN
+================================================== */
+[data-testid="stSidebarCollapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 999999 !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] button {
+    background: linear-gradient(135deg, #063B60, #482078) !important;
+    border: 2px solid #00E5FF !important;
+    border-radius: 13px !important;
+    width: 46px !important;
+    height: 44px !important;
+    min-width: 46px !important;
+    opacity: 1 !important;
+    box-shadow:
+        0 0 10px rgba(0, 229, 255, 0.75),
+        0 0 20px rgba(139, 92, 246, 0.45) !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] button svg {
+    display: block !important;
+    color: #00F0FF !important;
+    fill: none !important;
+    stroke: #00F0FF !important;
+    width: 25px !important;
+    height: 25px !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] button svg path {
+    stroke: #00F0FF !important;
+    stroke-width: 2.5px !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] button:hover {
+    background: linear-gradient(135deg, #075985, #6D28D9) !important;
+    border-color: #FFFFFF !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button {
+    background: #17345B !important;
+    border: 1px solid #00E5FF !important;
+    border-radius: 10px !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button svg {
+    color: #00E5FF !important;
+    stroke: #00E5FF !important;
+}
 
 /* ==================================================
    SECTION HEADINGS, HERO BANNER & CARDS
@@ -397,7 +465,7 @@ p, label, .stMarkdown, .stCaption {
     stroke: #ffffff !important;
 }
 
-/* Dark Glass Audio Player & Voice Recorder (Label Aligned Inside) */
+/* Dark Glass Audio Player & Voice Recorder */
 [data-testid="stAudio"] {
     background: linear-gradient(135deg, #0d1528 0%, #16213c 100%) !important;
     border: 1px solid rgba(56, 189, 248, 0.42) !important;
@@ -523,10 +591,27 @@ p, label, .stMarkdown, .stCaption {
     .dd-card-desc {
         min-height: 0 !important;
     }
+
+    [data-testid="stSidebarCollapsedControl"] {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] button {
+        width: 46px !important;
+        height: 44px !important;
+    }
+
+    [data-testid="stSidebar"] {
+        min-width: 280px !important;
+        max-width: 85vw !important;
+    }
 }
 
 </style>
 """
+
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 # ==================================================
 # CUSTOM VECTOR LOGO & ILLUSTRATED GRAPHICS
