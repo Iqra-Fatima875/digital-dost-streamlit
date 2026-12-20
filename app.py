@@ -224,56 +224,66 @@ p, label, .stMarkdown, .stCaption {
 .dd-side-team p { font-size: 0.76rem; color: #94a3b8 !important; margin: 6px 0 0 0; line-height: 1.55; }
 
 /* ==================================================
-   SIDEBAR MENU ICON - BRIGHT CYAN
+   DIGITAL DOST - SIDEBAR TOGGLE FIX
 ================================================== */
-[data-testid="stSidebarCollapsedControl"] {
+
+/* Target the actual sidebar toggle */
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapsedControl"] button {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
+
+    background: linear-gradient(
+        135deg,
+        #075985,
+        #6D28D9
+    ) !important;
+
+    border: 2px solid #00E5FF !important;
+    border-radius: 12px !important;
+
+    min-width: 46px !important;
+    min-height: 44px !important;
+
+    box-shadow:
+        0 0 12px rgba(0, 229, 255, 0.8),
+        0 0 22px rgba(139, 92, 246, 0.5) !important;
+
     z-index: 999999 !important;
 }
 
-[data-testid="stSidebarCollapsedControl"] button {
-    background: linear-gradient(135deg, #063B60, #482078) !important;
-    border: 2px solid #00E5FF !important;
-    border-radius: 13px !important;
-    width: 46px !important;
-    height: 44px !important;
-    min-width: 46px !important;
-    opacity: 1 !important;
-    box-shadow:
-        0 0 10px rgba(0, 229, 255, 0.75),
-        0 0 20px rgba(139, 92, 246, 0.45) !important;
-}
-
+/* Actual toggle icon */
+[data-testid="stSidebarCollapsedControl"] svg,
 [data-testid="stSidebarCollapsedControl"] button svg {
-    display: block !important;
-    color: #00F0FF !important;
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
     fill: none !important;
-    stroke: #00F0FF !important;
+    opacity: 1 !important;
     width: 25px !important;
     height: 25px !important;
-    opacity: 1 !important;
 }
 
-[data-testid="stSidebarCollapsedControl"] button svg path {
-    stroke: #00F0FF !important;
-    stroke-width: 2.5px !important;
+/* Sidebar background */
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        160deg,
+        #10243F 0%,
+        #101D38 50%,
+        #251644 100%
+    ) !important;
+
+    border-right: 2px solid #00D9FF !important;
 }
 
-[data-testid="stSidebarCollapsedControl"] button:hover {
-    background: linear-gradient(135deg, #075985, #6D28D9) !important;
-    border-color: #FFFFFF !important;
-}
-
+/* Open sidebar close button */
 [data-testid="stSidebarCollapseButton"] button {
     background: #17345B !important;
-    border: 1px solid #00E5FF !important;
-    border-radius: 10px !important;
+    border: 2px solid #00E5FF !important;
     opacity: 1 !important;
 }
 
-[data-testid="stSidebarCollapseButton"] button svg {
+[data-testid="stSidebarCollapseButton"] svg {
     color: #00E5FF !important;
     stroke: #00E5FF !important;
 }
