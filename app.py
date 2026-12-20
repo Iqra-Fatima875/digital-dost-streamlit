@@ -20,7 +20,6 @@ st.set_page_config(
 # OBSIDIAN AURORA GLASS THEME CSS
 # ==================================================
 CUSTOM_CSS = """
-
 <style>
 html, body, [class*="css"] {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -37,17 +36,23 @@ html, body, [class*="css"] {
     color: #f1f5f9 !important;
 }
 
-[data-testid="stHeader"],
+header,
 header[data-testid="stHeader"],
-header[data-testid="stHeader"] > div,
-[data-testid="stToolbar"] {
+[data-testid="stHeader"],
+[data-testid="stHeader"] > div,
+.stAppHeader,
+.stAppHeader > div,
+[data-testid="stToolbar"],
+[data-testid="stDecoration"] {
     background: #172b50 !important;
     background-color: #172b50 !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.35) !important;
     backdrop-filter: blur(14px);
+    opacity: 1 !important;
 }
 
 [data-testid="stToolbar"] {
-    opacity: 0.72;
+    opacity: 0.92 !important;
 }
 
 [data-testid="stBottom"],
@@ -99,11 +104,8 @@ p, label, .stMarkdown, .stCaption {
         #101D38 50%,
         #251644 100%
     ) !important;
-
     border-right: 2px solid #00D9FF !important;
-
-    box-shadow:
-        4px 0 25px rgba(0, 217, 255, 0.20) !important;
+    box-shadow: 4px 0 25px rgba(0, 217, 255, 0.20) !important;
 }
 
 [data-testid="stSidebar"] > div:first-child {
@@ -231,34 +233,20 @@ p, label, .stMarkdown, .stCaption {
 /* ==================================================
    DIGITAL DOST - SIDEBAR TOGGLE FIX
 ================================================== */
-
-/* Target the actual sidebar toggle */
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="stSidebarCollapsedControl"] button {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
-
-    background: linear-gradient(
-        135deg,
-        #075985,
-        #6D28D9
-    ) !important;
-
+    background: linear-gradient(135deg, #075985, #6D28D9) !important;
     border: 2px solid #00E5FF !important;
     border-radius: 12px !important;
-
     min-width: 46px !important;
     min-height: 44px !important;
-
-    box-shadow:
-        0 0 12px rgba(0, 229, 255, 0.8),
-        0 0 22px rgba(139, 92, 246, 0.5) !important;
-
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.8), 0 0 22px rgba(139, 92, 246, 0.5) !important;
     z-index: 999999 !important;
 }
 
-/* Actual toggle icon */
 [data-testid="stSidebarCollapsedControl"] svg,
 [data-testid="stSidebarCollapsedControl"] button svg {
     color: #FFFFFF !important;
@@ -269,19 +257,6 @@ p, label, .stMarkdown, .stCaption {
     height: 25px !important;
 }
 
-/* Sidebar background */
-[data-testid="stSidebar"] {
-    background: linear-gradient(
-        160deg,
-        #10243F 0%,
-        #101D38 50%,
-        #251644 100%
-    ) !important;
-
-    border-right: 2px solid #00D9FF !important;
-}
-
-/* Open sidebar close button */
 [data-testid="stSidebarCollapseButton"] button {
     background: #17345B !important;
     border: 2px solid #00E5FF !important;
@@ -625,22 +600,14 @@ p, label, .stMarkdown, .stCaption {
 }
 
 /* ===== DIGITAL DOST SIDEBAR VISIBILITY FIX ===== */
-
-/* Keep sidebar visible when expanded */
 [data-testid="stSidebar"] {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
     min-width: 280px !important;
-    background: linear-gradient(
-        160deg,
-        #10243F,
-        #101D38,
-        #251644
-    ) !important;
+    background: linear-gradient(160deg, #10243F, #101D38, #251644) !important;
 }
 
-/* Make collapsed sidebar toggle visible */
 [data-testid="stSidebarCollapsedControl"] {
     display: flex !important;
     visibility: visible !important;
@@ -648,23 +615,18 @@ p, label, .stMarkdown, .stCaption {
     z-index: 999999 !important;
 }
 
-/* Toggle button design */
 [data-testid="stSidebarCollapsedControl"] button {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
-    background: linear-gradient(
-        135deg,
-        #0284c7,
-        #7c3aed
-    ) !important;
+    background: linear-gradient(135deg, #0284c7, #7c3aed) !important;
     border: 2px solid #38bdf8 !important;
     border-radius: 12px !important;
     min-width: 44px !important;
     min-height: 44px !important;
     box-shadow: 0 0 15px rgba(56,189,248,0.5) !important;
 }
-/* Toggle icon */
+
 [data-testid="stSidebarCollapsedControl"] svg {
     color: white !important;
     fill: none !important;
@@ -672,7 +634,6 @@ p, label, .stMarkdown, .stCaption {
     opacity: 1 !important;
 }
 
-/* Sidebar close button */
 [data-testid="stSidebarCollapseButton"] button {
     background: #17345B !important;
     border: 1px solid #38bdf8 !important;
@@ -682,6 +643,7 @@ p, label, .stMarkdown, .stCaption {
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
 # ==================================================
 # CUSTOM VECTOR LOGO & ILLUSTRATED GRAPHICS
 # ==================================================
