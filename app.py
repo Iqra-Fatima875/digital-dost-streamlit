@@ -676,19 +676,15 @@ p, label, .stMarkdown, .stCaption {
     visibility: visible !important;
     opacity: 1 !important;
 }
-/* FORCE SIDEBAR BACKGROUND COLOR */
-section[data-testid="stSidebar"],
-section[data-testid="stSidebar"] > div,
-section[data-testid="stSidebar"] [data-testid="stSidebarContent"],
-section[data-testid="stSidebar"] [data-testid="stVerticalBlock"],
-section[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] {
+
+/* Sidebar top header color */
+[data-testid="stSidebarHeader"] {
     background: #172b50 !important;
-    background-color: #172b50 !important;
 }
 
-/* Keep sidebar color visible */
-section[data-testid="stSidebar"] {
-    border-right: 2px solid #38bdf8 !important;
+[data-testid="stSidebarHeader"] button {
+    background: #263f68 !important;
+    color: white !important;
 }
 
 </style>
