@@ -20,7 +20,6 @@ st.set_page_config(
 # OBSIDIAN AURORA GLASS THEME CSS
 # ==================================================
 CUSTOM_CSS = """
-
 <style>
 html, body, [class*="css"] {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -37,13 +36,16 @@ html, body, [class*="css"] {
     color: #f1f5f9 !important;
 }
 
+/* Top Header & Toolbar */
+header[data-testid="stHeader"],
 [data-testid="stHeader"] {
-    background: rgba(6, 9, 19, 0.65) !important;
+    background: linear-gradient(90deg, #10243f 0%, #162447 55%, #251644 100%) !important;
     backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28) !important;
 }
 
 [data-testid="stToolbar"] {
-    opacity: 0.72;
+    opacity: 0.92 !important;
 }
 
 [data-testid="stBottom"],
@@ -86,24 +88,79 @@ p, label, .stMarkdown, .stCaption {
 }
 
 /* ==================================================
-   SIDEBAR - PREMIUM BLUE PURPLE DESIGN
+   SIDEBAR & TOGGLE BUTTONS (CONSOLIDATED FIX)
 ================================================== */
 [data-testid="stSidebar"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 280px !important;
     background: linear-gradient(
         160deg,
         #10243F 0%,
         #101D38 50%,
         #251644 100%
     ) !important;
-
     border-right: 2px solid #00D9FF !important;
-
-    box-shadow:
-        4px 0 25px rgba(0, 217, 255, 0.20) !important;
+    box-shadow: 4px 0 25px rgba(0, 217, 255, 0.20) !important;
 }
 
 [data-testid="stSidebar"] > div:first-child {
     background: transparent !important;
+}
+
+[data-testid="stSidebarHeader"] {
+    background: linear-gradient(90deg, #132c4e 0%, #241744 100%) !important;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.32) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Collapsed sidebar expand button (>>) */
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stExpandSidebarButton"] button {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #0284c7, #7c3aed) !important;
+    border: 2px solid #00E5FF !important;
+    border-radius: 12px !important;
+    min-width: 46px !important;
+    min-height: 44px !important;
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.75) !important;
+    z-index: 999999 !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] button svg,
+[data-testid="stExpandSidebarButton"] svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    fill: none !important;
+    opacity: 1 !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+
+/* Open sidebar collapse button (<<) */
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarHeader"] button {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #0ea5e9, #7c3aed) !important;
+    border: 2px solid #00E5FF !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+}
+
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarHeader"] svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    fill: none !important;
+    opacity: 1 !important;
 }
 
 .dd-side-brand {
@@ -223,71 +280,6 @@ p, label, .stMarkdown, .stCaption {
     color: #e2e8f0; font-size: 0.84rem;
 }
 .dd-side-team p { font-size: 0.76rem; color: #94a3b8 !important; margin: 6px 0 0 0; line-height: 1.55; }
-
-/* ==================================================
-   DIGITAL DOST - SIDEBAR TOGGLE FIX
-================================================== */
-
-/* Target the actual sidebar toggle */
-[data-testid="stSidebarCollapsedControl"],
-[data-testid="stSidebarCollapsedControl"] button {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-
-    background: linear-gradient(
-        135deg,
-        #075985,
-        #6D28D9
-    ) !important;
-
-    border: 2px solid #00E5FF !important;
-    border-radius: 12px !important;
-
-    min-width: 46px !important;
-    min-height: 44px !important;
-
-    box-shadow:
-        0 0 12px rgba(0, 229, 255, 0.8),
-        0 0 22px rgba(139, 92, 246, 0.5) !important;
-
-    z-index: 999999 !important;
-}
-
-/* Actual toggle icon */
-[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="stSidebarCollapsedControl"] button svg {
-    color: #FFFFFF !important;
-    stroke: #FFFFFF !important;
-    fill: none !important;
-    opacity: 1 !important;
-    width: 25px !important;
-    height: 25px !important;
-}
-
-/* Sidebar background */
-[data-testid="stSidebar"] {
-    background: linear-gradient(
-        160deg,
-        #10243F 0%,
-        #101D38 50%,
-        #251644 100%
-    ) !important;
-
-    border-right: 2px solid #00D9FF !important;
-}
-
-/* Open sidebar close button */
-[data-testid="stSidebarCollapseButton"] button {
-    background: #17345B !important;
-    border: 2px solid #00E5FF !important;
-    opacity: 1 !important;
-}
-
-[data-testid="stSidebarCollapseButton"] svg {
-    color: #00E5FF !important;
-    stroke: #00E5FF !important;
-}
 
 /* ==================================================
    SECTION HEADINGS, HERO BANNER & CARDS
@@ -603,118 +595,15 @@ p, label, .stMarkdown, .stCaption {
         min-height: 0 !important;
     }
 
-    [data-testid="stSidebarCollapsedControl"] {
-        display: flex !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-    }
-
-    [data-testid="stSidebarCollapsedControl"] button {
-        width: 46px !important;
-        height: 44px !important;
-    }
-
     [data-testid="stSidebar"] {
         min-width: 280px !important;
         max-width: 85vw !important;
     }
 }
-
-/* ===== DIGITAL DOST SIDEBAR VISIBILITY FIX ===== */
-
-/* Keep sidebar visible when expanded */
-[data-testid="stSidebar"] {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    min-width: 280px !important;
-    background: linear-gradient(
-        160deg,
-        #10243F,
-        #101D38,
-        #251644
-    ) !important;
-}
-
-/* Make collapsed sidebar toggle visible */
-[data-testid="stSidebarCollapsedControl"] {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    z-index: 999999 !important;
-}
-
-/* Toggle button design */
-[data-testid="stSidebarCollapsedControl"] button {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    background: linear-gradient(
-        135deg,
-        #0284c7,
-        #7c3aed
-    ) !important;
-    border: 2px solid #38bdf8 !important;
-    border-radius: 12px !important;
-    min-width: 44px !important;
-    min-height: 44px !important;
-    box-shadow: 0 0 15px rgba(56,189,248,0.5) !important;
-}
-
-/* Toggle icon */
-[data-testid="stSidebarCollapsedControl"] svg {
-    color: white !important;
-    fill: none !important;
-    stroke: white !important;
-    opacity: 1 !important;
-}
-
-/* Sidebar close button */
-[data-testid="stSidebarCollapseButton"] button {
-    background: #17345B !important;
-    border: 1px solid #38bdf8 !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-/* Sidebar collapse / expand button (<< and >>) */
-[data-testid="stSidebarCollapseButton"] button,
-[data-testid="stExpandSidebarButton"] button,
-[data-testid="collapsedControl"] button {
-    background-color: #2e344e !important; /* Halka blue-gray background */
-    color: #ffffff !important;            /* Pure white icon */
-    border: 1px solid #6366f1 !important; /* Subtle purple/blue border */
-    border-radius: 8px !important;
-    opacity: 1 !important;
-}
-
-/* Hover karne par color */
-[data-testid="stSidebarCollapseButton"] button:hover,
-[data-testid="stExpandSidebarButton"] button:hover,
-[data-testid="collapsedControl"] button:hover {
-    background-color: #6366f1 !important;
-    color: #ffffff !important;
-}
-
-/* Button ke andar wale SVG arrow icon ko white karna */
-[data-testid="stSidebarCollapseButton"] svg,
-[data-testid="stExpandSidebarButton"] svg,
-[data-testid="collapsedControl"] svg {
-    fill: #ffffff !important;
-    color: #ffffff !important;
-}
-/* Sidebar ke top header ka background */
-[data-testid="stSidebarHeader"] {
-    background-color: #161b33 !important; /* Ya koi bhi lighter shade */
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-}
-
 </style>
 """
-
-
-
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
 # ==================================================
 # CUSTOM VECTOR LOGO & ILLUSTRATED GRAPHICS
 # ==================================================
@@ -1038,7 +927,8 @@ page = st.session_state.nav_page
 
 def section_header(title: str):
     st.markdown(f'<div class="dd-sec-heading">{title}</div>', unsafe_allow_html=True)
-    # ==================================================
+
+# ==================================================
 # PAGE 1: HOME DASHBOARD
 # ==================================================
 if page == "Home Dashboard":
